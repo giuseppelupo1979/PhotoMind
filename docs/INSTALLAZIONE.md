@@ -2,7 +2,7 @@
 
 ## Installare PhotoMind Studio 0.4 dal Finder
 
-Scarica il DMG dalla [release Mac](https://github.com/giuseppelupo1979/PhotoMind/releases/tag/v0.4.0-macos), copia **PhotoMind Studio.app** e avviala. Scegli una cartella su disco interno o esterno, seleziona Base oppure Plus e conferma. La [guida al primo avvio](../Mac-Standalone/README.md) descrive spazio, passaggi, cambio disco, aggiornamento e recupero dei download. L’utente finale non deve installare Python, Homebrew o un servizio web. Per il catalogo Mondello seleziona la cartella **PhotoMind** sul P3.
+Scarica il DMG dalla [release Mac](https://github.com/giuseppelupo1979/PhotoMind/releases/tag/v0.4.1-macos), copia **PhotoMind Studio.app** e avviala. Scegli una cartella su disco interno o esterno, seleziona Base oppure Plus e conferma. La [guida al primo avvio](../Mac-Standalone/README.md) descrive spazio, passaggi, cambio disco, aggiornamento e recupero dei download. L’utente finale non deve installare Python, Homebrew o un servizio web. Per il catalogo Mondello seleziona la cartella **PhotoMind** sul P3.
 
 Le sezioni Terminale che seguono documentano la precedente installazione web per sviluppo. Entrambe le versioni possono leggere lo stesso archivio. Per indicizzare e modificare progetti usa un’app alla volta.
 

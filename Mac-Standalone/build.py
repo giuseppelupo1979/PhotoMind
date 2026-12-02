@@ -101,6 +101,15 @@ def build(args):
             (tools / "LICENSE-imageio-ffmpeg.txt").write_bytes(
                 z.read(next(n for n in z.namelist() if n.endswith("/licenses/LICENSE")))
             )
+        # The imageio binary is built with --enable-gpl: ship its own licence and configuration.
+        version = subprocess.run([tools / "ffmpeg", "-hide_banner", "-version"], capture_output=True, text=True).stdout
+        licence = subprocess.run([tools / "ffmpeg", "-hide_banner", "-L"], capture_output=True, text=True).stdout
+        (tools / "LICENSE-FFmpeg.txt").write_text(
+            "FFmpeg incluso in PhotoMind Studio, usato soltanto per convertire le note vocali in WAV.\n"
+            "Binario non modificato dal pacchetto imageio-ffmpeg indicato in components.json.\n"
+            "Sorgenti di FFmpeg: https://ffmpeg.org/download.html · https://git.ffmpeg.org/ffmpeg.git\n"
+            "Testo della GNU GPL: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html\n\n" + licence + "\n" + version
+        )
         shutil.copytree(REPO / "photomind/web", r / "web")
         shutil.copy2(REPO / "docs/STUDIO.md", r / "web/STUDIO.md")
         guide = r / "Guide"

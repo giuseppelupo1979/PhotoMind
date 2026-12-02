@@ -1,6 +1,6 @@
 # PhotoMind AI
 
-L’app corrente è **PhotoMind Studio 0.4.0 per Mac Apple Silicon**. Scarica il DMG dalla release oppure costruisci **Mac-Standalone/PhotoMind Studio.app** con gli script inclusi. Al primo avvio scegli disco e motori. **Base** offre ricerca fotografica con SigLIP 2. **Plus** aggiunge domande sull’immagine aperta con Qwen3-VL 8B quantizzato. [Guida desktop e installazione da zero](Mac-Standalone/README.md)
+L’app corrente è **PhotoMind Studio 0.4.1 per Mac Apple Silicon**. Scarica il DMG dalla release oppure costruisci **Mac-Standalone/PhotoMind Studio.app** con gli script inclusi. Al primo avvio scegli disco e motori. **Base** offre ricerca fotografica con SigLIP 2. **Plus** aggiunge domande sull’immagine aperta con Qwen3-VL 8B quantizzato. [Guida desktop e installazione da zero](Mac-Standalone/README.md)
 
 ## Schermate
 
@@ -21,13 +21,13 @@ La galleria adatta i controlli e le fotografie alla larghezza disponibile.
 
 </details>
 
-I sorgenti sono alla **0.4.1**, revisione del codice del 2 dicembre 2026: indicizzazione ripetuta circa cinque volte più veloce, conversione colore in sRGB, foto spostate riconosciute, pulizia dell’archivio e motore Mac che non si blocca durante le risposte di Qwen. Il DMG scaricabile resta la 0.4.0 finché non viene ricostruito. [Dettagli nel registro](CHANGELOG.md)
+I sorgenti sono alla **0.4.1**, revisione del codice del 2 dicembre 2026: indicizzazione ripetuta circa cinque volte più veloce, conversione colore in sRGB, foto spostate riconosciute, pulizia dell’archivio e motore Mac che non si blocca durante le risposte di Qwen. Il DMG della release 0.4.1 contiene queste correzioni. [Dettagli nel registro](CHANGELOG.md)
 
 Le catture mostrano la versione web locale con un catalogo dimostrativo di sole fotografie stock. L’app Mac riutilizza la stessa galleria e gli strumenti dello Studio. Fotografie di Koushalya Karthikeyan, scaricate gratuitamente da Pexels. [Crediti e licenza delle immagini](docs/screenshots/CREDITI.md)
 
 ## Scarica e avvia
 
-[Scarica PhotoMind Studio 0.4.0 per Mac Apple Silicon](https://github.com/giuseppelupo1979/PhotoMind/releases/tag/v0.4.0-macos)
+[Scarica PhotoMind Studio 0.4.1 per Mac Apple Silicon](https://github.com/giuseppelupo1979/PhotoMind/releases/tag/v0.4.1-macos)
 
 1. Apri il DMG e copia **PhotoMind Studio.app** nella cartella Applicazioni.
 2. Avvia l’app e scegli esplicitamente la cartella in cui conservare modelli AI, cache e catalogo, sul disco interno o su un disco esterno.

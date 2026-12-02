@@ -79,7 +79,8 @@ with tempfile.TemporaryDirectory() as test:
     try:
         assert app.ask("state")["tier"] == "plus"
         pics = app.api("/api/photos")["results"]
-        assert len(pics) == 25
+        # The personal catalog may hold more than the 25 Mondello photos; the fixture needs these three.
+        assert {"_DSF8429-Modifica.jpg", "_DSC6977-Modifica.jpg", "_R005416.JPG"} <= {p["name"] for p in pics}
         for key, name, question in [
             (
                 "ritratto",

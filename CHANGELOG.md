@@ -14,6 +14,8 @@ Revisione completa del codice eseguita con Claude Opus 5.5 su richiesta di Giuse
 
 **Manutenzione.** Versione 0.4.1 coerente in pacchetto, API e app. Configurazione scritta in modo atomico anche dalla CLI. Codice Python formattato e verificato con ruff. Tredici test nuovi per il catalogo e due per il motore Mac. Il plug-in Lightroom è documentato come eccezione esplicita alla regola di non scrivere nei cataloghi.
 
+**Release.** DMG 0.4.1 ricostruito e pubblicato come v0.4.1-macos. Il bundle include ora `tools/LICENSE-FFmpeg.txt`: il binario FFmpeg di imageio è compilato con `--enable-gpl` e il pacchetto 0.4.0 allegava soltanto la licenza BSD di imageio. I collaudi del bundle e della finestra accettano un catalogo personale più ampio del campione Mondello.
+
 ## Pubblicazione GitHub · 2 dicembre 2026
 
 Repository pubblico PhotoMind con sorgenti, manuali, script di build e release Mac di sviluppo. README con installazione dal DMG, scelta dei motori e limiti verificati.

@@ -1,10 +1,10 @@
 # PhotoMind Studio per Mac
 
-App desktop 0.4.0 per Mac Apple Silicon. Il bundle contiene la finestra macOS, il motore di ricerca, Python, llama.cpp e gli strumenti di esportazione. Per utilizzare l’app basta il Finder. L’inizializzazione scarica soltanto i file della scelta confermata. La ricerca e l’analisi successive funzionano offline.
+App desktop 0.4.1 per Mac Apple Silicon. Il bundle contiene la finestra macOS, il motore di ricerca, Python, llama.cpp e gli strumenti di esportazione. Per utilizzare l’app basta il Finder. L’inizializzazione scarica soltanto i file della scelta confermata. La ricerca e l’analisi successive funzionano offline.
 
 ## Installare da zero
 
-1. Scarica **PhotoMind-Studio-0.4.0-arm64.dmg** dalla [release GitHub](https://github.com/giuseppelupo1979/PhotoMind/releases/tag/v0.4.0-macos) e aprilo. Trascina **PhotoMind Studio** in **Applicazioni** o in una tua cartella e aprila. Sul Mac di sviluppo è già disponibile anche dentro **codice → PhotoMind → Mac-Standalone**.
+1. Scarica **PhotoMind-Studio-0.4.1-arm64.dmg** dalla [release GitHub](https://github.com/giuseppelupo1979/PhotoMind/releases/tag/v0.4.1-macos) e aprilo. Trascina **PhotoMind Studio** in **Applicazioni** o in una tua cartella e aprila. Sul Mac di sviluppo è già disponibile anche dentro **codice → PhotoMind → Mac-Standalone**.
 2. Nella finestra **Prepara PhotoMind Studio**, premi **Scegli cartella**. Per usare il disco interno scegli una cartella scrivibile, per esempio dentro Documenti. Per usare un disco esterno seleziona il volume o una sua cartella. PhotoMind conserva i dati in una sottocartella chiamata **PhotoMind**. Se ne scegli una già chiamata così, usa quella esatta.
 3. Scegli **Base** o **Plus**. Leggi la destinazione effettiva, lo spazio disponibile e il download stimato. Premi **Prepara l’app**. Una connessione Internet serve per i file mancanti. La preparazione controlla le impronte dei file. Mantieni collegato il disco fino all’apertura della galleria.
 4. Se la galleria è vuota, premi **Indicizza una cartella → Scegli cartella nel Finder**. Seleziona le foto, scegli il numero massimo e avvia. Gli originali vengono aperti in lettura. Su un catalogo esistente ritrovi le foto i cui originali sono ancora disponibili.

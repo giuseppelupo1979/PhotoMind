@@ -48,11 +48,12 @@ final class WindowCheck {
             app.prepare.performClick(nil);step=2
         case 2:
             guard app.workspace != nil,!app.settingsVisible else{return}
-            js("document.querySelectorAll('#gallery article').length"){ if $0 as? Int == 25 {self.step=3} }
+            // The personal catalog may contain more than the 25 Mondello photos.
+            js("document.querySelectorAll('#gallery article').length"){ if ($0 as? Int ?? 0) >= 25 {self.step=3} }
         case 3:
             js("document.querySelector('#query').value='occhi';document.querySelector('#search-form').requestSubmit();true"){_ in self.step=4}
         case 4:
-            js("document.querySelector('#results-title')?.textContent.includes('occhi') && document.querySelectorAll('#gallery article').length===2 && document.querySelector('#gallery img')?.naturalWidth>0"){if $0 as? Bool == true {self.step=5}}
+            js("document.querySelector('#results-title')?.textContent.includes('occhi') && document.querySelectorAll('#gallery article').length>=2 && document.querySelector('#gallery img')?.naturalWidth>0"){if $0 as? Bool == true {self.step=5}}
         case 5:
             js("document.querySelector('.card-image').click(); document.querySelector('#photo-dialog').open"){result in
                 guard result as? Bool == true else{self.fail("Anteprima");return}
@@ -85,7 +86,7 @@ final class WindowCheck {
             js("document.querySelectorAll('#color-hits .card').length"){n in
                 if (n as? Int ?? 0)>0 {
                     self.finished=true;print("Wizard, galleria, foto e Studio verificati:",self.tier)
-                    self.app.engine.stop();NSApp.terminate(nil)
+                    self.app.engine?.stop();NSApp.terminate(nil)
                 }
             }
         default:break

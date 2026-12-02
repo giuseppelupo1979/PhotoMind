@@ -2,7 +2,7 @@
 
 ## Stato corrente · revisione 0.4.1
 
-Il 2 dicembre 2026 Claude Opus 5.5 ha rivisto tutto il codice e applicato le correzioni elencate nel registro 0.4.1: guardie dello storage con verifica UUID in cache per 3 s, lettura immagini centralizzata in `photomind/imaging.py` con conversione sRGB, indicizzazione oltre il limite, ricollegamento delle foto spostate, pulizia dell’archivio, preparazione delle cache Studio, motore Mac concorrente e riavviabile, conferma per swipe e ricaricamento nello Studio. Le misure sono nell’ultima sezione del collaudo. Da fare: ricostruire e pubblicare il DMG 0.4.1, provare nell’app compilata swipe e riavvio del motore, scegliere una licenza per il codice.
+Il 2 dicembre 2026 Claude Opus 5.5 ha rivisto tutto il codice e applicato le correzioni elencate nel registro 0.4.1: guardie dello storage con verifica UUID in cache per 3 s, lettura immagini centralizzata in `photomind/imaging.py` con conversione sRGB, indicizzazione oltre il limite, ricollegamento delle foto spostate, pulizia dell’archivio, preparazione delle cache Studio, motore Mac concorrente e riavviabile, conferma per swipe e ricaricamento nello Studio. Le misure sono nell’ultima sezione del collaudo. Il DMG 0.4.1 è pubblicato nella release v0.4.1-macos. Da fare: provare a mano nell’app swipe con modifiche non salvate e riavvio del motore dopo un’interruzione, scegliere una licenza per il codice, valutare un FFmpeg in licenza LGPL o la conversione audio con AVFoundation.
 
 ## Stato corrente · app Mac 0.4
 
@@ -26,7 +26,7 @@ La navigazione usa otto azioni in `web/studio.html` e un menu nativo sotto 741 p
 
 ## Intento dell’utente
 
-Giuseppe vuole cercare nel proprio archivio fotografico in linguaggio naturale, mantenendo elaborazione e dati locali. Tutti i pesi e le cache AI devono stare sul P3. La cartella di lavoro deve contenere sorgenti, manuale completo, istruzioni da zero e tutto il necessario perché un altro LLM prosegua. In futuro desidera un video YouTube completo; ora è stato preparato soltanto un dossier. Il repository pubblico è https://github.com/giuseppelupo1979/PhotoMind. La release v0.4.0-macos contiene il DMG.
+Giuseppe vuole cercare nel proprio archivio fotografico in linguaggio naturale, mantenendo elaborazione e dati locali. Tutti i pesi e le cache AI devono stare sul P3. La cartella di lavoro deve contenere sorgenti, manuale completo, istruzioni da zero e tutto il necessario perché un altro LLM prosegua. In futuro desidera un video YouTube completo; ora è stato preparato soltanto un dossier. Il repository pubblico è https://github.com/giuseppelupo1979/PhotoMind. La release v0.4.1-macos contiene il DMG corrente; v0.4.0-macos resta disponibile.
 
 ## Stato da cui ripartire
 
