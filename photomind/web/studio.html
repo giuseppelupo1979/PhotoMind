@@ -1,25 +1,148 @@
-<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studio fotografico · PhotoMind</title><link rel="icon" href="/assets/icon.svg"><link rel="stylesheet" href="/assets/studio.css"><script type="module" src="/assets/studio.js"></script></head><body>
-<header><a href="/">← Galleria</a><h1>Studio fotografico</h1><a href="/manuale-studio" target="_blank" rel="noopener">Manuale</a><div class="project-controls"><label>Progetto <select id="projects"></select></label><button id="new">Nuovo</button><button id="save">Salva progetto</button></div></header>
-<main><p id="status" role="status" aria-live="polite">Apertura dello studio…</p>
-<nav aria-label="Strumenti"><button data-tab="board">Tavolo di editing</button><button data-tab="details">Dettagli</button><button data-tab="colori">Affinità cromatiche</button><button data-tab="discover">Riscoperte</button><button data-tab="original">Trova originale</button><button data-tab="place">Torna sul posto</button><button data-tab="wall">Parete</button><button data-tab="decisions">Decisioni</button></nav>
-<section id="picker"><div class="pick"><label>Foto A · riferimento <select id="pickA"></select></label><img id="imageA" alt="Foto A"><small id="captureA"></small></div><div class="pick"><label>Foto B · confronto <select id="pickB"></select></label><img id="imageB" alt="Foto B"><small id="captureB"></small></div></section>
-<section id="board" class="panel"><h2>Tavolo di editing</h2><label>Intenzione della serie <input id="brief" maxlength="1500" placeholder="Otto immagini sul rapporto fra persone e mare"></label>
-<div class="actions"><label>Versione <select id="edition"><option value="a">A</option><option value="b">B</option></select></label><button id="copy-edition">Copia nell’altra versione</button><button id="compare-editions">Confronta A e B</button><button id="undo">Annulla modifica</button><button id="add">Aggiungi foto A</button><button id="suggest-sequence">Proponi sequenza dal brief</button></div>
-<div id="strip" class="cards"></div><details><summary>Confronto A/B con ingrandimento sincronizzato</summary><label>Ingrandimento <input id="zoom" type="range" min="1" max="6" step=".25" value="2"></label><p>Fai clic su uno dei due dettagli per spostare entrambi sullo stesso punto relativo.</p><div class="compare"><canvas id="zoomA"></canvas><canvas id="zoomB"></canvas></div></details><div id="alternatives"></div><div id="editions-view"></div><div class="actions"><button id="pdf">Scarica provino PDF</button><button id="tsv">Sequenza per Lightroom</button></div></section>
-<section id="details" class="panel" hidden><h2>Ricerca per dettaglio</h2><label>Descrizione <input id="detail-text" placeholder="Occhi, una mano, una grata…" maxlength="500"></label><label>Pertinenza <select id="detail-relevance"><option value="bilanciata">Bilanciata</option><option value="stretta">Stretta</option><option value="ampia">Ampia</option></select></label><button id="detail-search">Cerca il dettaglio nelle foto</button>
-<p>Per cercare da una fotografia, trascina un rettangolo sulla foto A qui sotto.</p><canvas id="cropA" aria-label="Ritaglia la foto A"></canvas><div class="actions"><label>Segui <select id="detail-mode"><option value="semantic">il soggetto</option><option value="geometry">la geometria</option><option value="light">la luce</option></select></label><button id="crop-search">Cerca dal ritaglio</button><button id="reset-crop">Usa tutta la foto</button></div><div id="detail-hits" class="cards"></div></section>
-<section id="colori" class="panel" hidden><h2>Affinità cromatiche</h2>
-<div class="actions"><label>Colore o combinazione <input id="color-query" maxlength="160" value="arancio" placeholder="Arancio, colori del tramonto, blu e oro…"></label><label>Campione a scelta <input type="color" id="color-picker" value="#eb842a"></label><button id="use-color">Usa il campione</button></div>
-<div class="actions" id="color-presets"><button data-color="arancio">Arancio</button><button data-color="tramonto">Tramonto</button><button data-color="mare">Mare</button><button data-color="bosco">Bosco</button><button data-color="terra">Terra</button><button data-color="ora blu">Ora blu</button></div>
-<div class="actions"><label>Superficie minima nella foto <select id="color-min"><option value=".02">Accento · 2%</option><option value=".10" selected>Presenza · 10%</option><option value=".30">Dominante · 30%</option><option value=".50">Metà foto · 50%</option></select></label><label><input id="color-all" type="checkbox"> Richiedi tutti i colori</label><button id="color-go">Cerca per colore</button></div>
-<details id="color-example"><summary>Parti dai colori di una fotografia</summary><p>Trascina sulla foto A per isolare una zona, oppure usa l’immagine intera.</p><canvas id="cropColor"></canvas><div class="actions"><button id="color-crop-reset">Usa tutta la foto A</button><button id="color-crop-go">Cerca la palette di A</button></div></details>
-<p id="color-meta" role="status"></p><div id="color-target"></div><div class="cards" id="color-hits"></div></section>
-<section id="discover" class="panel" hidden><h2>Accostamenti nell’archivio</h2><p>Le foto A e B definiscono il riferimento. Descrivi ciò che le accomuna.</p><input id="theme" maxlength="1000" placeholder="Figure isolate dietro una struttura"><label><input id="different" type="checkbox" checked> Cerca soltanto in altri servizi o date di scatto</label><button id="discover-go">Cerca accostamenti</button><div id="discover-hits" class="cards"></div><h3>Riscoperte salvate</h3><div id="saved-hits" class="cards"></div><button id="clear-dismissed">Riconsidera le escluse</button></section>
-<section id="original" class="panel" hidden><h2>Trova l’originale</h2><label>Ritaglio, JPEG esportato o fotografia di una stampa <input id="source-file" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="original-go">Confronta con gli originali indicizzati</button><p id="original-status"></p><div id="original-hits" class="cards"></div></section>
-<section id="place" class="panel" hidden><h2>Torna sul posto</h2><p>Scegli A come fotografia storica. I riferimenti geometrici servono per ritrovare l’inquadratura.</p><div class="actions"><button id="place-find">Trova riprese compatibili</button><button id="place-align">Allinea B ad A</button><button id="ghost">Scarica sagoma per il telefono</button></div><div id="place-hits" class="cards"></div><p>Fai clic su due riferimenti stabili per segnarli sulla sagoma. Un terzo clic ricomincia la scelta.</p><canvas id="overlay"></canvas><label>Passaggio da A a B <input id="blend" type="range" min="0" max="100" value="50"></label><button id="diptych">Scarica il dittico</button></section>
-<section id="wall" class="panel" hidden><h2>Parete in scala</h2><div class="actions"><label>Larghezza parete (cm) <input id="wall-w" step=".1" type="number" min="20" max="5000"></label><label>Altezza (cm) <input id="wall-h" step=".1" type="number" min="20" max="2000"></label><button id="wall-size">Applica misure</button></div>
-<label>Foto frontale ritagliata sui quattro bordi della parete <input id="wall-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
-<div class="actions"><label>Larghezza stampa (cm) <input id="print-w" type="number" min="2" max="500" step=".1" value="60"></label><label>Margine cornice per lato (cm) <input id="border" type="number" min="0" max="50" step=".1" value="2"></label><button id="wall-add">Appendi foto A</button></div><canvas id="elevation"></canvas><div id="frames"></div><div class="actions"><button id="wall-plan">Scarica prospetto quotato</button><button id="a4">Prova A4 della stampa selezionata</button></div><p>Per scegliere il punto della prova A4, fai clic dentro la stampa sulla parete. Trascina una cornice per riposizionarla.</p></section>
-<section id="decisions" class="panel" hidden><h2>Diario delle decisioni</h2><p>Foto A è l’alternativa, B è quella scelta. Segna il dettaglio decisivo trascinando sulla foto B.</p><canvas id="cropB"></canvas><label>Perché scegli B? <textarea id="reason" maxlength="4000"></textarea></label><div class="actions"><button id="record">Registra nota vocale</button><button id="end-record" disabled>Termina registrazione</button><label>Oppure allega una nota audio <input id="voice-file" type="file" accept="audio/*"></label><button id="log-choice">Memorizza decisione</button></div><div id="history"></div><button id="xml">Scarica sequenza Final Cut</button></section>
-</main><dialog id="new-dialog"><form method="dialog"><h2>Nuovo progetto</h2><label>Nome <input id="new-name" required maxlength="140"></label><div class="actions"><button value="cancel" formnovalidate>Annulla</button><button value="create">Crea</button></div></form></dialog>
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Studio fotografico · PhotoMind</title>
+  <link rel="icon" href="/assets/icon.svg"><link rel="stylesheet" href="/assets/studio.css">
+  <script type="module" src="/assets/studio.js"></script>
+</head>
+<body>
+<a class="skip" href="#studio-workspace">Vai allo strumento attivo</a>
+<header class="mast">
+  <a class="brand" href="/" aria-label="PhotoMind, galleria"><img src="/assets/icon.svg" width="30" height="30" alt="">PhotoMind</a>
+  <h1>Studio fotografico</h1>
+  <div class="project-controls"><label>Progetto <select id="projects"></select></label><button id="new">Nuovo</button><button id="save">Salva progetto</button></div>
+  <a href="/">Galleria</a><a href="/manuale-studio" target="_blank" rel="noopener">Manuale</a>
+</header>
+<nav role="tablist" aria-label="Strumenti fotografici">
+  <button data-tab="board">Componi una serie</button><button data-tab="details">Cerca un dettaglio</button>
+  <button data-tab="colori">Cerca per colore</button><button data-tab="discover">Collega servizi diversi</button>
+  <button data-tab="original">Ritrova l’originale</button><button data-tab="place">Confronta un luogo</button>
+  <button data-tab="wall">Progetta la parete</button><button data-tab="decisions">Annota una scelta</button>
+</nav>
+<label class="tool-select">Strumento <select id="tool-select"><option value="board">Componi una serie</option><option value="details">Cerca un dettaglio</option><option value="colori">Cerca per colore</option><option value="discover">Collega servizi diversi</option><option value="original">Ritrova l’originale</option><option value="place">Confronta un luogo</option><option value="wall">Progetta la parete</option><option value="decisions">Annota una scelta</option></select></label>
+<main id="studio-workspace">
+<p id="status" role="status" aria-live="polite">Apertura dello studio…</p>
+<p id="no-pictures" hidden>Per iniziare scegli una cartella di foto. <a href="/?indicizza=1">Apri l’indicizzazione in Galleria</a>.</p>
+<section id="board" class="panel">
+  <div class="tool-intro"><h2>Componi una serie</h2><p>Scegli uno scatto in Foto A e aggiungilo alla serie. Trascina le fotografie per decidere in quale ordine mostrarle, poi confronta due possibili montaggi.</p>
+    <details class="guide"><summary>Come si usa</summary><ol>
+      <li>Scegli il primo scatto dal menu Foto A e premi <b>Aggiungi foto A</b>. Ripeti per ogni foto. Puoi anche descrivere la serie e chiedere una proposta.</li>
+      <li>Scambia i posti trascinando le schede o usando le frecce. <b>Blocca</b> fissa un posto. <b>Alternative</b> cerca un possibile sostituto da confrontare in Foto B.</li>
+      <li>Con <b>Copia nell’altra versione</b> ottieni un secondo ordine da modificare. Salva il progetto o scarica il provino PDF della versione attiva.</li>
+    </ol><p>Ad esempio, apri con il lungomare vuoto e chiudi con le persone rivolte verso il mare. Nella seconda versione prova l’ordine inverso.</p></details>
+  </div>
+  <div class="board-settings"><label>Montaggio attivo <select id="edition"><option value="a">Versione A</option><option value="b">Versione B</option></select></label>
+    <details class="work-option" id="series-idea"><summary>Proponi una sequenza da un tema</summary><div class="actions"><label>Descrivi la serie <input id="brief" maxlength="1500" placeholder="Otto immagini sul rapporto fra persone e mare"></label><button id="suggest-sequence">Proponi sequenza dalla descrizione</button></div></details>
+  </div>
+  <div data-picker-slot>
+    <div id="picker">
+      <div class="pick" id="slotA"><label><span id="roleA">Foto A · da aggiungere</span><select id="pickA"></select></label><div class="pick-actions"><button class="browse" id="browseA" type="button" aria-label="Scegli foto A dalle immagini">Scegli per immagine</button><button id="add" class="primary">Aggiungi foto A</button></div><button class="photo-open" type="button" aria-label="Ingrandisci la foto A"><img id="imageA" alt="Foto A"></button><small id="captureA"></small></div>
+      <div class="pick" id="slotB"><label><span id="roleB">Foto B · alternativa da confrontare</span><select id="pickB"></select></label><div class="pick-actions"><button class="browse" id="browseB" type="button" aria-label="Scegli foto B dalle immagini">Scegli per immagine</button></div><button class="photo-open" type="button" aria-label="Ingrandisci la foto B"><img id="imageB" alt="Foto B"></button><canvas id="cropB" aria-label="Trascina sulla foto scelta per segnare il dettaglio decisivo" hidden></canvas><button id="enlarge-region" hidden>Ingrandisci la zona segnata</button><small id="captureB"></small></div>
+    </div>
+  </div>
+  <details class="work-option"><summary>Confronto A/B con ingrandimento sincronizzato</summary><label>Ingrandimento <input id="zoom" type="range" min="1" max="6" step=".25" value="2"></label><p>Fai clic su un punto di una delle due foto per centrare entrambe sulla stessa posizione relativa.</p><div class="compare"><canvas id="zoomA"></canvas><canvas id="zoomB"></canvas></div></details>
+  <h3>Sequenza del montaggio attivo</h3><div id="strip" class="cards"></div><div id="alternatives"></div>
+  <div class="actions"><button id="copy-edition">Copia nell’altra versione</button><button id="compare-editions">Confronta i due montaggi</button><button id="undo">Annulla modifica</button><button id="pdf">Scarica provino PDF</button><button id="tsv">Sequenza per Lightroom</button></div><div id="editions-view"></div>
+</section>
+<section id="details" class="panel" hidden>
+  <div class="tool-intro"><h2>Cerca un dettaglio</h2><p>Trova altre foto in cui compare un particolare, per esempio gli occhi o la trama di una rete. Il riquadro sul risultato mostra la zona da controllare.</p>
+    <details class="guide"><summary>Come si usa</summary><ol>
+      <li>Scrivi una parola, per esempio «occhi», e premi <b>Cerca il dettaglio nelle foto</b>. Scegli <b>Stretta</b> per filtrare più severamente i risultati deboli.</li>
+      <li>Se hai già un esempio, apri <b>Cerca da una zona della foto A</b>, scegli lo scatto e trascina un rettangolo sul particolare. Puoi cercare lo stesso soggetto, la geometria dei bordi o la distribuzione della luce.</li>
+      <li>Apri una foto per esaminare il riquadro in grande, oppure espandi <b>Ingrandisci il dettaglio</b> per vedere solo la regione proposta.</li>
+    </ol></details>
+  </div>
+  <div class="actions"><label>Particolare da trovare <input id="detail-text" placeholder="Occhi, una mano, una grata…" maxlength="500"></label><label>Pertinenza <select id="detail-relevance"><option value="bilanciata">Bilanciata</option><option value="stretta">Stretta</option><option value="ampia">Ampia</option></select></label><button id="detail-search" class="primary">Cerca il dettaglio nelle foto</button></div>
+  <details class="work-option" id="detail-example"><summary>Cerca da una zona della foto A</summary><div data-picker-slot></div><p>Trascina un rettangolo sul particolare da usare come esempio.</p><canvas id="cropA" aria-label="Seleziona il dettaglio della foto A"></canvas><div class="actions"><label>Confronta <select id="detail-mode"><option value="semantic">il soggetto</option><option value="geometry">la geometria</option><option value="light">la luce</option></select></label><button id="crop-search">Cerca dal ritaglio</button><button id="reset-crop">Usa tutta la foto</button></div></details>
+  <div id="detail-hits" class="cards"></div>
+</section>
+<section id="colori" class="panel" hidden>
+  <div class="tool-intro"><h2>Cerca per colore</h2><p>Accosta scatti che condividono una tinta o una palette. La stessa luce arancione può unire la foto di una bottega e quella della spiaggia.</p>
+    <details class="guide"><summary>Come si usa</summary><ol>
+      <li>Scrivi «arancio» e premi <b>Cerca per colore</b>, oppure scegli un pulsante come <b>Tramonto</b> per avviare subito la ricerca di quella palette.</li>
+      <li>Usa <b>Accento · 2%</b> per trovare anche un piccolo particolare e <b>Dominante · 30%</b> per richiedere più superficie. Dopo un cambio di soglia ripeti la ricerca.</li>
+      <li>Premi <b>Mostra dove</b> su un risultato per evidenziare i pixel compatibili. Puoi ingrandire la mappa, confrontare lo scatto in B o aggiungerlo alla serie.</li>
+    </ol><p>Per partire da uno scatto già scelto, apri il comando sotto i colori e traccia un rettangolo sulla foto A.</p></details>
+  </div>
+  <div class="actions"><label>Colore o combinazione <input id="color-query" maxlength="160" value="arancio" placeholder="Arancio, colori del tramonto, blu e oro…"></label><label>Campione a scelta <input type="color" id="color-picker" value="#eb842a"></label><button id="use-color">Usa il campione</button></div>
+  <div class="actions" id="color-presets"><button data-color="arancio">Arancio</button><button data-color="tramonto">Tramonto</button><button data-color="mare">Mare</button><button data-color="bosco">Bosco</button><button data-color="terra">Terra</button><button data-color="ora blu">Ora blu</button></div>
+  <div class="actions"><label>Superficie minima nella foto <select id="color-min"><option value=".02">Accento · 2%</option><option value=".10" selected>Presenza · 10%</option><option value=".30">Dominante · 30%</option><option value=".50">Metà foto · 50%</option></select></label><label><input id="color-all" type="checkbox"> Richiedi tutti i colori</label><button id="color-go" class="primary">Cerca per colore</button></div>
+  <details class="work-option" id="color-example"><summary>Parti dai colori di una fotografia</summary><div data-picker-slot></div><p>Trascina sulla foto A per isolare una zona, oppure usa l’immagine intera.</p><canvas id="cropColor"></canvas><div class="actions"><button id="color-crop-reset">Usa tutta la foto A</button><button id="color-crop-go">Cerca la palette di A</button></div></details>
+  <p id="color-meta" role="status"></p><div id="color-target"></div><div class="cards" id="color-hits"></div>
+</section>
+<section id="discover" class="panel" hidden>
+  <div class="tool-intro"><h2>Collega servizi diversi</h2><p>Parti da due fotografie che metteresti insieme. PhotoMind cerca un terzo scatto che possa entrare nella stessa serie, anche fra lavori di altri anni.</p>
+    <details class="guide"><summary>Come si usa</summary><ol>
+      <li>Scegli due riferimenti diversi nei menu A e B. Descrivi il loro legame, per esempio «una figura isolata dietro una grata».</li>
+      <li>Premi <b>Cerca accostamenti</b>. Con il filtro attivo entrano solo scatti di un’altra cartella o di un altro giorno di scatto riconoscibile. Se cerchi nello stesso servizio puoi disattivarlo.</li>
+      <li>Con <b>Affianca in B</b> vedi un candidato accanto ad A. <b>Conserva</b> lo mette fra le riscoperte del progetto e <b>Escludi</b> lo nasconde. Salva il progetto per ritrovare le scelte.</li>
+    </ol></details>
+  </div>
+  <div class="actions"><label>Che cosa accomuna le due foto? <input id="theme" maxlength="1000" placeholder="Figure isolate dietro una struttura"></label><label><input id="different" type="checkbox" checked> Cerca soltanto in altri servizi o date di scatto</label><button id="discover-go" class="primary">Cerca accostamenti</button></div>
+  <div data-picker-slot></div><div id="discover-hits" class="cards"></div><h3>Riscoperte salvate</h3><div id="saved-hits" class="cards"></div><button id="clear-dismissed">Riconsidera le escluse</button>
+</section>
+<section id="original" class="panel" hidden>
+  <div class="tool-intro"><h2>Ritrova l’originale</h2><p>Hai una foto ritagliata, un JPEG esportato o la foto di una stampa? Caricala per risalire al file da cui potrebbe provenire.</p>
+    <details class="guide"><summary>Come si usa</summary><ol>
+      <li>Scegli il file che hai a disposizione. L’originale che cerchi deve essere già stato indicizzato in Galleria.</li>
+      <li>Premi <b>Confronta con gli originali indicizzati</b>. Apri il risultato in grande. I punti verdi mostrano i dettagli coincidenti e la linea arancio il perimetro del ritaglio.</li>
+      <li>Se coincidono più scatti della stessa raffica, assegnali ad A e B per esaminarli. Con <b>Mostra nel Finder</b> raggiungi il file scelto.</li>
+    </ol></details>
+  </div>
+  <div class="actions"><label>Immagine da riconoscere · JPEG, PNG o WebP <input id="source-file" type="file" accept="image/jpeg,image/png,image/webp"></label><button id="original-go" class="primary">Confronta con gli originali indicizzati</button></div><p id="original-status"></p><div id="original-hits" class="cards"></div>
+  <details id="original-compare" class="work-option"><summary>Confronta due candidati affiancati</summary><div data-picker-slot></div></details>
+</section>
+<section id="place" class="panel" hidden>
+  <div class="tool-intro"><h2>Confronta un luogo</h2><p>Riconosci lo stesso punto di vista in due riprese e sovrapponile per vedere che cosa è cambiato. Puoi anche preparare una guida per tornarci con la fotocamera.</p>
+    <details class="guide"><summary>Come si usa</summary><ol>
+      <li>Scegli la vecchia inquadratura in A. Premi <b>Trova riprese compatibili</b> e assegna una candidata a B, oppure seleziona B tu stesso.</li>
+      <li>Premi <b>Allinea B ad A</b>. Quando l’allineamento riesce, sposta il cursore sotto la sovrapposizione per passare da una data all’altra.</li>
+      <li>Premi <b>Scarica il dittico</b> per ottenere le due immagini affiancate. Per una nuova uscita, segna due punti fissi sulla vista di A e scarica la sagoma trasparente da portare sul telefono.</li>
+    </ol></details>
+  </div>
+  <div class="actions"><button id="place-find" class="primary">Trova riprese compatibili</button><button id="place-align">Allinea B ad A</button></div><div data-picker-slot></div><div id="place-hits" class="cards"></div>
+  <h3>Sovrapposizione e riferimenti per la ripresa</h3><p>Fai clic su due punti stabili, come lo spigolo di un edificio e un lampione. Un terzo clic ricomincia la scelta.</p>
+  <p id="overlay-keys">Da tastiera, sposta il mirino con le frecce e premi Invio per segnare il punto.</p><canvas id="overlay" tabindex="0" aria-label="Segna due riferimenti per la ripresa" aria-describedby="overlay-keys"></canvas><div class="actions"><label>Passaggio da A a B <input id="blend" type="range" min="0" max="100" value="50" disabled></label><button id="inspect-overlay">Ingrandisci la sovrapposizione</button><button id="diptych">Scarica il dittico</button><button id="ghost">Scarica sagoma per il telefono</button></div>
+</section>
+<section id="wall" class="panel" hidden>
+  <div class="tool-intro"><h2>Progetta la parete</h2><p>Vedi quanto spazio occuperanno le stampe prima di appenderle. Inserisci le misure reali della parete, scegli una fotografia e appendila in scala.</p>
+    <details class="guide"><summary>Come si usa</summary><ol>
+      <li>Misura la parete in centimetri, inserisci larghezza e altezza e premi <b>Applica misure</b>. Come sfondo puoi caricare una foto frontale ritagliata sui quattro bordi.</li>
+      <li>Scegli la foto da appendere. Su una parete larga 400 cm prova, ad esempio, una stampa da 60 cm con 2 cm di margine per lato. Premi <b>Appendi foto A</b> e trascina la cornice dove la vuoi.</li>
+      <li>Scarica il <b>prospetto quotato</b> per leggere misure e distanze. Per controllare una stampa, fai clic su un suo particolare e scarica la <b>prova A4</b> da stampare al 100%.</li>
+    </ol></details>
+  </div>
+  <div class="wall-tools"><div class="actions"><label>Larghezza parete (cm) <input id="wall-w" step=".1" type="number" min="20" max="5000"></label><label>Altezza parete (cm) <input id="wall-h" step=".1" type="number" min="20" max="2000"></label><button id="wall-size">Applica misure</button></div>
+  <details class="work-option"><summary>Usa una foto della stanza come sfondo</summary><label>Foto frontale ritagliata sui quattro bordi della parete <input id="wall-file" type="file" accept="image/jpeg,image/png,image/webp"></label></details></div>
+  <div class="actions"><div data-picker-slot></div><label>Larghezza stampa (cm) <input id="print-w" type="number" min="2" max="500" step=".1" value="60"></label><label>Margine per lato (cm) <input id="border" type="number" min="0" max="50" step=".1" value="2"></label><button id="wall-add" class="primary">Appendi foto A</button></div>
+  <div class="wall-view"><canvas id="elevation" tabindex="0" aria-describedby="wall-keys" aria-label="Disposizione in scala delle stampe sulla parete"></canvas><p id="wall-empty">Parete vuota. Premi «Appendi foto A» per posizionare la prima stampa.</p></div><p id="wall-keys" hidden>Puoi spostare ogni cornice con le quote X e Y qui sotto. Per la prova A4 seleziona la stampa, poi fai clic sul particolare o usa le frecce sulla parete per spostare il punto di prova.</p><div id="frames"></div>
+  <div class="actions"><button id="inspect-wall">Vedi tutta la parete</button><button id="wall-plan">Scarica prospetto quotato</button><button id="a4">Prova A4 della stampa selezionata</button></div>
+</section>
+<section id="decisions" class="panel" hidden>
+  <div class="tool-intro"><h2>Annota una scelta</h2><p>Conserva il motivo per cui preferisci uno scatto a un altro. Il diario tiene insieme le due fotografie, il dettaglio decisivo e la tua spiegazione.</p>
+    <details class="guide"><summary>Come si usa</summary><ol>
+      <li>In A scegli l’alternativa. In B scegli lo scatto che tieni e trascina direttamente sulla foto B per segnare il punto che ha deciso il confronto.</li>
+      <li>Scrivi la motivazione, per esempio «qui gli occhi si vedono tra le maglie della rete». Puoi anche registrare o allegare una nota vocale. Poi premi <b>Memorizza decisione</b>.</li>
+      <li>Usa <b>Rivedi confronto e dettaglio</b> nel diario per ritrovare la scelta. <b>Scarica sequenza Final Cut</b> prepara un montaggio modificabile con scatti, ritaglio e voce disponibile.</li>
+    </ol></details>
+  </div>
+  <div data-picker-slot></div><label class="note">Perché scegli B? <textarea id="reason" maxlength="4000" placeholder="Quale dettaglio fa la differenza?"></textarea></label>
+  <div class="actions"><button id="log-choice" class="primary">Memorizza decisione</button><button id="record">Registra nota vocale</button><button id="end-record" disabled>Termina registrazione</button><label>Oppure allega una nota audio <input id="voice-file" type="file" accept="audio/*"></label></div><div id="history"></div><button id="xml">Scarica sequenza Final Cut</button>
+</section>
+</main>
+<template id="region-fields">
+  <details class="region-controls"><summary>Imposta il ritaglio da tastiera</summary>
+    <p>Indica la distanza dal bordo sinistro e superiore, poi larghezza e altezza. I valori sono percentuali della foto.</p>
+    <div class="actions"><label>Da sinistra (%) <input name="x" type="number" step="any" min="0" max="99"></label><label>Dall’alto (%) <input name="y" type="number" step="any" min="0" max="99"></label><label>Larghezza (%) <input name="w" type="number" step="any" min="1" max="100"></label><label>Altezza (%) <input name="h" type="number" step="any" min="1" max="100"></label><button type="button">Applica ritaglio</button></div>
+    <p class="region-feedback" role="status"></p>
+  </details>
+</template>
+<dialog id="chooser" aria-labelledby="chooser-title">
+  <div class="viewer-bar"><h2 id="chooser-title">Scegli una fotografia</h2><button id="chooser-close" autofocus>Chiudi ×</button></div>
+  <div class="chooser-tools"><label>Filtra per nome del file <input id="chooser-filter" type="search" autocomplete="off"></label><p id="chooser-count" role="status"></p></div>
+  <div id="chooser-photos"></div><button id="chooser-more" hidden>Mostra altre fotografie</button>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewer-name"><div class="viewer-bar"><strong id="viewer-name"></strong><button id="viewer-close" autofocus>Chiudi <span aria-hidden="true">×</span></button></div><img id="viewer-image" alt=""></dialog>
+<dialog id="new-dialog" aria-labelledby="new-heading"><form method="dialog"><h2 id="new-heading">Nuovo progetto</h2><label>Nome <input id="new-name" required maxlength="140"></label><div class="actions"><button value="cancel" formnovalidate>Annulla</button><button value="create">Crea</button></div></form></dialog>
 </body></html>

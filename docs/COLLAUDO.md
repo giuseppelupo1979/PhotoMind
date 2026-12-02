@@ -110,3 +110,11 @@ La prova browser in Chrome ha attraversato i sette strumenti e la ricerca cromat
 Il campione contiene JPEG ed esportazioni, con 20 file senza profilo incorporato e 5 con profilo sRGB. Un DNG sintetico è stato decodificato in RGB e un TIFF di prova con profilo LAB è stato convertito in sRGB. Per attestare la compatibilità di modelli specifici di fotocamera servono i relativi RAW reali. L’allineamento e la sagoma sono stati verificati su due riprese disponibili. Restano da provare un ritorno sul posto in anni diversi, una fotografia di stampa dietro vetro, la stampa fisica al 100%, l’importazione in una libreria Final Cut di lavoro e la creazione della raccolta in un catalogo Lightroom di prova. Le preferenze editoriali e cromatiche personali richiedono la valutazione del fotografo.
 
 I rapporti macchina e le schermate dimostrative sono in `docs/private/`. Gli script per ripetere il collaudo sono indicati in [Sviluppo](SVILUPPO.md).
+
+## Usabilità dell’interfaccia Studio · 2 dicembre 2026
+
+Nel browser Chrome sono stati percorsi gli otto strumenti con la galleria Mondello e progetti di prova separati. Le prove hanno incluso salvataggio e riapertura, scelta visiva di A/B, ricerca per nome nel selettore, apertura delle immagini con Invio e ritorno al comando iniziale con Esc, ritaglio da tastiera, segnalazione dei riferimenti sulla sagoma, parete ingrandita e controllo della sequenza esportata.
+
+Sulla stessa fotografia, alla stessa dimensione della finestra di 2112 × 1080 pixel CSS, il confronto affiancato è passato da circa 241 × 160 a 1039 × 690 pixel effettivi di immagine. L’area di lavoro dello Studio passa da 1460 a 2112 pixel di larghezza. Sui lati rimane un piccolo bordo di 14 pixel. Le proporzioni dello scatto determinano l’area realmente occupata.
+
+Controllati Studio e Galleria a 320, 390, 640, 768, 1024, 1536 e 2112 pixel di larghezza. Nessuna delle otto schede ha richiesto scorrimento orizzontale. Provati anche ingrandimento della pagina al 200% tramite CSS, emulazione touch, albero di accessibilità della guida Parete e percorso da archivio vuoto all’apertura dell’indicizzazione. Superati i 21 test Python e il percorso browser di regressione. Queste prove tecniche non comprendono sessioni osservate con utenti o una certificazione di accessibilità.

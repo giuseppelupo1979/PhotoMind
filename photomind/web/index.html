@@ -1,24 +1,22 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PhotoMind AI</title><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/app.js" defer></script></head>
 <body>
-<aside class="sidebar">
-  <a class="brand" href="/" aria-label="PhotoMind, home"><img src="/assets/icon.svg" alt=""><span>PhotoMind<span class="brand-ai">AI</span></span></a>
-  <div class="side-label">IL TUO ARCHIVIO</div>
-  <button id="all" class="nav active"><span>▧ &nbsp; Tutte le fotografie</span><span id="nav-count">0</span></button>
-  <div class="collection"><span class="tiny">CARTELLA DEL CAMPIONE</span><strong id="source-label">Nessuna cartella</strong><p>Le fotografie restano dove sono. PhotoMind conserva soltanto indice e anteprime.</p><button id="open-index" class="secondary">＋ Indicizza una cartella</button></div>
-  <div class="side-bottom"><div class="storage-dot"></div><strong>La tua AI, sul tuo Mac.</strong><p>Elaborazione locale<br>Modelli sul disco P3<br>Originali in sola lettura</p><span class="version">Studio 0.2 · SigLIP 2</span></div>
-</aside>
+<a href="#gallery-start" class="skip">Vai alle fotografie</a>
+<header class="catalog-bar">
+  <a class="brand" href="/" aria-label="PhotoMind, galleria"><img src="/assets/icon.svg" alt=""><span>PhotoMind</span></a>
+  <div class="catalog-links"><a class="secondary" href="/studio">Apri Studio fotografico</a><a class="secondary" id="to-color" href="/studio#colori">Cerca per colore</a></div>
+  <span id="connection" class="badge">Connessione…</span>
+</header>
 <main>
-  <header><span class="eyebrow">UNA NUOVA PROSPETTIVA SUL TUO ARCHIVIO</span><span id="connection" class="badge">Connessione…</span></header>
-  <p><a class="secondary" href="/studio">Apri Studio fotografico ↗</a> · <a class="secondary" id="to-color" href="/studio#colori">Cerca per colore</a></p>
-  <section class="intro"><h1>Ritrova ciò che <em>ricordi.</em></h1><p>Una luce, una scena, un’atmosfera. Descrivi la fotografia che hai in mente.</p></section>
+  <section class="intro"><h1>Cerca nelle tue fotografie</h1><p>Descrivi una scena, un soggetto o una luce. Apri una fotografia per esaminarla a tutta finestra.</p></section>
   <form id="search-form" class="search"><span aria-hidden="true">⌕</span><input id="query" aria-label="Descrizione della fotografia" placeholder="Persone sulla spiaggia, ombre e luce del tramonto…" maxlength="500" autocomplete="off"><button type="submit" id="search-button">Cerca <span aria-hidden="true">↗</span></button></form>
   <div class="suggestions"><label class="relevance-control">Ricerca <select id="relevance"><option value="bilanciata" selected>Bilanciata</option><option value="stretta">Stretta</option><option value="ampia">Ampia</option></select></label><span>PROVA</span><button data-query="persone che passeggiano sulla spiaggia">Persone sulla spiaggia</button><button data-query="mare e barche">Mare e barche</button><button data-query="occhi">Occhi</button></div>
   <p id="no-matches" role="status" hidden></p>
   <div id="notice" role="status" aria-live="polite" hidden></div>
-  <section class="results"><div class="results-heading"><div><h2 id="results-title">Il tuo primo sguardo</h2><p id="results-meta">Caricamento dell’archivio…</p></div><button id="reset" class="text-button" hidden>Mostra tutte ↗</button></div><div id="gallery" class="gallery"></div><div id="empty" class="empty" hidden><span>✦</span><h3>Ogni fotografia ha qualcosa da raccontare.</h3><p>Indicizza una piccola cartella per iniziare a esplorare il tuo archivio.</p><button id="empty-index" class="primary">Scegli il campione</button></div></section>
-  <footer><span>PRIVATO, PER NATURA.</span><span>I punteggi misurano la similarità; non sono probabilità.</span><button id="shutdown" class="text-button">Chiudi PhotoMind</button></footer>
+  <section class="results" id="gallery-start" tabindex="-1">
+    <div class="catalog-tools"><button id="all" type="button">Tutte le fotografie <span id="nav-count"></span></button><button id="open-index" type="button">Indicizza una cartella</button><span>Ultima cartella · <strong id="source-label">Nessuna cartella</strong></span></div><div class="results-heading"><div><h2 id="results-title">Il tuo primo sguardo</h2><p id="results-meta">Caricamento dell’archivio…</p></div><button id="reset" class="text-button" hidden>Mostra tutte ↗</button></div><div id="gallery" class="gallery"></div><div id="empty" class="empty" hidden><span>✦</span><h3>La galleria è vuota</h3><p>Indicizza una piccola cartella per iniziare a esplorare il tuo archivio.</p><button id="empty-index" class="primary">Scegli il campione</button></div></section>
+  <footer><span>Un punteggio più alto indica maggiore somiglianza.</span><button id="shutdown" class="text-button">Chiudi PhotoMind</button></footer>
 </main>
-<dialog id="index-dialog"><form id="index-form"><div class="dialog-top"><span class="eyebrow">IL PRIMO PASSO</span><button type="button" class="close" data-close="index-dialog" aria-label="Chiudi">×</button></div><h2>Una cartella, nuove connessioni.</h2><p>Inserisci il percorso di una cartella sul Mac. Gli originali saranno soltanto letti.</p><label for="folder">Cartella delle fotografie</label><input id="folder" required placeholder="/Users/…/Fotografie"><label for="limit">Numero massimo di immagini</label><input id="limit" type="number" min="1" max="200" value="50" required><p class="hint">JPEG, PNG, TIFF, WebP e HEIC. Sono supportati anche DNG, NEF, ARW, CR2/3, RAF, ORF e RW2 decodificabili da LibRaw. Il modello deve essere già installato su P3.</p><button type="submit" class="primary">Avvia indicizzazione</button></form></dialog>
-<dialog id="photo-dialog"><div class="dialog-top"><span id="detail-name"></span><button type="button" class="close" data-close="photo-dialog" aria-label="Chiudi">×</button></div><img id="detail-image" alt=""><div class="photo-info"><p id="detail-path"></p><button id="detail-similar" class="primary">Trova fotografie simili ↗</button></div></dialog>
+<dialog id="index-dialog"><form id="index-form"><div class="dialog-top"><button type="button" class="close" data-close="index-dialog" aria-label="Chiudi">×</button></div><h2>Indicizza una cartella</h2><p>Inserisci il percorso di una cartella sul Mac. Gli originali saranno soltanto letti.</p><label for="folder">Cartella delle fotografie</label><input id="folder" required placeholder="/Users/…/Fotografie"><label for="limit">Numero massimo di immagini</label><input id="limit" type="number" min="1" max="200" value="50" required><p class="hint">JPEG, PNG, TIFF, WebP e HEIC. Sono supportati anche DNG, NEF, ARW, CR2/3, RAF, ORF e RW2 decodificabili da LibRaw. Il modello deve essere già installato su P3.</p><button type="submit" class="primary">Avvia indicizzazione</button></form></dialog>
+<dialog id="photo-dialog" aria-labelledby="detail-name"><div class="dialog-top"><span id="detail-name"></span><button type="button" class="close" data-close="photo-dialog" aria-label="Chiudi anteprima">Chiudi ×</button></div><img id="detail-image" alt=""><div class="photo-info"><p id="detail-path"></p><button id="detail-similar" class="primary">Trova fotografie simili ↗</button></div></dialog>
 </body></html>

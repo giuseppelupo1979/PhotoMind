@@ -24,6 +24,17 @@ if(!url||!output||!['localhost','127.0.0.1'].includes(new URL(url).hostname))thr
       await d.saveAs(path.join(output,filename));
     }
     await until(()=>document.querySelector('#status').textContent.includes('fotografie disponibili'));
+    await page.locator('#tab-board').focus();await page.keyboard.press('ArrowRight');
+    assert.equal(await page.locator('#tab-details').getAttribute('aria-selected'),'true');
+    await page.keyboard.press('Home');await page.keyboard.press('Tab');
+    await clicks(['browseA']);await page.fill('#chooser-filter','8429');
+    const visual=page.locator('#chooser-photos button');assert.equal(await visual.count(),1);
+    await visual.first().focus();await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#chooser').isVisible(),false);
+    assert.ok(await page.locator('#browseA').evaluate(b=>b===document.activeElement));
+    await page.locator('#slotA .photo-open').focus();await page.keyboard.press('Enter');
+    assert.ok(await page.locator('#viewer').isVisible());await page.keyboard.press('Escape');
+    assert.ok(await page.locator('#slotA .photo-open').evaluate(b=>b===document.activeElement));
     await clicks(['new']);await page.fill('#new-name','Collaudo isolato Mondello');await page.locator('[value="create"]').click();
     await until(()=>document.querySelector('#status').textContent.includes('Nuovo progetto'));
     await select('A',17);await clicks(['add']);await select('A',18);await clicks(['add']);
@@ -33,12 +44,17 @@ if(!url||!output||!['localhost','127.0.0.1'].includes(new URL(url).hostname))thr
     await page.locator('#strip .card').nth(1).getByRole('button',{name:'Alternative',exact:true}).click();
     await page.locator('#alternatives .card').first().waitFor();
     await dl('pdf','provino.pdf');await dl('tsv','sequenza.tsv');
-    await page.fill('#brief','persone sulla spiaggia');await clicks(['suggest-sequence']);
+    await page.locator('#series-idea > summary').click();await page.fill('#brief','persone sulla spiaggia');await clicks(['suggest-sequence']);
     await until(()=>document.querySelector('#status').textContent.includes('Proposta di')||document.querySelector('#status').textContent.includes('non ha prodotto'));
     assert.equal(await page.locator('#strip .locked strong').count(),1);
     await tab('details');await page.fill('#detail-text','occhi');await clicks(['detail-search']);
     await page.locator('#detail-hits canvas').first().waitFor();assert.equal(await page.locator('#detail-hits .card').count(),2);
     await page.screenshot({path:path.join(output,'ricerca.png')});
+    await page.locator('#detail-example > summary').click();
+    const region=page.locator('#cropA + .region-controls');await region.locator('summary').click();
+    for(const [name,value] of Object.entries({x:20,y:25,w:40,h:35}))await region.locator('[name="'+name+'"]').fill(String(value));
+    await region.getByRole('button',{name:'Applica ritaglio'}).focus();await page.keyboard.press('Enter');
+    assert.equal(await region.locator('[role=status]').textContent(),'Ritaglio applicato.');
     await page.selectOption('#detail-mode','light');await clicks(['crop-search']);await until(()=>document.querySelectorAll('#detail-hits .card').length>2);
     await tab('colori');await page.locator('[data-color="tramonto"]').click();
     await page.locator('#color-hits .card').first().waitFor();
@@ -47,7 +63,7 @@ if(!url||!output||!['localhost','127.0.0.1'].includes(new URL(url).hostname))thr
     await page.locator('#color-hits').screenshot({path:path.join(output,'tramonto.png')});
     await page.fill('#color-query','arancio');await page.selectOption('#color-min','.30');await clicks(['color-go']);
     await until(()=>document.querySelector('#color-meta').textContent.includes('30%')||document.querySelector('#color-meta').textContent.startsWith('Nessuna'));
-    await page.locator('#color-example summary').click();await page.selectOption('#color-min','.02');await clicks(['color-crop-go']);
+    await page.locator('#color-example > summary').click();await page.selectOption('#color-min','.02');await clicks(['color-crop-go']);
     await until(()=>document.querySelector('#color-target .swatches')!==null && !document.querySelector('#color-crop-go').disabled);
     await tab('discover');await select('A',17);await select('B',18);await page.fill('#theme','figure dietro una grata');
     await page.uncheck('#different');await clicks(['discover-go']);await page.locator('#discover-hits .card').first().waitFor();
@@ -62,7 +78,7 @@ if(!url||!output||!['localhost','127.0.0.1'].includes(new URL(url).hostname))thr
     await page.locator('#place-hits .card').first().getByText('Confronta in B',{exact:true}).click();
     await clicks(['place-align']);await until(()=>document.querySelector('#status').textContent.includes('Allineamento pronto'));
     await page.locator('#overlay').click({position:{x:120,y:75}});await dl('ghost','sagoma.png');await dl('diptych','dittico.png');
-    await tab('wall');await Promise.all([page.waitForResponse(r=>r.url().endsWith('/media/wall')),page.setInputFiles('#wall-file',photos[0].path)]);
+    await tab('wall');await page.locator('.wall-tools summary').click();await Promise.all([page.waitForResponse(r=>r.url().endsWith('/media/wall')),page.setInputFiles('#wall-file',photos[0].path)]);
     for(const id of [1,2,3]){await select('A',id);await clicks(['wall-add'])}
     assert.equal(await page.locator('#frames .row').count(),3);await dl('wall-plan','parete.html');await dl('a4','a4.pdf');
     await until(()=>{
@@ -79,7 +95,7 @@ if(!url||!output||!['localhost','127.0.0.1'].includes(new URL(url).hostname))thr
     await clicks(['log-choice']);await page.locator('#history audio').waitFor();
     await dl('xml','Decisioni.fcpxml');await page.reload();await tab('decisions');await page.locator('#history audio').waitFor();
     await page.locator('#history button').first().click();assert.match(await page.locator('#history').textContent(),/grata/);
-    await page.setViewportSize({width:390,height:844});await tab('board');
+    await page.setViewportSize({width:390,height:844});await page.selectOption('#tool-select','board');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2),'Overflow su schermo stretto');
     assert.deepEqual(errors,[]);console.log('Sette strumenti e ricerca cromatica attraversati nel browser. Allegati, salvataggio, riapertura, schermo stretto e controlli superati.');
   }finally{await browser.close()}

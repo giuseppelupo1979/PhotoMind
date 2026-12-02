@@ -62,7 +62,7 @@ $('open-index').onclick=$('empty-index').onclick=showIndex;
 $('shutdown').onclick=async()=>{try{await api('/api/shutdown',{method:'POST',headers:{'X-PhotoMind-Token':token}});stopped=true;$('connection').textContent='● PhotoMind chiuso';notice('PhotoMind è stato chiuso. Puoi chiudere questa scheda; per ripartire apri l’app dal Finder.');$('search-button').disabled=true;}catch(e){notice(e.message,true);}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 $('index-form').onsubmit=async e=>{e.preventDefault();try{await api('/api/index',{method:'POST',headers:{'Content-Type':'application/json','X-PhotoMind-Token':token},body:JSON.stringify({folder:$('folder').value.trim().replace(/^['"]|['"]$/g,''),limit:Number($('limit').value)})});$('index-dialog').close();watching=true;await refresh();}catch(err){notice(err.message,true);$('index-dialog').close();}};
-(async()=>{await refresh();await gallery();setInterval(refresh,3000);})();
+(async()=>{await refresh();await gallery();if(new URLSearchParams(location.search).get('indicizza')==='1')showIndex();setInterval(refresh,3000);})();
 
 document.getElementById('to-color').addEventListener('click',function(){
   const q=document.getElementById('query').value.trim();

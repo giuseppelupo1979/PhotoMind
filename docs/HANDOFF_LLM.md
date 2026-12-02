@@ -8,6 +8,10 @@ Leggere [manuale Studio](STUDIO.md), [architettura](ARCHITETTURA.md) e il capito
 
 Per cambiare caratteristiche o quantizzazione dei descrittori dello Studio, creare una nuova chiave cache e aggiungere un test. I progetti usano ID del catalogo, revisioni e salvataggio esplicito. Preservare catalogo, database Studio ed esportazioni nei trasferimenti. Prima di dichiarare verificata una fotocamera, una stampa o un montaggio finale, acquisire il relativo riscontro reale.
 
+## Interfaccia fotografica
+
+La navigazione usa otto azioni in `web/studio.html` e un menu nativo sotto 741 px. `web/studio.js` sposta una sola coppia di selettori A/B nello strumento attivo; questo mantiene le scelte durante i cambi di pannello. I risultati e i confronti aprono un dialogo nativo, che conserva anche mappe e riquadri. Una seconda finestra serve per scegliere per immagine. Le dimensioni dei canvas interattivi devono restare coerenti con le coordinate normalizzate dei ritagli. Conservare navigazione da tastiera, focus di ritorno, testo visibile e alternativa al trascinamento. Il percorso browser di regressione è in `scripts/check_studio_ui.cjs`.
+
 ## Intento dell’utente
 
 Giuseppe vuole cercare nel proprio archivio fotografico in linguaggio naturale, mantenendo elaborazione e dati locali. Tutti i pesi e le cache AI devono stare sul P3. La cartella di lavoro deve contenere sorgenti, manuale completo, istruzioni da zero e tutto il necessario perché un altro LLM prosegua. In futuro desidera un video YouTube completo; ora è stato preparato soltanto un dossier. GitHub verrà creato su richiesta successiva.

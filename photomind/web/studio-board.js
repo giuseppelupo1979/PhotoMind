@@ -27,7 +27,10 @@ export function setupBoard(c){
       if(!locked){
         for(const [label,inc] of [['←',-1],['→',1]]){
           let j=i+inc;while(j>=0&&j<ed.order.length&&ed.locked.includes(ed.order[j]))j+=inc;
-          if(j>=0&&j<ed.order.length)el.append(button(label,()=>switchSlots(i,j)));
+          if(j>=0&&j<ed.order.length){
+            const move=button(label,()=>switchSlots(i,j));
+            move.setAttribute('aria-label',(inc<0?'Sposta prima ':'Sposta dopo ')+picture(id).name);el.append(move);
+          }
         }
         el.append(button('Alternative',()=>findAlternatives(id)),button('Togli',()=>{
           if(ed.order.slice(i+1).some(n=>ed.locked.includes(n)))return msg('Sblocca prima le posizioni successive per accorciare la serie.',true);
@@ -81,7 +84,7 @@ export function setupBoard(c){
     if(!app.photos.size)return;
     const serial=++zoomSerial,scale=Number($('zoom').value);
     const ims=await Promise.all(['A','B'].map(k=>loadImg(picture(chosen(k)).thumbnail)));if(serial!==zoomSerial)return;
-    ims.forEach((im,i)=>{const cv=$('zoom'+['A','B'][i]);cv.width=540;cv.height=360;
+    ims.forEach((im,i)=>{const cv=$('zoom'+['A','B'][i]);cv.width=Math.min(im.width,Math.max(800,Math.round((cv.clientWidth||window.innerWidth/2)*window.devicePixelRatio)));cv.height=Math.round(cv.width/1.5);
       const w=Math.min(im.width,im.height*1.5)/scale,h=w/1.5;
       const x=Math.max(0,Math.min(im.width-w,zoomPoint[0]*im.width-w/2)),y=Math.max(0,Math.min(im.height-h,zoomPoint[1]*im.height-h/2));
       cv.getContext('2d').drawImage(im,x,y,w,h,0,0,cv.width,cv.height);

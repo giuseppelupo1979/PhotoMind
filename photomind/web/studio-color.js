@@ -36,7 +36,7 @@ export function setupColor(c){
           try{const im=await loadImg(url);map.width=im.width;map.height=im.height;map.getContext('2d').drawImage(im,0,0)}finally{URL.revokeObjectURL(url)}}
         original.src=map.toDataURL('image/jpeg');shown=true;inspect.textContent='Mostra la foto';
       });
-      el.append(inspect,button('Confronta in B',()=>setPick('B',hit.id)),button('Aggiungi alla serie',()=>{
+      el.append(inspect,button('Confronta in B',()=>c.compareInStudio(hit.id)),button('Aggiungi alla serie',()=>{
         const ed=app.project[app.project.edition];if(ed.order.includes(hit.id))return msg('La fotografia è già nella versione corrente.');
         mutate(()=>ed.order.push(hit.id));msg('Aggiunta alla versione '+app.project.edition.toUpperCase()+'.');
       }));view.append(el);

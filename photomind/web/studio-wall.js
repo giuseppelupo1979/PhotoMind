@@ -31,7 +31,7 @@ export function setupWall(c){
   }
   function draw(){
     if(!app.project||app.tab!=='wall')return;
-    const w=wall();if(selected>=w.frames.length)selected=w.frames.length-1;
+    const w=wall();$('wall-empty').hidden=Boolean(w.frames.length||w.background);$('wall-keys').hidden=!w.frames.length;if(selected>=w.frames.length)selected=w.frames.length-1;
     $('wall-w').value=w.width;$('wall-h').value=w.height;
     const rows=$('frames');rows.replaceChildren();
     w.frames.forEach((f,i)=>{const el=document.createElement('div');el.className='row';const text=document.createElement('strong');
@@ -64,9 +64,18 @@ export function setupWall(c){
       mutate(()=>Object.assign(wall().frames[i],{x:num(Math.min(5000,Math.max(0,f.x+dx))),y:num(Math.min(2000,Math.max(0,f.y+dy)))}));
     }else{point=[Math.max(0,Math.min(1,(x-f.x-f.border)/f.width)),Math.max(0,Math.min(1,(y-f.y-f.border)/size(f).printH))];draw()}
   };
+  cv.onkeydown=e=>{
+    if(selected<0||!wall().frames[selected])return;
+    const delta={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,-.05],ArrowDown:[0,.05]}[e.key];
+    if(!delta)return;e.preventDefault();
+    point=point.map((n,i)=>Math.max(0,Math.min(1,n+delta[i])));
+    msg('Punto di prova al '+Math.round(point[0]*100)+'% da sinistra e al '+Math.round(point[1]*100)+'% dall’alto della stampa.');
+    paint().catch(err=>msg(err.message,true));
+  };
   cv.onpointercancel=()=>{drag=null};
   on('a4',async()=>{const f=wall().frames[selected];if(!f)throw Error('Seleziona prima una stampa.');
     download(await api('/proof/'+f.photo+'?width='+f.width+'&x='+point[0]+'&y='+point[1],'GET',null,'blob'),'Prova-A4.pdf')});
+  on('inspect-wall',async()=>c.openPhoto(await paint(true),'Parete · '+wall().width+' × '+wall().height+' cm'));
   on('wall-plan',async()=>{
     const w=wall();if(!w.frames.length)throw Error('Aggiungi almeno una stampa.');
     const doc=document.implementation.createHTMLDocument('Prospetto · '+app.project.name);doc.documentElement.lang='it';

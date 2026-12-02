@@ -146,3 +146,7 @@ Il comando della sezione 5 installa anche OpenCV e LibRaw tramite i pacchetti fi
 Apri **PhotoMind AI.app** e **Apri Studio fotografico**. Al primo avvio viene creato `data/studio.sqlite3` sul P3. I sette strumenti e le palette usano lo stesso archivio già indicizzato. La prima ricerca di ogni tipo prepara gli indici mancanti. Il microfono può essere abilitato nel browser quando premi Registra. Il plug-in facoltativo di Lightroom è in `extras/PhotoMind.lrplugin`. La procedura è nel [manuale Studio](STUDIO.md).
 
 Il setup 0.2 è stato eseguito in una cartella separata partendo senza ambiente Python, sullo stesso Mac e con il P3 già popolato. Il registro privato conserva i controlli dell’ambiente, delle dipendenze e della build dell’app.
+
+## Aggiornamento dell’interfaccia Studio
+
+Questa revisione modifica gli strumenti nel browser. Su un’installazione Studio 0.2 con P3 già collegato, salva il progetto aperto e ricarica la pagina dopo l’aggiornamento dei sorgenti. I modelli e gli indici esistenti sono riutilizzati. Per verificare l’interfaccia apri Studio, scegli **Progetta la parete** e apri **Come si usa**. Sul telefono la stessa funzione è nel menu **Strumento**.

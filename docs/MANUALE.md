@@ -2,6 +2,8 @@
 
 La galleria offre **Apri Studio fotografico** e **Cerca per colore**. Il [manuale dello Studio](STUDIO.md) spiega strumenti, comandi, formati di esportazione e salvataggio dei progetti.
 
+La Galleria usa tutta la larghezza della finestra. Apri uno scatto e premi Esc per tornare ai risultati. Il pulsante **Indicizza una cartella** si trova sopra le fotografie anche sul telefono. Da **Apri Studio fotografico** trovi otto strumenti, ognuno con una guida **Come si usa**. [Scegliere lo strumento giusto](STUDIO.md#quale-strumento-aprire)
+
 ## Che cosa fa
 
 PhotoMind cerca fotografie in base al contenuto visivo e al significato di una descrizione. Non richiede tag precedenti. Il modello SigLIP 2 produce una rappresentazione numerica delle immagini e del testo; l’app confronta queste rappresentazioni.
@@ -25,7 +27,7 @@ Il primo collaudo ha usato i 25 JPEG della cartella scelta dall’utente, senza 
 
 ## Aggiungere una cartella
 
-Nella barra laterale premere **Indicizza una cartella**. Incollare il percorso completo, per esempio `/Users/nome/Pictures/Campione`. Le virgolette esterne incollate dal Terminale vengono rimosse dall’interfaccia.
+Sopra la griglia delle fotografie premere **Indicizza una cartella**. Incollare il percorso completo, per esempio `/Users/nome/Pictures/Campione`. Le virgolette esterne incollate dal Terminale vengono rimosse dall’interfaccia.
 
 Scegliere il numero massimo: 50 è il valore iniziale, il massimo del MVP è 200 per operazione. Si attraversano anche le sottocartelle, in ordine deterministico. Le cartelle nascoste, i link simbolici e i contenuti delle librerie Foto non vengono attraversati. Se il campione supera il limite, vengono elaborate le prime immagini individuate, non una selezione casuale.
 
