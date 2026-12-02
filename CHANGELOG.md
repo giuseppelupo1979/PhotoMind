@@ -1,5 +1,9 @@
 # Registro di sviluppo
 
+## 0.2.0 — 2026-12-02
+
+Consegnato Studio locale con ricerca regionale e cromatica, progetti A/B, riscoperte, recupero geometrico degli originali, confronto di riprese, parete quotata e diario FCPXML. Aggiunti decoder RAW, note vocali, prova fisica A4, provino PDF, sequenza TSV e plug-in Lightroom facoltativo. Indici derivati, progetti e media sono sul P3. Manuale, setup, collaudo, handoff e dossier per il canale aggiornati.
+
 ## 0.1.0 — 2026-12-02
 
 ### Obiettivo e vincoli recepiti

@@ -89,3 +89,24 @@ Nessun test di archivio completo, NAS, multiutente, Proxmox, VLM, guasto fisico 
 Sul medesimo indice di 25 JPEG, la query “occhi” mostrava 24 risultati nell’interfaccia originale. Dopo la correzione, Bilanciata restituisce soltanto il ritratto (0,08683). Il candidato successivo aveva coseno 0,06012. Ampia restituisce quattro foto e Stretta una. “Una persona dietro una grata metallica” restituisce i due scatti della sequenza, “spiaggia” undici, “un orso polare nella neve” zero. “Una bicicletta” mantiene un candidato a 0,08814 che richiede verifica visiva. Il filtro riduce la coda e può perdere corrispondenze deboli.
 
 Verificati galleria da 25 immagini, ricerca per somiglianza tra le due foto della grata, cambio profilo e messaggio specifico per zero corrispondenze. I punteggi per file sono registrati in `docs/private/reports/soglia-mondello.json`. La suite aggiornata comprende 12 test.
+
+## Studio 0.2 con affinità cromatiche · 2 dicembre 2026
+
+Il collaudo ha usato il medesimo campione di 25 JPEG, un indice di prova separato per i progetti editoriali e il modello già sul P3. Sono passati **21 test automatici**. Le prove sintetiche coprono fra l’altro conflitti di salvataggio, esclusioni, date e servizi diversi, riquadri, casi ambigui e vuoti, profili colore, DNG, PDF e XML. Il test client della dipendenza Starlette emette un avviso di deprecazione.
+
+| Prova sul campione | Esito |
+| --- | --- |
+| Dettaglio «occhi», Bilanciata | 2 foto, punteggi 0,12199 e 0,10644. Le regioni migliori occupano il 36% della larghezza e altezza dei rispettivi scatti. |
+| Preparazione regionale e ricerca | 51,38 s al primo passaggio di sviluppo. Nella versione ottimizzata la query a indice pronto ha richiesto 0,94 s. |
+| Originali di 20 ritagli noti | 20 primi candidati corretti, inclusi i due scatti ravvicinati della grata. Tutti i derivati sono ridotti e ricompressi, metà monocromatici, ogni terzo ruotato. Mediana 0,91 s con descrittori già disponibili. |
+| Controlli di astensione | Immagine uniforme e rumore artificiale hanno dato zero candidati. Due duplicati del test sintetico hanno prodotto «ambiguo». |
+| «Arancio» con superficie minima 2%, 10%, 30% | Rispettivamente 3, 2 e 1 foto. Il primo candidato ha circa il 32% della superficie compatibile. |
+| «Colori del tramonto», 10% | 3 candidati. Una ricerca calda ha richiesto 0,69 s nella prova cromatica. Il primo passaggio cromatico per «arancio» ha richiesto 13,57 s, inclusa la creazione dell’indice. |
+| Integrità | SHA-256, byte e data di modifica di tutti i 25 originali identici al manifest iniziale. |
+| Ingombro sul P3 | Sul campione, circa 1,90 MB di descrittori regionali e 4,37 MB geometrici compressi, esclusa la struttura SQLite. |
+
+La prova browser in Chrome ha attraversato i sette strumenti e la ricerca cromatica, con microfono simulato, caricamento di uno sfondo, parete di tre stampe, selezione di un dettaglio, confronto, salvataggio, riapertura, maschera cromatica ed esportazioni. Verificate anche l’assenza di errori JavaScript e la larghezza di 390 pixel. Il PDF di prova contiene una pagina A4 da 595,2 × 841,92 punti. Il file FCPXML 1.10 esportato è valido secondo la DTD di Final Cut Pro presente sul Mac. I tre JPEG e il WAV referenziati esistono. L’installazione con ambiente Python ricreato da zero e il bundle con icona sono stati verificati sullo stesso Mac.
+
+Il campione contiene JPEG ed esportazioni, con 20 file senza profilo incorporato e 5 con profilo sRGB. Un DNG sintetico è stato decodificato in RGB e un TIFF di prova con profilo LAB è stato convertito in sRGB. Per attestare la compatibilità di modelli specifici di fotocamera servono i relativi RAW reali. L’allineamento e la sagoma sono stati verificati su due riprese disponibili. Restano da provare un ritorno sul posto in anni diversi, una fotografia di stampa dietro vetro, la stampa fisica al 100%, l’importazione in una libreria Final Cut di lavoro e la creazione della raccolta in un catalogo Lightroom di prova. Le preferenze editoriali e cromatiche personali richiedono la valutazione del fotografo.
+
+I rapporti macchina e le schermate dimostrative sono in `docs/private/`. Gli script per ripetere il collaudo sono indicati in [Sviluppo](SVILUPPO.md).

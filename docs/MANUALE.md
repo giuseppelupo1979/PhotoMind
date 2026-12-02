@@ -1,4 +1,6 @@
-# Manuale d’uso — PhotoMind AI 0.1
+# Manuale d’uso — PhotoMind AI 0.2
+
+La galleria offre **Apri Studio fotografico** e **Cerca per colore**. Il [manuale dello Studio](STUDIO.md) spiega strumenti, comandi, formati di esportazione e salvataggio dei progetti.
 
 ## Che cosa fa
 
@@ -37,7 +39,7 @@ Se alcuni file sono corrotti o non leggibili, il rapporto elenca gli errori e co
 
 Riconosciuti: JPEG/JPG, PNG, TIFF, WebP, HEIC/HEIF. Le prove reali di questa release riguardano JPEG; le altre estensioni hanno supporto nel decoder ma non un campione reale certificato in questo collaudo. Sono presenti test sintetici sull’orientamento EXIF.
 
-RAW, video e librerie `.photoslibrary` non sono supportati. Per Lightroom usare esportazioni JPEG del rendering desiderato. Il MVP non legge le regolazioni di sviluppo RAW e non applica una gestione colore ICC completa.
+Sono supportati anche DNG, NEF, ARW, CR2/3, RAF, ORF e RW2 decodificabili da LibRaw. Il test RAW ripetibile usa un DNG sintetico. Video e librerie Foto sono esclusi. Per Lightroom usare esportazioni JPEG del rendering desiderato. Il MVP non legge le regolazioni di sviluppo RAW e non applica una gestione colore ICC completa.
 
 ## Cercare per descrizione
 
@@ -107,7 +109,7 @@ Non copiare un database mentre viene scritto. Per un futuro backup live usare l�
 | MPS non disponibile | Verificare Python arm64, versione macOS e `photomind doctor`; non usare Rosetta. |
 | Pagina non raggiungibile | Aprire l’app oppure controllare `logs/server.log` sul P3. |
 | Porta già occupata | Modificare `port` in `config.local.json` con app ferma; non terminare processi di altre app. |
-| Nessuna immagine supportata | Verificare percorso, formati ed esportazioni JPEG; evitare librerie Foto e RAW. |
+| Nessuna immagine supportata | Verificare percorso, formati ed esportazioni JPEG; controllare la compatibilità del RAW con LibRaw ed evitare librerie Foto. |
 | Ricerca poco pertinente | Usare descrizioni concrete; confrontare i primi risultati; verificare che il soggetto sia presente. |
 | File aggiornato ma risultato vecchio | Reindicizzare la cartella. |
 | Spazio insufficiente | Liberare spazio sul P3 con una propria operazione separata; l’app non cancella file né usa l’interno. |

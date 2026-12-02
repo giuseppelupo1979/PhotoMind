@@ -1,6 +1,12 @@
 # Passaggio di consegne per il prossimo LLM
 
-**Versione:** PhotoMind AI 0.1.0, 2 dicembre 2026. **Ambito:** MVP locale su Mac, non piattaforma distribuita. Leggere `AGENTS.md` prima di intervenire.
+**Versione:** PhotoMind Studio 0.2.0, 2 dicembre 2026. **Ambito:** MVP locale su Mac, non piattaforma distribuita. Leggere `AGENTS.md` prima di intervenire.
+
+## Punto di ripresa dello Studio
+
+Leggere [manuale Studio](STUDIO.md), [architettura](ARCHITETTURA.md) e il capitolo 0.2 del [collaudo](COLLAUDO.md). Nel repository sono presenti sorgenti backend e browser, decoder RAW, plug-in Lightroom facoltativo e test ripetibili. La funzione 5 e le quattro proposte separate per YouTube restano idee. Il diario esportabile è operativo. Le query cromatiche interpretano parole, preset o un campione di regione senza un nuovo modello AI.
+
+Per cambiare caratteristiche o quantizzazione dei descrittori dello Studio, creare una nuova chiave cache e aggiungere un test. I progetti usano ID del catalogo, revisioni e salvataggio esplicito. Preservare catalogo, database Studio ed esportazioni nei trasferimenti. Prima di dichiarare verificata una fotocamera, una stampa o un montaggio finale, acquisire il relativo riscontro reale.
 
 ## Intento dell’utente
 

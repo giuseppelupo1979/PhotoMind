@@ -1,12 +1,13 @@
 # PhotoMind AI
 
-Un archivio fotografico interrogabile in linguaggio naturale, interamente sul Mac. MVP 0.1.0, collaudato il **2 dicembre 2026** su Mac Studio M1 Max con 32 GB di memoria.
+Un archivio fotografico interrogabile in linguaggio naturale, interamente sul Mac. Studio 0.2.0, collaudato il **2 dicembre 2026** su Mac Studio M1 Max con 32 GB di memoria.
 
 **Regola fondamentale: tutti i pesi e le cache AI gestiti da PhotoMind risiedono sul disco esterno configurato. Se il disco manca, l’app si ferma. Gli originali fotografici vengono soltanto letti.**
 
 ## Inizia qui
 
 - [Installazione da zero](docs/INSTALLAZIONE.md): prerequisiti, script automatico, reinstallazione e migrazione.
+- [Manuale Studio e affinità cromatiche](docs/STUDIO.md) con esempi di serie, palette, parete ed esportazione in Final Cut.
 - [Manuale completo](docs/MANUALE.md): avvio, ricerca, indicizzazione, interpretazione dei risultati e problemi comuni.
 - [Architettura e decisioni](docs/ARCHITETTURA.md): modello, storage, database, API e limiti.
 - [Sviluppo e manutenzione](docs/SVILUPPO.md): struttura, comandi, test, build e preparazione per GitHub.
@@ -32,7 +33,9 @@ Apri **PhotoMind AI.app** da questa cartella. L’interfaccia si apre normalment
 bash scripts/start.sh
 ```
 
-## Che cosa c’è nel MVP
+## Galleria e Studio
+
+Studio offre ricerca per dettaglio e colore, versioni A/B, riscoperte, identificazione di originali, confronto di luoghi, pareti in scala e diario delle scelte. Dalla galleria aprire **Studio fotografico** o **Cerca per colore**.
 
 Ricerca testuale in italiano, fotografie simili, galleria e anteprime, indicizzazione incrementale, SQLite persistente, verifiche SHA-256 degli originali, metriche locali, interfaccia italiana e avvio dal Finder. SigLIP 2 Base FixRes 224 gira su GPU Apple MPS. Qwen3-VL non è installato.
 

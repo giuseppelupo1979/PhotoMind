@@ -76,3 +76,11 @@ Parlato in camera, acquisizione schermo della versione definitiva, eventuali rip
 Non chiamare SigLIP 2 “un ChatGPT locale che descrive tutte le foto”: produce embedding e ricerca. Non dire che Qwen3-VL è già installato, che Proxmox/Synology sono integrati, che l’app riconosce persone o giudica il valore artistico. Non trasformare il coseno in percentuale di accuratezza. Non estrapolare tempi a 50.000 foto senza un nuovo benchmark.
 
 Il punto interessante del racconto è il percorso verificabile: requisito, scelte, prototipo, misure, limiti e prossima decisione. Conservare anche la distinzione tra programma funzionante e prodotto già validato su un archivio completo.
+
+## Materiale disponibile dopo il collaudo Studio 0.2
+
+Per aprire il futuro video puoi mostrare un ritaglio della grata di Mondello, chiedere «da quale fotogramma viene?» e confrontare il perimetro proiettato con i due scatti vicini. Nel campione la prova ha recuperato 20 originali noti su 20 e si è astenuta davanti ai due controlli estranei. Conservare queste condizioni nel racconto.
+
+Una seconda scena può legare la ricerca al linguaggio del fotografo. Mostra una foto scelta per un tocco d’arancio, passa dalla soglia del 2% al 30% e attiva **Mostra dove**. Poi cerca **Tramonto** per mostrare come una palette possa collegare un interno e un esterno. Il campione ha prodotto tre, due e una foto alle soglie arancio del 2%, 10% e 30%.
+
+Per raccontare una scelta autentica conserva in un tuo progetto il confronto A/B, il ritaglio e la tua spiegazione. L’esportazione FCPXML lascia disponibili le immagini e la voce per il montaggio futuro. Gli audio del collaudo sono simulati. La parete usata nella prova browser era una dimostrazione di scala su uno sfondo campione. Una parete espositiva misurata e una prova di stampa fisica darebbero immagini documentarie da acquisire quando deciderai di produrre il video. Gli esiti ripetibili sono nel capitolo Studio del [collaudo](COLLAUDO.md).

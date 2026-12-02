@@ -89,3 +89,24 @@ Nessun workflow GitHub richiede accesso alle fotografie dell’utente. Una CI fu
 6. Aggiornare documentazione e risultati distinguendo misure nuove e storiche.
 7. Ricostruire il bundle se cambia il launcher o l’icona.
 8. Registrare un commit locale e una versione. Pubblicare solo quando richiesto.
+
+## Collaudo Studio 0.2
+
+Eseguire `.venv/bin/python -m pytest -q`. I test ordinari usano directory temporanee, immagini costruite in memoria e un encoder sintetico. Verificano anche una lettura DNG con LibRaw, un profilo ICC LAB e, se presente sul Mac, la DTD originale di Final Cut. Per la nota vocale installare FFmpeg con `bash scripts/setup.sh --with-voice`.
+
+Per un campione reale già indicizzato, con il servizio PhotoMind attivo, usare il comando seguente. Il JSON restituisce candidati, tempi e controllo di integrità. Vengono creati in memoria fino a venti ritagli. La prima ricerca popola i descrittori derivati sul P3.
+
+```bash
+.venv/bin/python scripts/check_studio_sample.py "/percorso/campione" --port 8787
+```
+
+Per ripetere il percorso d’interfaccia originale con il campione Mondello, avviare un servizio di prova da un secondo Terminale. Lo script usa dati editoriali separati in una directory univoca di `benchmarks/` sul P3 e disabilita l’indicizzazione via web. Conserva l’URL loopback che stampa. I progetti creati dal collaudo sono privati, insieme alle fotografie d’esempio.
+
+```bash
+.venv/bin/python scripts/serve_studio_qa.py --port 8792
+node scripts/check_studio_ui.cjs http://127.0.0.1:8792 docs/private/screenshots/studio
+```
+
+Lo script browser richiede Chrome, Node.js e Playwright. Puoi indicare il percorso di un’installazione locale di Playwright con `PLAYWRIGHT_MODULE`. Il percorso automatizzato presuppone gli ID 17 e 18 del catalogo Mondello e i risultati documentati per «occhi». Su un archivio diverso adattare i riferimenti e le attese. Durante il test il microfono è simulato. Terminare il servizio di prova con Ctrl-C.
+
+Dopo una modifica ai descrittori aggiornare la versione della relativa chiave in `studio_api.py`. I percorsi di API e interfaccia partono da `/api/studio/` e `/studio`. Il manuale è raggiungibile anche da `/manuale-studio`. Il pulsante della Galleria trasferisce una query già scritta alla modalità cromatica.

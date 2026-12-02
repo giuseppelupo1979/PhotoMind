@@ -4,14 +4,18 @@
 
 SigLIP 2 sul P3, indicizzazione e ricerca del campione, galleria, foto simili, persistenza, controlli storage, metriche, bundle con icona, installazione automatica e documentazione. Vedere i risultati in `COLLAUDO.md`.
 
-## 0.2 — qualità e robustezza dell’archivio
+## Studio 0.2 — consegna locale
+
+Sono operative le funzioni 1–4 e 6–8 e le affinità cromatiche. Sono documentate in [Studio](STUDIO.md).
+
+## Prossime verifiche sulla qualità e la scala
 
 - Raccogliere 10–20 query scelte dall’utente e relativi risultati attesi; definire un insieme di validazione distinto dalle query dimostrative.
 - Provare un campione più vario (centinaia, poi migliaia di foto) con foto verticali, panoramiche, scene simili e soggetti assenti.
 - Misurare precision@k con giudizi umani, latenza calda/fredda, tempo I/O e memoria.
 - Confrontare FixRes 224 con una variante più adatta alle proporzioni/risoluzioni, tenendo indici separati.
 - Introdurre paginazione, ripresa controllata, cancellazione dal solo indice, gestione rinomine/mancanti, hash prima della decodifica e lock tra processi.
-- Valutare anteprime da RAW senza alterare originali o Lightroom; test HEIC/TIFF reali e gestione colore.
+- Provare RAW reali delle fotocamere di Giuseppe in aggiunta al DNG sintetico; test HEIC/TIFF reali e gestione colore.
 
 ## 0.3 — VLM opzionale
 
@@ -33,8 +37,6 @@ GitHub su richiesta dell’utente: decidere visibilità e licenza, pubblicare so
 
 Il futuro video YouTube parte da `YOUTUBE.md`; produrlo soltanto quando l’utente lo richiede e sulla versione allora collaudata.
 
-Le proposte emerse dopo la prova utente sono sviluppate in [Dove porterei PhotoMind](PROPOSTA-STUDIO.md). La priorità proposta è il tavolo di editing che conserva le decisioni e permette di confrontare due sequenze.
-
-Giuseppe ha approvato come direzione ricerca per dettaglio, tavolo di editing e riscoperta tra servizi. Nello stesso documento sono descritte cinque ulteriori funzioni in valutazione, ciascuna accompagnata da una prova su un caso reale. Per le nuove proposte il numero indica l’idea e non l’ordine di sviluppo.
+La [proposta originale](PROPOSTA-STUDIO.md) conserva anche la funzione 5 rimasta in valutazione.
 
 Per il flusso di produzione di Giuseppe sono proposte quattro [funzioni per il canale YouTube](FUNZIONI-CANALE.md), con un esperimento su una copia di GridfinityPhoto.

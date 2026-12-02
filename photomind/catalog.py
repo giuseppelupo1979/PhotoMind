@@ -25,7 +25,8 @@ TEXT_THRESHOLDS = {
     Relevance.strict: (0.085, 0.90),
 }
 
-EXTENSIONS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".heic", ".heif"}
+RAW_EXTENSIONS = {".dng", ".nef", ".arw", ".cr2", ".cr3", ".raf", ".orf", ".rw2"}
+EXTENSIONS = RAW_EXTENSIONS | {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".heic", ".heif"}
 
 
 def candidates(folder, limit):
@@ -60,6 +61,14 @@ def image_read(path):
     if (before.st_mtime_ns, before.st_size) != (after.st_mtime_ns, after.st_size):
         raise ValueError("Il file è cambiato durante la lettura; riprovare.")
     digest = hashlib.sha256(content).hexdigest()
+    if path.suffix.lower() in RAW_EXTENSIONS:
+        import rawpy
+        try:
+            with rawpy.imread(io.BytesIO(content)) as raw:
+                rgb = Image.fromarray(raw.postprocess(use_camera_wb=True, output_bps=8))
+        except rawpy.LibRawError as exc:
+            raise ValueError(f"RAW non leggibile: {exc}") from exc
+        return rgb, digest, before
     with Image.open(io.BytesIO(content)) as original:
         oriented = ImageOps.exif_transpose(original)
         rgb = oriented.convert("RGB")

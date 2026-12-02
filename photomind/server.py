@@ -36,7 +36,7 @@ def create_app(storage, encoder_factory=None, shutdown_callback=None):
             return JSONResponse({"detail": "Token locale richiesto."}, status_code=403)
         response = await call_next(request)
         response.headers.update({"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
-            "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; connect-src 'self'"})
+            "Content-Security-Policy": "default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; connect-src 'self'"})
         return response
 
     @app.exception_handler(StorageError)
@@ -49,14 +49,14 @@ def create_app(storage, encoder_factory=None, shutdown_callback=None):
 
     @app.get("/assets/{name}")
     def asset(name: str):
-        if name not in {"app.js", "style.css", "icon.svg"}:
+        if name not in {"app.js", "style.css", "icon.svg", "studio.css", "studio.js", "studio-board.js", "studio-lab.js", "studio-color.js", "studio-wall.js"}:
             raise HTTPException(404)
         return FileResponse(web / name)
 
     @app.get("/api/status")
     def status():
         storage.guard()
-        return {"name": "PhotoMind AI", "version": "0.1.0", "count": len(catalog.gallery()),
+        return {"name": "PhotoMind AI", "version": "0.2.0", "count": len(catalog.gallery()),
                 "storage": str(storage.root), "model_ready": (storage.model_dir / "photomind-manifest.json").is_file(),
                 "device": "Apple Silicon · MPS", "token": token, "job": state["job"],
                 "sample_source": storage.config.get("sample_source", ""), "sample_limit": 50}
@@ -132,5 +132,16 @@ def create_app(storage, encoder_factory=None, shutdown_callback=None):
                 operation.release()
         threading.Thread(target=run, daemon=True).start()
         return {"started": True}
+
+    from .studio_api import routes
+    app.include_router(routes(storage, catalog, encoder, operation))
+
+    @app.get("/manuale-studio")
+    def studio_manual():
+        return FileResponse(web.parents[1] / "docs" / "STUDIO.md", media_type="text/plain; charset=utf-8")
+
+    @app.get("/studio")
+    def studio_home():
+        return FileResponse(web / "studio.html")
 
     return app

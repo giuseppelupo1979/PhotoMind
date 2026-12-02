@@ -49,7 +49,7 @@ Non presumere `/Volumes/P3`. Sul Mac di collaudo il nome effettivo è **P3 Plus 
 ## 5. Installare con un comando
 
 ```bash
-bash scripts/setup.sh --volume "/Volumes/NOME EFFETTIVO DEL DISCO" --download-model
+bash scripts/setup.sh --volume "/Volumes/NOME EFFETTIVO DEL DISCO" --download-model --with-voice
 ```
 
 Lo script esegue, in ordine:
@@ -138,3 +138,11 @@ Lo script è stato eseguito in una copia pulita, ricreando `.venv` e installando
 ## Aggiornare un’installazione già indicizzata al filtro di pertinenza
 
 Chiudere il servizio con **Chiudi PhotoMind**, aggiornare i sorgenti e riaprire l’app dal Finder. Il filtro lavora sugli embedding già presenti. Ricaricare le schede del browser rimaste aperte per visualizzare il selettore.
+
+## Studio 0.2 su un Mac nuovo o già configurato
+
+Il comando della sezione 5 installa anche OpenCV e LibRaw tramite i pacchetti fissati. L’opzione `--with-voice` verifica la presenza di FFmpeg e lo installa con Homebrew se manca. Sulla prima installazione è necessario l’accesso a Internet per le dipendenze. Con SigLIP già presente sul P3, usa `bash scripts/setup.sh --with-voice` dalla cartella configurata. Per usare i soli strumenti visivi e le note scritte puoi omettere l’opzione audio.
+
+Apri **PhotoMind AI.app** e **Apri Studio fotografico**. Al primo avvio viene creato `data/studio.sqlite3` sul P3. I sette strumenti e le palette usano lo stesso archivio già indicizzato. La prima ricerca di ogni tipo prepara gli indici mancanti. Il microfono può essere abilitato nel browser quando premi Registra. Il plug-in facoltativo di Lightroom è in `extras/PhotoMind.lrplugin`. La procedura è nel [manuale Studio](STUDIO.md).
+
+Il setup 0.2 è stato eseguito in una cartella separata partendo senza ambiente Python, sullo stesso Mac e con il P3 già popolato. Il registro privato conserva i controlli dell’ambiente, delle dipendenze e della build dell’app.

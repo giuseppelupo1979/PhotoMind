@@ -87,3 +87,15 @@ La mutua esclusione delle operazioni AI è in-process. SQLite protegge le transa
 ## Filtro della ricerca testuale
 
 Il profilo `relevance` è condiviso da interfaccia, API e CLI. Dopo aver escluso gli originali irreperibili e calcolato i coseni, il catalogo conserva i punteggi grezzi maggiori o uguali a `max(minimo, frazione × miglior coseno)` e applica il limite di risultati. Le coppie minimo/frazione sono 0,055/0,60 per Ampia, 0,075/0,75 per Bilanciata e 0,085/0,90 per Stretta. Sono valori empirici specifici del checkpoint attuale. La ricerca foto-foto usa una distribuzione diversa e mantiene il ranking visivo precedente.
+
+## Studio 0.2
+
+`studio_state.py` conserva su P3 `data/studio.sqlite3`. La tabella projects registra JSON validato, revisione e data. Una UPDATE condizionata alla revisione previene la perdita di modifiche concorrenti. La tabella cache lega descrittori derivati a identificatore foto, algoritmo e SHA-256. I lettori riusano una connessione durante la scansione. Prima delle scritture si riverifica il volume.
+
+`studio_vision.py` calcola SigLIP su riquadri sovrapposti, istogrammi locali dei bordi e una griglia di luminanza. La ricerca di originali usa SIFT, rapporto tra i due vicini e omografia RANSAC con controlli su inlier, copertura e poligono. Se il secondo candidato è vicino al primo lo stato è ambiguo. Per il ritorno sul posto l’inversa dell’omografia riporta B nello spazio di A. `studio_api.py` gestisce anche la fusione per rango tra due esempi e testo nella riscoperta.
+
+`chroma.py` raccoglie i colori delle anteprime (lato massimo 180), raggruppando le celle RGB a 4 bit per canale. Calcola distanze CIE76 in CIELAB con raggio 24. La copertura somma i pesi delle celle ammesse. Il punteggio include anche distanza e proporzioni della palette. I preset accettano toni alternativi all’interno di ogni famiglia. Una famiglia rappresentata deve occupare almeno l’1%. Scala, quantizzazione e versione dell’algoritmo determinano la chiave cache. I file con un profilo ICC diverso dal consueto sRGB vengono convertiti con LittleCMS quando il profilo è leggibile. I file privi di profilo o con profilo illeggibile usano l’anteprima interpretata come sRGB. La mappa visiva usa una risoluzione più alta, quindi i bordi possono differire leggermente dalla misura aggregata.
+
+`studio_exports.py` prepara i PDF e le sequenze FCPXML. La prova A4 usa l’originale orientato e una scala di 300 dpi. I media editoriali, i WAV e le esportazioni restano sotto `studio/` sul P3. Le richieste di modifica o di esportazione che crea file richiedono il token locale. `web/studio*.js` implementa i pannelli interattivi in moduli nativi senza servizi esterni.
+
+La scansione dei descrittori è lineare nel numero di fotografie disponibili. Le stime di latenza del campione non sono una previsione per un NAS o un archivio di migliaia di RAW.

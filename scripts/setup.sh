@@ -6,13 +6,15 @@ PHOTOMIND_VOLUME=""
 PHOTOMIND_DOWNLOAD=0
 PHOTOMIND_BUILD_APP=1
 PHOTOMIND_TESTS=1
+PHOTOMIND_VOICE=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --volume) PHOTOMIND_VOLUME="$2"; shift 2 ;;
     --download-model) PHOTOMIND_DOWNLOAD=1; shift ;;
+    --with-voice) PHOTOMIND_VOICE=1; shift ;;
     --no-app) PHOTOMIND_BUILD_APP=0; shift ;;
     --skip-tests) PHOTOMIND_TESTS=0; shift ;;
-    --help) printf '%s\n' 'Uso: bash scripts/setup.sh --volume "/Volumes/NOME REALE" [--download-model] [--no-app] [--skip-tests]'; exit 0 ;;
+    --help) printf '%s\n' 'Uso: bash scripts/setup.sh --volume "/Volumes/NOME REALE" [--download-model] [--with-voice] [--no-app] [--skip-tests]'; exit 0 ;;
     *) printf 'Opzione sconosciuta: %s\n' "$1" >&2; exit 1 ;;
   esac
 done
@@ -59,6 +61,10 @@ export HF_HOME="$PHOTOMIND_ROOT/cache/huggingface" HF_HUB_CACHE="$PHOTOMIND_ROOT
 export HF_XET_CACHE="$PHOTOMIND_ROOT/cache/huggingface/xet" TORCH_HOME="$PHOTOMIND_ROOT/cache/torch"
 export XDG_CACHE_HOME="$PHOTOMIND_ROOT/cache/xdg" HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export HF_HUB_DISABLE_TELEMETRY=1 HF_HUB_DISABLE_XET=1
+if [[ "$PHOTOMIND_VOICE" == 1 ]] && ! command -v ffmpeg >/dev/null 2>&1; then
+  command -v brew >/dev/null 2>&1 || { printf '%s\n' 'Per le note vocali installa Homebrew e ripeti --with-voice.' >&2; exit 1; }
+  brew install ffmpeg
+fi
 if [[ ! -x .venv/bin/python ]]; then "$PHOTOMIND_PY" -m venv .venv; fi
 .venv/bin/python -c 'import sys,platform; assert sys.version_info[:2]==(3,13) and platform.machine()=="arm64"'
 .venv/bin/python -m pip install -r requirements.lock

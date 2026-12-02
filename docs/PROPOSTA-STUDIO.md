@@ -4,7 +4,7 @@ Userei PhotoMind per un lavoro che oggi richiede una seconda persona davanti ai 
 
 Lightroom Classic già raggruppa scatti simili e assiste nella selezione tecnica. Excire offre già ricerca testuale, ricerca per esempio e analisi locale in Lightroom Classic. Il campo in cui investirei è la relazione tra le immagini di *un tuo lavoro*. [Adobe, Assisted Culling](https://helpx.adobe.com/uk/lightroom-classic/desktop/organize-photos-in-lightroom-classic/assisted-culling.html) · [Excire Search](https://excire.com/en/facts/excire-search-2026/)
 
-**Stato delle decisioni, 2 dicembre 2026.** Giuseppe ha approvato la direzione delle prime tre funzioni. Le cinque proposte successive, numerate da 4 a 8, sono da valutare. La prova su Mondello riguarda il prototipo e l’esempio editoriale già documentati.
+**Stato al 2 dicembre 2026.** Le funzioni 1, 2, 3, 4, 6, 7 e 8 sono state integrate in Studio 0.2, insieme alla ricerca cromatica richiesta successivamente. Questo testo conserva le proposte originarie. Per il comportamento consegnato leggere [Manuale Studio](STUDIO.md) e [Collaudo](COLLAUDO.md). La proposta 5 resta aperta.
 
 ## 1. Ricerca per dettaglio, con una prova visibile
 
