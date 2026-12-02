@@ -2,7 +2,7 @@
 
 ## Installare PhotoMind Studio 0.4 dal Finder
 
-Apri il DMG in `Mac-Standalone`, copia **PhotoMind Studio.app** e avviala. Scegli una cartella su disco interno o esterno, seleziona Base oppure Plus e conferma. La [guida al primo avvio](../Mac-Standalone/README.md) descrive spazio, passaggi, cambio disco, aggiornamento e recupero dei download. L’utente finale non deve installare Python, Homebrew o un servizio web. Per il catalogo Mondello seleziona la cartella **PhotoMind** sul P3.
+Scarica il DMG dalla [release Mac](https://github.com/giuseppelupo1979/PhotoMind/releases/tag/v0.4.0-macos), copia **PhotoMind Studio.app** e avviala. Scegli una cartella su disco interno o esterno, seleziona Base oppure Plus e conferma. La [guida al primo avvio](../Mac-Standalone/README.md) descrive spazio, passaggi, cambio disco, aggiornamento e recupero dei download. L’utente finale non deve installare Python, Homebrew o un servizio web. Per il catalogo Mondello seleziona la cartella **PhotoMind** sul P3.
 
 Le sezioni Terminale che seguono documentano la precedente installazione web per sviluppo. Entrambe le versioni possono leggere lo stesso archivio. Per indicizzare e modificare progetti usa un’app alla volta.
 
@@ -38,7 +38,7 @@ brew install python@3.13
 
 ## 3. Ottenere i sorgenti
 
-Al momento i sorgenti sono nella cartella di lavoro locale. Copiare l’intera cartella dei sorgenti, esclusi ambiente virtuale e dati privati, nel punto desiderato. Quando verrà creato GitHub, si potrà clonare il repository: l’URL non esiste ancora e non è incorporato negli script.
+Clona i sorgenti con `git clone https://github.com/giuseppelupo1979/PhotoMind.git` e passa nella cartella `PhotoMind`. Per l’app desktop segui prima la guida Mac. Le istruzioni successive ricostruiscono anche l’ambiente web di sviluppo.
 
 Aprire un Terminale nella cartella che contiene `pyproject.toml`, `requirements.lock` e `scripts/`.
 

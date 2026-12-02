@@ -1,5 +1,9 @@
 # PhotoMind AI — istruzioni per chi prosegue
 
+## Pubblicazione GitHub
+
+La pubblicazione del repository pubblico PhotoMind nell’account giuseppelupo1979 è stata autorizzata il 2 dicembre 2026. La release Mac è `v0.4.0-macos`. Conservare fuori da Git foto, modelli, database, configurazioni e rapporti privati.
+
 ## Desktop 0.4 e precedenza delle scelte esplicite
 
 La cartella `Mac-Standalone` contiene app, build e sorgenti nativi. Nel prodotto generale è ammesso il disco interno quando lo sceglie espressamente la persona al primo avvio. Per Giuseppe e per i collaudi reali dei modelli usare il P3. Il download esplicito di Qwen sul P3 per il collaudo Plus è stato autorizzato il 2 dicembre 2026. Non precompilare le preferenze personali durante i test. Il vincolo specifico di volume esterno del launcher storico continua ad applicarsi a quel launcher.

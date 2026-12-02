@@ -22,7 +22,7 @@ La navigazione usa otto azioni in `web/studio.html` e un menu nativo sotto 741 p
 
 ## Intento dell’utente
 
-Giuseppe vuole cercare nel proprio archivio fotografico in linguaggio naturale, mantenendo elaborazione e dati locali. Tutti i pesi e le cache AI devono stare sul P3. La cartella di lavoro deve contenere sorgenti, manuale completo, istruzioni da zero e tutto il necessario perché un altro LLM prosegua. In futuro desidera un video YouTube completo; ora è stato preparato soltanto un dossier. GitHub verrà creato su richiesta successiva.
+Giuseppe vuole cercare nel proprio archivio fotografico in linguaggio naturale, mantenendo elaborazione e dati locali. Tutti i pesi e le cache AI devono stare sul P3. La cartella di lavoro deve contenere sorgenti, manuale completo, istruzioni da zero e tutto il necessario perché un altro LLM prosegua. In futuro desidera un video YouTube completo; ora è stato preparato soltanto un dossier. Il repository pubblico è https://github.com/giuseppelupo1979/PhotoMind. La release v0.4.0-macos contiene il DMG.
 
 ## Stato da cui ripartire
 

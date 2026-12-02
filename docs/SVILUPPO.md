@@ -81,7 +81,7 @@ Non c’è firma Developer ID, notarizzazione o installer universale. La release
 
 Il repository locale conserva codice e documentazione generale. La directory `docs/private/` resta disponibile sul Mac, esclusa da Git per non pubblicare percorsi personali e fotografie insieme ai sorgenti.
 
-Prima della futura richiesta di GitHub: controllare `git status --ignored`, ispezionare `git ls-files`, decidere visibilità/licenza e scegliere eventuali screenshot pubblicabili. Non aggiungere `.venv`, configurazioni, database, modelli o credenziali. Il modello si recupera dalla revisione ufficiale fissata; non va caricato come grande file Git.
+Per gli aggiornamenti di GitHub, controllare `git status --ignored`, ispezionare `git ls-files`, decidere visibilità/licenza e scegliere eventuali screenshot pubblicabili. Non aggiungere `.venv`, configurazioni, database, modelli o credenziali. Il modello si recupera dalla revisione ufficiale fissata; non va caricato come grande file Git.
 
 Nessun workflow GitHub richiede accesso alle fotografie dell’utente. Una CI futura può eseguire i test sintetici, lasciando i collaudi MPS/campione in una procedura locale.
 

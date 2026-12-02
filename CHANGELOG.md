@@ -1,5 +1,9 @@
 # Registro di sviluppo
 
+## Pubblicazione GitHub · 2 dicembre 2026
+
+Repository pubblico PhotoMind con sorgenti, manuali, script di build e release Mac di sviluppo. README con installazione dal DMG, scelta dei motori e limiti verificati.
+
 ## 0.4.0 Mac · 2 dicembre 2026
 
 AppKit e WebKit locali, motore incluso nel bundle, wizard con scelta esplicita di cartella ed edizione, ripresa dei download, verifica SHA-256, ricollegamento tramite UUID e DMG. Base riusa SigLIP, catalogo e Studio. Plus aggiunge l’analisi visiva locale della foto aperta con Qwen3-VL 8B. La versione web resta alla 0.3.

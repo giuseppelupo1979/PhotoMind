@@ -24,7 +24,7 @@ Mostrare come un archivio fotografico possa diventare ricercabile con una descri
 
 Possibile titolo di lavoro: **“Ho costruito un’AI che cerca nelle mie fotografie, tutta sul mio Mac”**. È una proposta editoriale, non un titolo pubblicato.
 
-Pubblico: fotografi e appassionati curiosi di AI locale; non assumere conoscenza di Python o database. Tenere i dettagli tecnici in inserti brevi, con approfondimenti nel repository e nella descrizione quando esisterà GitHub.
+Pubblico: fotografi e appassionati curiosi di AI locale; non assumere conoscenza di Python o database. Tenere i dettagli tecnici in inserti brevi, con approfondimenti nel repository GitHub e nella descrizione del video.
 
 ## Fatti che si possono mostrare
 
