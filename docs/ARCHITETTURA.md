@@ -46,7 +46,9 @@ La dimensione di ingresso fissa può penalizzare panoramiche molto larghe o dett
 
 Il solo percorso passato dall’utente non basta. `diskutil info -plist` deve confermare UUID, volume esterno, mount, APFS e scrivibilità. `os.path.ismount` e il device vengono controllati prima di usare i dati. Le directory gestite non possono attraversare link simbolici o altri volumi. La localizzazione cerca prima il mount noto e poi gli altri mount per lo stesso UUID.
 
-I controlli si ripetono all’avvio, prima delle operazioni AI, all’apertura del database e prima di scrivere anteprime/rapporti. Non esiste un percorso alternativo interno. Non viene smontato né riformattato alcun disco.
+I controlli si ripetono all’avvio, prima delle operazioni AI, all’apertura del database e prima di scrivere anteprime/rapporti. Non esiste un percorso alternativo interno.
+
+Dalla 0.4.1 la parte costosa, `diskutil info` (circa 150 ms), viene ripetuta al massimo ogni 3 secondi (`IDENTITY_TTL`) finché il volume conserva lo stesso `st_dev`. Ogni guardia controlla comunque montaggio, numero di dispositivo, rifiuto del disco interno, link simbolici e spazio libero. Uno smontaggio azzera la prova e un rimontaggio cambia il dispositivo, quindi forza subito la verifica completa. La stessa regola vale per `NativeStorage` dell’app Mac. Non viene smontato né riformattato alcun disco.
 
 Prima degli import AI vengono impostati: `HF_HOME`, `HF_HUB_CACHE`, `HUGGINGFACE_HUB_CACHE`, `HF_ASSETS_CACHE`, `HF_XET_CACHE`, `TORCH_HOME`, `TORCHINDUCTOR_CACHE_DIR`, `TRITON_CACHE_DIR`, `XDG_CACHE_HOME`, `MLX_CACHE_DIR`, `OLLAMA_MODELS`, `TMPDIR/TMP/TEMP`, `PIP_CACHE_DIR`. Gli ultimi due runtime VLM sono soltanto predisposti, non installati. Gli override legacy Transformers ereditati vengono rimossi. Tutti questi percorsi sono sul P3.
 
@@ -60,9 +62,13 @@ Non è una garanzia contro il guasto fisico del disco o un’espulsione forzata 
 
 `model_key` deve corrispondere: un cambiamento incompatibile viene rifiutato, non produce un indice misto. Ogni foto usa una transazione. Connessioni chiuse esplicitamente; journal SQLite DELETE, timeout 30 secondi. Anteprime scritte su file temporaneo e sostituite atomicamente. Nessun pruning automatico in scansioni parziali.
 
-Una foto può essere rielaborata se il contenuto cambia o l’anteprima manca. Le immagini con lo stesso contenuto ma percorsi diversi restano voci distinte. La deduplicazione per contenuto e la gestione delle rinomine non sono ancora implementate.
+Una foto può essere rielaborata se il contenuto cambia, l’anteprima manca o la colonna `pipeline` indica la vecchia lettura senza conversione colore di un originale con profilo diverso da sRGB. Dalla 0.4.1, se un percorso nuovo ha lo stesso SHA-256 di una voce il cui file non esiste più, la voce viene ricollegata al nuovo percorso e conserva il proprio `id`. Copie identiche ancora presenti restano voci distinte.
 
-Il ranking è una ricerca esatta con NumPy sull’intera matrice dell’indice corrente. È semplice, riproducibile e adatto al campione; una crescita a decine di migliaia di foto richiederà paginazione, letture selettive e un indice ANN o pgvector dopo misurazioni.
+`candidates()` ordina le foto nuove, poi quelle con dimensione o data cambiate, infine le altre: ripetendo l’operazione si attraversa una cartella più grande del limite. `Catalog.prune()` cancella soltanto le voci il cui file manca mentre la cartella sorgente è raggiungibile, quindi un disco fotografico scollegato non svuota il catalogo. Conserva le foto usate nei progetti Studio e rimuove anteprime orfane. La pulizia dello Studio elimina allegati non referenziati ed esportazioni con più di un giorno.
+
+La lettura delle immagini è centralizzata in `photomind/imaging.py`: codec HEIF registrati una volta per processo, conversione percettiva in sRGB dei profili ICC diversi e un solo elenco di errori di decodifica (`IMAGE_ERRORS`, che comprende `DecompressionBombError`).
+
+Il ranking è una ricerca esatta con NumPy sull’intera matrice dell’indice corrente. La matrice resta in memoria finché data o dimensione del file SQLite non cambiano; l’esistenza degli originali viene invece controllata a ogni richiesta. È semplice, riproducibile e adatto al campione; una crescita a decine di migliaia di foto richiederà paginazione, letture selettive e un indice ANN o pgvector dopo misurazioni.
 
 ## API locale
 
@@ -111,3 +117,11 @@ La scansione dei descrittori è lineare nel numero di fotografie disponibili. Le
 `search_intent.py` interpreta regole italiane esplicite, conserva le parole del soggetto e consente di forzare il metodo. In automatico «mare» interroga la scena mentre «colori del mare» richiama la palette. Le frasi non riconosciute passano a SigLIP come scene. Il confronto dei dettagli riusa i descrittori `regions-v1`. I toni freddi e caldi riusano gli istogrammi sRGB. Per le temperature il criterio operativo è HSV con saturazione ≥ 0,12 e differenza tra componente RGB massima e minima ≥ 0,06 su scala unitaria. I toni freddi occupano 155–275 gradi e i caldi 335–360 o 0–65. Questo misura tinte, anche in una scena a luce mista. La percezione fotografica della temperatura può differire. Per una richiesta mista ogni candidato supera entrambi i filtri. L’ordinamento somma le posizioni nelle due classifiche, con precedenza della scena a parità.
 
 `GET /api/studio/search` accetta q, mode, relevance e limit. `POST /api/studio/search/review` accetta query, mode, photo, signature e decision (keep/hide/clear) con token locale. Il database Studio registra il giudizio per parole normalizzate, intento risolto, ID foto e SHA-256. Si applicano i giudizi prima del limite di visualizzazione. Una conferma esplicita può recuperare uno scatto sotto soglia, senza attribuirgli un punteggio inventato. L’API storica `/api/search` e la CLI continuano a fornire il confronto globale usato da altri strumenti.
+
+## Revisione 0.4.1
+
+L’indicizzazione dal server o dall’app termina con la **Preparazione Studio**: date di scatto, punti SIFT, istogrammi cromatici e vettori regionali vengono calcolati mentre il lock dell’operazione è ancora attivo. Le cache derivate dalle anteprime usano come firma SHA-256 più data di indicizzazione, quindi si rinnovano quando un’anteprima viene rigenerata.
+
+Il motore dell’app Mac legge stdin in un thread dedicato e crea un task per ogni richiesta. Le risposte di Qwen, la preparazione dei modelli e l’attivazione girano in thread separati. Preparazione e Qwen hanno ciascuno un lock: una seconda richiesta dello stesso tipo viene rifiutata con un messaggio. Le richieste all’API passano dal trasporto ASGI di httpx e quindi dal threadpool di Starlette, come con uvicorn.
+
+Lo Studio annuncia le modifiche non salvate con l’evento `photomind:dirty`. La finestra nativa chiede conferma per ogni navigazione del frame principale che lascia la pagina, compresi swipe e ricaricamento. Se il processo Python termina, `Engine.disconnected` riporta la finestra alla configurazione con il pulsante **Riavvia il motore**.

@@ -1,5 +1,19 @@
 # Registro di sviluppo
 
+## 0.4.1 · Revisione del codice · 2 dicembre 2026
+
+Revisione completa del codice eseguita con Claude Opus 5.5 su richiesta di Giuseppe, che ha chiesto di applicare tutte le correzioni proposte.
+
+**Prestazioni.** Ogni guardia dello storage lanciava `diskutil` (circa 150 ms). Ora la verifica completa dell’UUID si ripete al massimo ogni 3 secondi finché il volume mantiene lo stesso numero di dispositivo. Montaggio, dispositivo, disco interno, link simbolici e spazio libero restano controllati a ogni chiamata, e un rimontaggio forza subito la verifica completa. Il secondo passaggio sul campione Mondello scende da 10,45 s a 1,99 s. La ricerca «occhi» a cache calda scende da 0,98 s a 0,035 s. La matrice degli embedding resta in memoria finché il database non cambia. L’indicizzazione precalcola dettagli, colori, luoghi e date dello Studio («Preparazione Studio»).
+
+**Robustezza.** Un’immagine oltre il limite di sicurezza di Pillow viene saltata e segnalata invece di interrompere l’indicizzazione; anche data di scatto e anteprima cromatica non vanno più in errore. HEIC/HEIF è registrato per ogni lettore, non solo per l’indicizzazione. Gli originali con profilo Adobe RGB, Display P3, ProPhoto o altro vengono convertiti in sRGB prima di anteprime, embedding ed esportazioni; le righe già indicizzate con quei profili vengono ricalcolate una sola volta. Caricamento di sfondi e note vocali non blocca più il server.
+
+**Archivio.** L’indicizzazione prosegue oltre il limite: prima le foto nuove, poi quelle modificate, infine la riverifica delle altre. Una foto spostata o rinominata con contenuto identico conserva il proprio numero, quindi progetti e correzioni. **Pulisci archivio** (e `photomind prune`) dimentica le foto cancellate, conserva quelle dei dischi scollegati e quelle usate nei progetti, rimuove anteprime orfane, allegati non usati e vecchie esportazioni.
+
+**App Mac.** Il motore risponde in parallelo: Qwen, download e scansioni lunghe non bloccano più miniature e ricerche. Lo swipe indietro, il ricaricamento e le navigazioni da script chiedono conferma con modifiche non salvate. Se il motore si chiude, la finestra lo dichiara e offre **Riavvia il motore**. Lo stato «modifiche non salvate» arriva da un evento esplicito dello Studio.
+
+**Manutenzione.** Versione 0.4.1 coerente in pacchetto, API e app. Configurazione scritta in modo atomico anche dalla CLI. Codice Python formattato e verificato con ruff. Tredici test nuovi per il catalogo e due per il motore Mac. Il plug-in Lightroom è documentato come eccezione esplicita alla regola di non scrivere nei cataloghi.
+
 ## Pubblicazione GitHub · 2 dicembre 2026
 
 Repository pubblico PhotoMind con sorgenti, manuali, script di build e release Mac di sviluppo. README con installazione dal DMG, scelta dei motori e limiti verificati.

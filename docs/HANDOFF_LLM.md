@@ -1,5 +1,9 @@
 # Passaggio di consegne per il prossimo LLM
 
+## Stato corrente · revisione 0.4.1
+
+Il 2 dicembre 2026 Claude Opus 5.5 ha rivisto tutto il codice e applicato le correzioni elencate nel registro 0.4.1: guardie dello storage con verifica UUID in cache per 3 s, lettura immagini centralizzata in `photomind/imaging.py` con conversione sRGB, indicizzazione oltre il limite, ricollegamento delle foto spostate, pulizia dell’archivio, preparazione delle cache Studio, motore Mac concorrente e riavviabile, conferma per swipe e ricaricamento nello Studio. Le misure sono nell’ultima sezione del collaudo. Da fare: ricostruire e pubblicare il DMG 0.4.1, provare nell’app compilata swipe e riavvio del motore, scegliere una licenza per il codice.
+
 ## Stato corrente · app Mac 0.4
 
 Partire da [Mac-Standalone/README.md](../Mac-Standalone/README.md). La versione desktop è autonoma e le scelte del primo avvio sono esplicite. Sul Mac personale tutti i pesi e le cache sono sul P3. La preparazione Plus approvata dall’utente ha installato sul P3 il checkpoint Q4_K_M e il proiettore Q8_0. Le prove hanno usato preferenze separate. L’eseguibile Mac apre il wizard per il proprietario. La configurazione della versione web resta indipendente. Prima di una distribuzione pubblica restano firma Developer ID, notarizzazione e collaudo su altri Mac. I capitoli riferiti a 0.1–0.3 ricostruiscono lo stato di quelle versioni.

@@ -38,3 +38,7 @@ Il futuro video YouTube parte da `YOUTUBE.md`; produrlo soltanto quando l’uten
 La [proposta originale](PROPOSTA-STUDIO.md) conserva anche la funzione 5 rimasta in valutazione.
 
 Per il flusso di produzione di Giuseppe sono proposte quattro [funzioni per il canale YouTube](FUNZIONI-CANALE.md), con un esperimento su una copia di GridfinityPhoto.
+
+## 0.4.1 — revisione del codice
+
+Fatte: guardie dello storage veloci, indicizzazione oltre il limite, rinomine e spostamenti, pulizia dell’archivio, gestione ICC, motore Mac concorrente, test e lint. Restano: DMG 0.4.1 firmato e notarizzato, licenza del codice, prova su archivi da migliaia di foto con paginazione della galleria.

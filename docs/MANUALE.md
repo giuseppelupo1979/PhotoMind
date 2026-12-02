@@ -33,19 +33,19 @@ Il primo collaudo ha usato i 25 JPEG della cartella scelta dall’utente, senza 
 
 Sopra la griglia delle fotografie premere **Indicizza una cartella**. Incollare il percorso completo, per esempio `/Users/nome/Pictures/Campione`. Le virgolette esterne incollate dal Terminale vengono rimosse dall’interfaccia.
 
-Scegliere il numero massimo: 50 è il valore iniziale, il massimo del MVP è 200 per operazione. Si attraversano anche le sottocartelle, in ordine deterministico. Le cartelle nascoste, i link simbolici e i contenuti delle librerie Foto non vengono attraversati. Se il campione supera il limite, vengono elaborate le prime immagini individuate, non una selezione casuale.
+Scegliere il numero massimo: 50 è il valore iniziale, il massimo del MVP è 200 per operazione. Si attraversano anche le sottocartelle, in ordine deterministico. Le cartelle nascoste, i link simbolici e i contenuti delle librerie Foto non vengono attraversati. Se la cartella supera il limite, PhotoMind elabora prima le foto mai viste, poi quelle modificate e infine riverifica le altre. Il messaggio finale indica quante foto della cartella restano: ripetere l’indicizzazione per continuare.
 
-Premere **Avvia indicizzazione**. Il messaggio mostra avanzamento, file corrente, immagini nuove e già presenti. Durante l’indicizzazione la ricerca testuale attende che l’operazione termini. La galleria già indicizzata resta consultabile.
+Premere **Avvia indicizzazione**. Il messaggio mostra avanzamento, file corrente, immagini nuove e già presenti. Alla fine segue la **Preparazione Studio**, che calcola in anticipo dettagli, colori e luoghi: le prime ricerche dello Studio sono così immediate. Durante l’indicizzazione la ricerca testuale attende che l’operazione termini. La galleria già indicizzata resta consultabile.
 
 Un’operazione aggiunge o aggiorna le foto nell’indice esistente; non sostituisce la galleria. Un’altra cartella può essere aggiunta in seguito. Il limite è per operazione, non un tetto globale del database; l’interfaccia del MVP non ha ancora paginazione e non è stata collaudata su archivi grandi.
 
-Se alcuni file sono corrotti o non leggibili, il rapporto elenca gli errori e conserva quelli elaborati correttamente. Se il disco esterno scompare o il modello non è disponibile, l’operazione si interrompe invece di cambiare percorso.
+Se alcuni file sono corrotti, non leggibili o oltre il limite di sicurezza di circa 179 megapixel, il rapporto elenca gli errori e conserva quelli elaborati correttamente. Se il disco esterno scompare o il modello non è disponibile, l’operazione si interrompe invece di cambiare percorso.
 
 ### Formati
 
 Riconosciuti: JPEG/JPG, PNG, TIFF, WebP, HEIC/HEIF. Le prove reali di questa release riguardano JPEG; le altre estensioni hanno supporto nel decoder ma non un campione reale certificato in questo collaudo. Sono presenti test sintetici sull’orientamento EXIF.
 
-Sono supportati anche DNG, NEF, ARW, CR2/3, RAF, ORF e RW2 decodificabili da LibRaw. Il test RAW ripetibile usa un DNG sintetico. Video e librerie Foto sono esclusi. Per Lightroom usare esportazioni JPEG del rendering desiderato. Il MVP non legge le regolazioni di sviluppo RAW e non applica una gestione colore ICC completa.
+Sono supportati anche DNG, NEF, ARW, CR2/3, RAF, ORF e RW2 decodificabili da LibRaw. Il test RAW ripetibile usa un DNG sintetico. Video e librerie Foto sono esclusi. Per Lightroom usare esportazioni JPEG del rendering desiderato. Il MVP non legge le regolazioni di sviluppo RAW. Dalla 0.4.1 gli originali con profilo colore incorporato diverso da sRGB (Adobe RGB, Display P3, ProPhoto) vengono convertiti in sRGB per anteprime, ricerca ed esportazioni. Gli originali restano intatti.
 
 ## Cercare dalla galleria
 
@@ -83,7 +83,9 @@ La similarità visiva non è un rilevatore esatto di duplicati. Foto di una stes
 
 Reindicizzando la stessa cartella, PhotoMind legge e calcola nuovamente l’impronta SHA-256 per accorgersi anche di cambiamenti con dimensione o data conservate. Se il contenuto è identico e l’anteprima esiste, non ricalcola l’embedding. In questa versione anche le immagini invariate vengono decodificate: un passaggio ripetuto ha quindi un costo residuo.
 
-Le foto spostate o eliminate non vengono cancellate automaticamente dal database, ma i percorsi non più presenti sono esclusi dalla galleria e dai risultati. Reindicizzare il nuovo percorso aggiunge una nuova voce. La gestione di rinomine, spostamenti e pulizia è prevista per una fase successiva.
+Le foto spostate o eliminate sono escluse subito dalla galleria e dai risultati. Reindicizzando la cartella che contiene una foto spostata o rinominata, PhotoMind la riconosce dal contenuto e conserva il suo posto nei progetti Studio e nelle correzioni di ricerca.
+
+Per dimenticare le foto cancellate, aprire **Indicizza una cartella** e premere **Pulisci archivio**, oppure eseguire `photomind prune`. Vengono rimosse soltanto le voci il cui file manca mentre la sua cartella esiste ancora: le foto di un disco scollegato restano. Restano anche le foto usate nei progetti. La pulizia elimina inoltre anteprime orfane, allegati dello Studio non usati da nessun progetto ed esportazioni Final Cut più vecchie di un giorno. Gli originali non vengono mai toccati.
 
 Se un file viene modificato dopo l’indicizzazione, la ricerca continua a usare l’ultima versione indicizzata fino al nuovo passaggio.
 
@@ -134,6 +136,7 @@ Non copiare un database mentre viene scritto. Per un futuro backup live usare l�
 ## Comandi di riferimento
 
 ```bash
+.venv/bin/python -m photomind prune
 .venv/bin/python -m photomind doctor
 .venv/bin/python -m photomind verify-model
 .venv/bin/python -m photomind index "/percorso/foto" --limit 50

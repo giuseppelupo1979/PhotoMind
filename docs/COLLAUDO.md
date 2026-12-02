@@ -156,3 +156,24 @@ Il campione contiene molte panoramiche della stessa spiaggia. Conteggi e percent
 | `_R005416.JPG` | Veduta sul mare di Mondello, nessun occhio distinguibile | «No, non si vedono gli occhi di una persona.» | 6,25 |
 
 Nel medesimo passaggio il motore integrato ha restituito 19 foto per «colori freddi» in 0,88 s e due per «occhi» in 6,46 s. Tempi singoli su questo Mac. Il reperimento delle due foto e la conta richiesta al VLM sono prove diverse. Il nome della cartella non descrive ogni suo scatto. I rapporti con i nomi delle foto e le schermate dell’app sono conservati in `docs/private/`.
+
+## 0.4.1 · Revisione del codice · 2 dicembre 2026
+
+Prove eseguite da Claude Opus 5.5 sul Mac Studio M1 Max con il P3 collegato.
+
+| Verifica | Prima | Dopo |
+| --- | --- | --- |
+| Una guardia dello storage sul P3 | 0,147 s ogni chiamata | 0,147 s al massimo ogni 3 s, poi controlli locali |
+| Secondo passaggio, 25 foto Mondello | 10,45 s | **1,99 s**, mediana 0,046 s per foto, 25 invariate, 0 errori |
+| Ricerca «occhi» a cache calda | 0,98 s | **0,035 s** |
+| Ricerca «mare» a modello caricato | non misurata | 0,018 s |
+
+La prima ricerca per dettaglio dopo l’aggiornamento ricalcola una volta le regioni (8,8 s su 25 foto), perché la cache segue ora la data dell’anteprima. Le indicizzazioni successive le precalcolano. I vettori regionali ricalcolati coincidono con quelli in cache sulle 25 foto del campione.
+
+**Collaudi browser.** `check_gallery_search.cjs` sul campione Mondello: «colori freddi» 19, «colori caldi» 4, «spiaggia» 11, «spiaggia dai toni freddi» 10, «occhi» 2. `check_studio_ui.cjs`: sette strumenti, ricerca cromatica, allegati, salvataggio, riapertura e schermo stretto superati. Il catalogo personale contiene ora 39 foto (14 TIFF aggiunti dopo il collaudo 0.3). Per questo il server di prova accetta `--source` e limita la vista al campione Mondello senza modificare il catalogo.
+
+**Suite.** 52 test web e 5 test del motore Mac superati. Nuovi casi: immagine oltre il limite di Pillow, data di scatto della stessa immagine, HEIC in un processo nuovo, conversione Adobe RGB → sRGB, ricalcolo unico delle righe ad ampio gamut, cartella più grande del limite, foto rinominata, pulizia con disco scollegato e foto di progetto, pulizia degli allegati, preparazione Studio, cache della matrice, cache della verifica UUID, configurazione atomica, risposte parallele del motore e riga non valida.
+
+**App Mac.** I sorgenti Swift compilano con `-O` per arm64 macOS 14. Il bundle JavaScript dello Studio generato con la stessa procedura della build supera il controllo di sintassi di Node. Il DMG 0.4.0 pubblicato non è stato ricostruito: la cache di build non era presente e una build completa scarica nuovamente Python, llama.cpp e FFmpeg. Restano da verificare nell’app compilata lo swipe con modifiche non salvate e il riavvio del motore.
+
+**Catalogo personale.** All’apertura il catalogo sul P3 riceve una colonna `pipeline` e un indice sullo SHA-256. La modifica è additiva: la 0.4.0 continua a leggerlo.

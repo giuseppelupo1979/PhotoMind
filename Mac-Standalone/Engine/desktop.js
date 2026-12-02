@@ -28,10 +28,9 @@
     const out = await post({op:'resource',path:url.pathname+url.search,method:options.method || 'GET',headers:options.headers || {},body});
     return new Response(Uint8Array.from(atob(out.body), c=>c.charCodeAt(0)),{status:out.code,headers:{'Content-Type':out.type}});
   };
+  // Studio announces unsaved changes explicitly; the native window asks before leaving.
+  document.addEventListener('photomind:dirty', event => post({op:'dirty',value:Boolean(event.detail)}));
   document.addEventListener('DOMContentLoaded', () => {
-    const save = document.querySelector('#save');
-    if(save) new MutationObserver(()=>post({op:'dirty',value:save.textContent.includes('modifiche')}))
-      .observe(save,{childList:true,subtree:true,characterData:true});
     const field = document.querySelector('#folder');
     if(field) {
       const select = document.createElement('button'); select.type='button'; select.className='secondary';

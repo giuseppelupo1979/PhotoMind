@@ -81,7 +81,9 @@ final class Workspace: NSObject, WKURLSchemeHandler, WKScriptMessageHandlerWithR
 
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy)->Void) {
         guard let u = action.request.url, u.scheme == "photomind", u.host == "app" else { decisionHandler(.cancel); return }
-        if dirty, action.navigationType == .linkActivated, u.path != webView.url?.path {
+        // Links, swipes, history, reloads and script navigations all leave the page: ask once for any of them.
+        let leaves = action.targetFrame?.isMainFrame != false && (u.path != webView.url?.path || action.navigationType == .reload)
+        if dirty, leaves {
             if !confirm("Uscire dallo Studio senza salvare le modifiche?") { decisionHandler(.cancel);return }
             dirty = false
         }

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "photomind-local"
-version = "0.3.0"
+version = "0.4.1"
 description = "Ricerca fotografica locale con SigLIP 2 e storage AI esterno obbligatorio"
 requires-python = ">=3.13,<3.14"
 dependencies = [
@@ -28,3 +28,22 @@ photomind = ["web/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+# Run with: uvx ruff@0.17.6 check . && uvx ruff@0.17.6 format .
+line-length = 120
+target-version = "py313"
+extend-exclude = ["runtime", "Mac-Standalone/.build-cache", "*.app"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E501", "E701", "E702", "E731", "B008", "B023"]
+
+[tool.ruff.lint.per-file-ignores]
+# These files must change sys.path or disable the network before importing PhotoMind.
+"Mac-Standalone/Engine/worker.py" = ["E402"]
+"Mac-Standalone/tests/test_setup.py" = ["E402"]
+"scripts/verify_offline.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["photomind"]

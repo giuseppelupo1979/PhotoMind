@@ -4,7 +4,7 @@ import Foundation
 final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let resources = Bundle.main.resourceURL!
     var window: NSWindow!
-    var engine: Engine!
+    var engine: Engine?
     var workspace: Workspace?
     var chosen: URL?
     var tier: String?
@@ -17,6 +17,7 @@ final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var engineMenu: NSMenuItem!
     var settingsVisible = false
     var guideWindow: NSWindow?
+    var quitting = false
     let spinner = NSProgressIndicator()
     var configURL: URL {
         if let i=CommandLine.arguments.firstIndex(of:"--test-profile"), i+1<CommandLine.arguments.count {
@@ -46,11 +47,32 @@ final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window=NSWindow(contentRect:NSRect(x:0,y:0,width:1120,height:770),styleMask:[.titled,.closable,.resizable,.miniaturizable],backing:.buffered,defer:false)
         window.title="PhotoMind Studio";window.minSize=NSSize(width:640,height:540);window.center();window.delegate=self
         window.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
+        launchEngine()
+    }
+
+    func launchEngine() {
         do {
-            engine=try Engine(resources:resources,profile:configURL)
-            engine.progress={ [weak self] text in self?.status.stringValue=text }
+            let fresh=try Engine(resources:resources,profile:configURL)
+            fresh.progress={ [weak self] text in self?.status.stringValue=text }
+            fresh.disconnected={ [weak self, weak fresh] in
+                guard let self=self, let fresh=fresh, self.engine === fresh else {return}
+                self.engineStopped()
+            }
+            engine=fresh
             start()
         } catch { showSetup(error.localizedDescription) }
+    }
+
+    /// The Python engine exited on its own: say so and offer a restart instead of leaving a dead window.
+    func engineStopped() {
+        guard !quitting else {return}
+        workspace?.close();workspace=nil;engine=nil
+        showSetup("Il motore di PhotoMind si è interrotto. Le modifiche allo Studio non salvate sono andate perse. Premi Riavvia il motore.")
+    }
+
+    @objc func restartEngine() {
+        guard !busy else {return}
+        engine?.stop();launchEngine()
     }
 
     @objc func showGuide(_ item:NSMenuItem) {
@@ -68,6 +90,7 @@ final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate {
     func start() {
         showSetup("Controllo della configurazione…")
         setBusy(true)
+        guard let engine=engine else {showSetup("Il motore non è in esecuzione.");return}
         engine.call(["op":"state"]) { result in
             self.setBusy(false)
             switch result {
@@ -111,7 +134,9 @@ final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate {
         spinner.style = .spinning;spinner.controlSize = .small;spinner.isDisplayedWhenStopped=false
         prepare=NSButton(title:"Prepara l’app",target:self,action:#selector(installModels))
         let actions=NSStackView(views:[prepare,spinner])
-        if workspace != nil {
+        if engine == nil || engine?.process.isRunning == false {
+            actions.addArrangedSubview(NSButton(title:"Riavvia il motore",target:self,action:#selector(restartEngine)))
+        } else if workspace != nil {
             actions.addArrangedSubview(NSButton(title:"Torna all’archivio",target:self,action:#selector(cancelSettings)))
         } else if FileManager.default.fileExists(atPath:configURL.path) {
             actions.addArrangedSubview(NSButton(title:"Riapri la configurazione salvata",target:self,action:#selector(retry)))
@@ -147,7 +172,7 @@ final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate {
         revision+=1;let current=revision;prepare.isEnabled=false
         guard let chosen=chosen,let tier=tier, engine != nil else {status.stringValue="Scegli sia la cartella sia l’edizione.";return}
         status.stringValue="Verifica del disco…"
-        engine.call(["op":"plan","path":chosen.path,"tier":tier]) { result in
+        engine!.call(["op":"plan","path":chosen.path,"tier":tier]) { result in
             guard self.revision==current, self.settingsVisible, !self.busy else {return}
             switch result {
             case .failure(let e):self.status.stringValue=e.localizedDescription
@@ -168,6 +193,7 @@ final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate {
             if alert.runModal() != .alertFirstButtonReturn {return}
         }
         revision+=1;setBusy(true);status.stringValue="Preparazione sul disco scelto…"
+        guard let engine=engine else {return}
         engine.call(["op":"install","path":chosen.path,"tier":tier]) { result in
             self.setBusy(false)
             switch result {
@@ -181,6 +207,7 @@ final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate {
         do {
             activeFolder=data["folder"] as? String ?? "";activeTier=data["tier"] as? String ?? "base"
             workspace?.close()
+            guard let engine=engine else {throw failure("Il motore non è in esecuzione.")}
             let view=try Workspace(resources:resources,engine:engine,plus:activeTier=="plus")
             workspace=view;settingsVisible=false
             view.onQuit={NSApp.terminate(nil)}
@@ -193,7 +220,7 @@ final class Application: NSObject, NSApplicationDelegate, NSWindowDelegate {
         return .terminateNow
     }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender:NSApplication)->Bool {true}
-    func applicationWillTerminate(_ note:Notification) {workspace?.close();engine?.stop()}
+    func applicationWillTerminate(_ note:Notification) {quitting=true;workspace?.close();engine?.stop()}
 }
 signal(SIGPIPE,SIG_IGN)
 let application=NSApplication.shared

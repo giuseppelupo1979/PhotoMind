@@ -218,8 +218,8 @@ async function similar(photo) {
 async function refresh(){
  if(stopped)return;
  try{const s=await api('/api/status');token=s.token;$('connection').textContent='● Solo sul tuo Mac';$('nav-count').textContent=s.count;$('source-label').textContent=s.sample_source?s.sample_source.split('/').pop():'Nessuna cartella';if(!$('folder').value)$('folder').value=s.sample_source;
- if(s.job.state==='running'){watching=true;notice(`Indicizzazione ${s.job.done||0} / ${s.job.total||'…'} · ${s.job.current||'Caricamento modello dal P3'}`);}
- else if(watching){watching=false;if(s.job.state==='error')notice(s.job.error,true);else{const r=s.job.report;notice(`Completato: ${r.indexed} nuove, ${r.unchanged} già presenti, ${r.errors.length} errori · ${r.seconds.toFixed(1)} s`);await gallery();}}
+ if(s.job.state==='running'){watching=true;const phase=s.job.phase==='studio'?'Preparazione Studio':'Indicizzazione';notice(`${phase} ${s.job.done||0} / ${s.job.total||'…'} · ${s.job.current||'Caricamento modello dal P3'}`);}
+ else if(watching){watching=false;if(s.job.state==='error')notice(s.job.error,true);else{const r=s.job.report;const moved=r.relinked?`, ${r.relinked} ritrovate in una nuova posizione`:'';const left=r.remaining_in_folder?` Restano ${r.remaining_in_folder} foto della cartella: riavvia l’indicizzazione per continuare.`:'';notice(`Completato: ${r.indexed} nuove, ${r.unchanged} già presenti${moved}, ${r.errors.length} errori · ${r.seconds.toFixed(1)} s.${left}`);await gallery();}}
  }catch(e){$('connection').textContent='● Collegamento da verificare';notice(e.message,true);}
 }
 $('search-form').onsubmit=e=>{e.preventDefault();search($('query').value);};
@@ -229,6 +229,7 @@ $('all').onclick=$('reset').onclick=()=>{$('query').value='';notice('');gallery(
 $('open-index').onclick=$('empty-index').onclick=showIndex;
 $('shutdown').onclick=async()=>{try{await api('/api/shutdown',{method:'POST',headers:{'X-PhotoMind-Token':token}});stopped=true;$('connection').textContent='● PhotoMind chiuso';notice('PhotoMind è stato chiuso. Puoi chiudere questa scheda; per ripartire apri l’app dal Finder.');$('search-button').disabled=true;}catch(e){notice(e.message,true);}};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$('prune').onclick=async()=>{if(!confirm('Dimenticare le foto cancellate e liberare anteprime e allegati non usati? Gli originali non vengono toccati.'))return;try{const r=await api('/api/maintenance/prune',{method:'POST',headers:{'X-PhotoMind-Token':token}});$('index-dialog').close();notice(`Pulizia completata: ${r.catalog.removed.length} foto dimenticate, ${r.catalog.thumbnails_deleted} anteprime e ${r.studio.media+r.studio.exports} allegati o esportazioni rimossi.${r.catalog.offline_sources?` ${r.catalog.offline_sources} foto su dischi scollegati sono state conservate.`:''}`);await gallery();}catch(e){notice(e.message,true);}};
 $('index-form').onsubmit=async e=>{e.preventDefault();try{await api('/api/index',{method:'POST',headers:{'Content-Type':'application/json','X-PhotoMind-Token':token},body:JSON.stringify({folder:$('folder').value.trim().replace(/^['"]|['"]$/g,''),limit:Number($('limit').value)})});$('index-dialog').close();watching=true;await refresh();}catch(err){notice(err.message,true);$('index-dialog').close();}};
 (async()=>{await refresh();if (!viewRevision) await gallery();if(new URLSearchParams(location.search).get('indicizza')==='1')showIndex();setInterval(refresh,3000);})();
 

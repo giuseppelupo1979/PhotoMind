@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 bundle="PhotoMind Studio.app"
-release="PhotoMind-Studio-0.4.0-arm64.dmg"
+release="PhotoMind-Studio-0.4.1-arm64.dmg"
 [[ -d "$bundle" ]] || { echo "Esegui prima build.sh"; exit 1; }
 stage="$(mktemp -d "$PWD/.build-dmg-XXXXXXXX")"
 trap 'rm -rf "$stage"' EXIT

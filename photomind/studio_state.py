@@ -1,4 +1,5 @@
 """Persistent editorial projects and their physical layout, separate from the photo index."""
+
 import json
 import sqlite3
 import uuid
@@ -25,13 +26,18 @@ class Region(Record):
 
     @model_validator(mode="after")
     def check_extent(self):
-        if min(self.w, self.h) < .008 or self.x+self.w > 1.00001 or self.y+self.h > 1.00001:
+        if min(self.w, self.h) < 0.008 or self.x + self.w > 1.00001 or self.y + self.h > 1.00001:
             raise ValueError("Il ritaglio deve essere interamente dentro la fotografia.")
         return self
 
     def pixels(self, size):
-        w,h = size
-        return (int(self.x*w),int(self.y*h),min(w,round((self.x+self.w)*w)),min(h,round((self.y+self.h)*h)))
+        w, h = size
+        return (
+            int(self.x * w),
+            int(self.y * h),
+            min(w, round((self.x + self.w) * w)),
+            min(h, round((self.y + self.h) * h)),
+        )
 
 
 class Decision(Record):
@@ -74,7 +80,7 @@ class Project(Record):
     brief: str = Field(default="", max_length=1500)
     a: Edition = Field(default_factory=Edition)
     b: Edition = Field(default_factory=Edition)
-    edition: Literal["a","b"] = "a"
+    edition: Literal["a", "b"] = "a"
     decisions: list[Decision] = Field(default_factory=list, max_length=500)
     discoveryBrief: str = Field(default="", max_length=1000)
     references: list[PhotoID] = Field(default_factory=list, max_length=2)
@@ -111,7 +117,8 @@ class StudioDB:
         with self.open() as db:
             return db.execute(
                 "SELECT photo, signature, decision FROM search_reviews WHERE query=? AND kind=? ORDER BY photo",
-                (query, kind)).fetchall()
+                (query, kind),
+            ).fetchall()
 
     def review(self, query, kind, photo, signature, decision):
         key = (query, kind, photo, signature)
@@ -123,46 +130,66 @@ class StudioDB:
 
     def projects(self):
         with self.open() as db:
-            return [dict(row) for row in db.execute(
-                "SELECT id,rev,modified,json_extract(payload,'$.name') AS name FROM projects ORDER BY modified DESC")]
+            return [
+                dict(row)
+                for row in db.execute(
+                    "SELECT id,rev,modified,json_extract(payload,'$.name') AS name FROM projects ORDER BY modified DESC"
+                )
+            ]
 
     def project(self, ident):
         with self.open() as db:
             row = db.execute("SELECT rev,payload FROM projects WHERE id=?", (ident,)).fetchone()
         if row is None:
             raise KeyError(ident)
-        return {"id":ident,"rev":row["rev"],"project":json.loads(row["payload"])}
+        return {"id": ident, "rev": row["rev"], "project": json.loads(row["payload"])}
 
     def save(self, project, ident=None, rev=0):
         now = datetime.now(timezone.utc).isoformat()
         with self.open() as db:
             if ident is None:
                 ident = uuid.uuid4().hex
-                db.execute("INSERT INTO projects VALUES(?,1,?,?)", (ident,now,project.model_dump_json()))
-            elif db.execute("UPDATE projects SET rev=rev+1,modified=?,payload=? WHERE id=? AND rev=?",
-                            (now,project.model_dump_json(),ident,rev)).rowcount != 1:
+                db.execute("INSERT INTO projects VALUES(?,1,?,?)", (ident, now, project.model_dump_json()))
+            elif (
+                db.execute(
+                    "UPDATE projects SET rev=rev+1,modified=?,payload=? WHERE id=? AND rev=?",
+                    (now, project.model_dump_json(), ident, rev),
+                ).rowcount
+                != 1
+            ):
                 raise ValueError("Il progetto è cambiato in un’altra scheda. Riaprilo prima di salvare.")
-        return {"id":ident,"rev":rev+1,"project":project.model_dump()}
+        return {"id": ident, "rev": rev + 1, "project": project.model_dump()}
+
+    def forget_cache(self, known_photos):
+        """Drop cached measurements of photos no longer in the catalog. Returns the row count."""
+        with self.open() as db:
+            db.execute("CREATE TEMP TABLE keep(id INTEGER PRIMARY KEY)")
+            db.executemany("INSERT INTO keep VALUES(?)", ((int(i),) for i in known_photos))
+            return db.execute("DELETE FROM cache WHERE photo NOT IN (SELECT id FROM keep)").rowcount
 
     @contextmanager
     def read_cache(self):
         # Reuse a read connection for a scan. Validate the volume again before each write.
         with self.open() as db:
+
             def read(row, kind, compute):
-                hit=db.execute("SELECT data FROM cache WHERE photo=? AND kind=? AND signature=?",
-                               (row["id"],kind,row["sha256"])).fetchone()
-                return hit[0] if hit is not None else self.cached(row,kind,compute)
+                hit = db.execute(
+                    "SELECT data FROM cache WHERE photo=? AND kind=? AND signature=?", (row["id"], kind, row["sha256"])
+                ).fetchone()
+                return hit[0] if hit is not None else self.cached(row, kind, compute)
+
             yield read
             self.storage.guard()
 
     def cached(self, row, kind, compute):
         signature = row["sha256"]
         with self.open() as db:
-            hit = db.execute("SELECT data FROM cache WHERE photo=? AND kind=? AND signature=?",
-                             (row["id"],kind,signature)).fetchone()
+            hit = db.execute(
+                "SELECT data FROM cache WHERE photo=? AND kind=? AND signature=?", (row["id"], kind, signature)
+            ).fetchone()
         if hit:
             return hit[0]
         data = compute()
         with self.open() as db:
-            db.execute("INSERT OR REPLACE INTO cache VALUES(?,?,?,?)",(row["id"],kind,signature,data))
+            db.execute("INSERT OR REPLACE INTO cache VALUES(?,?,?,?)", (row["id"], kind, signature, data))
         return data

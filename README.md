@@ -21,6 +21,8 @@ La galleria adatta i controlli e le fotografie alla larghezza disponibile.
 
 </details>
 
+I sorgenti sono alla **0.4.1**, revisione del codice del 2 dicembre 2026: indicizzazione ripetuta circa cinque volte più veloce, conversione colore in sRGB, foto spostate riconosciute, pulizia dell’archivio e motore Mac che non si blocca durante le risposte di Qwen. Il DMG scaricabile resta la 0.4.0 finché non viene ricostruito. [Dettagli nel registro](CHANGELOG.md)
+
 Le catture mostrano la versione web locale con un catalogo dimostrativo di sole fotografie stock. L’app Mac riutilizza la stessa galleria e gli strumenti dello Studio. Fotografie di Koushalya Karthikeyan, scaricate gratuitamente da Pexels. [Crediti e licenza delle immagini](docs/screenshots/CREDITI.md)
 
 ## Scarica e avvia

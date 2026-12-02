@@ -1,7 +1,9 @@
 """No imports with model-cache side effects until Storage.activate has run."""
+
 import hashlib
 import json
 import time
+
 from .storage import MODEL_ID, StorageError
 
 
@@ -22,9 +24,15 @@ def download(storage):
         for existing in storage.model_dir.rglob("*"):
             storage.safe(existing)
     from huggingface_hub import snapshot_download
-    snapshot_download(MODEL_ID, revision=storage.config["model_revision"],
-                      local_dir=str(storage.model_dir), cache_dir=str(storage.path("cache/huggingface/hub")),
-                      allow_patterns=["*.json", "*.model", "*.safetensors", "README.md"], max_workers=2)
+
+    snapshot_download(
+        MODEL_ID,
+        revision=storage.config["model_revision"],
+        local_dir=str(storage.model_dir),
+        cache_dir=str(storage.path("cache/huggingface/hub")),
+        allow_patterns=["*.json", "*.model", "*.safetensors", "README.md"],
+        max_workers=2,
+    )
     storage.guard()
     manifest = {"model_id": MODEL_ID, "revision": storage.config["model_revision"], "files": {}}
     for path in sorted(storage.model_dir.iterdir()):
@@ -45,7 +53,13 @@ def verify_model(storage, full=False):
     manifest = json.loads(path.read_text())
     if manifest["revision"] != storage.config["model_revision"] or manifest["model_id"] != MODEL_ID:
         raise StorageError("Il modello non corrisponde alla configurazione.")
-    required = {"config.json", "model.safetensors", "preprocessor_config.json", "tokenizer.json", "tokenizer_config.json"}
+    required = {
+        "config.json",
+        "model.safetensors",
+        "preprocessor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+    }
     if not required.issubset(manifest.get("files", {})):
         raise StorageError("Manifest del modello incompleto.")
     for name, expected in manifest["files"].items():
@@ -63,16 +77,29 @@ class Encoder:
         verify_model(storage)
         import torch
         from transformers import AutoModel, AutoProcessor
+
         self.storage = storage
         self.torch = torch
         if not torch.backends.mps.is_available():
-            raise RuntimeError("Accelerazione Apple Silicon MPS non disponibile. Nessun cambio automatico di dispositivo.")
+            raise RuntimeError(
+                "Accelerazione Apple Silicon MPS non disponibile. Nessun cambio automatico di dispositivo."
+            )
         self.device = "mps"
         started = time.perf_counter()
-        self.processor = AutoProcessor.from_pretrained(str(storage.model_dir), local_files_only=True, trust_remote_code=False, use_fast=False)
-        self.model = AutoModel.from_pretrained(str(storage.model_dir), local_files_only=True,
-                                              trust_remote_code=False, use_safetensors=True,
-                                              attn_implementation="sdpa").eval().to(self.device)
+        self.processor = AutoProcessor.from_pretrained(
+            str(storage.model_dir), local_files_only=True, trust_remote_code=False, use_fast=False
+        )
+        self.model = (
+            AutoModel.from_pretrained(
+                str(storage.model_dir),
+                local_files_only=True,
+                trust_remote_code=False,
+                use_safetensors=True,
+                attn_implementation="sdpa",
+            )
+            .eval()
+            .to(self.device)
+        )
         torch.mps.synchronize()
         self.load_seconds = time.perf_counter() - started
 
@@ -91,7 +118,8 @@ class Encoder:
     def text(self, query):
         self.storage.guard()
         # Fixed 64 tokens and lowercase match SigLIP 2 training preprocessing.
-        inputs = self.processor(text=[query.strip().lower()], padding="max_length", max_length=64,
-                                truncation=True, return_tensors="pt").to(self.device)
+        inputs = self.processor(
+            text=[query.strip().lower()], padding="max_length", max_length=64, truncation=True, return_tensors="pt"
+        ).to(self.device)
         with self.torch.inference_mode():
             return self._normalize(self.model.get_text_features(**inputs))[0]

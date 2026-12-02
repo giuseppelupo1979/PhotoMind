@@ -24,7 +24,9 @@ async function loadImg(src){const im=new Image();im.src=src;await im.decode();re
 const chosen=slot=>Number($('pick'+slot).value);
 function picture(ident){const p=app.photos.get(ident);if(!p)throw Error('Scegli una fotografia disponibile nella galleria.');return p}
 function redraw(){for(const draw of app.renderers)draw()}
-function dirty(){app.dirty=true;$('save').textContent='Salva modifiche'}
+// The desktop app listens to photomind:dirty instead of reading the button label.
+function setDirty(value){app.dirty=value;$('save').textContent=value?'Salva modifiche':'Salva progetto';document.dispatchEvent(new CustomEvent('photomind:dirty',{detail:value}))}
+function dirty(){setDirty(true)}
 function mutate(fn){app.undo.push(structuredClone(app.project));if(app.undo.length>25)app.undo.shift();fn(app.project);dirty();redraw()}
 function openPhoto(media,name){
   if(!media || (media instanceof HTMLImageElement && !media.getAttribute('src')))return;
@@ -89,8 +91,7 @@ async function listProjects(){
   select.value=app.id||'';
 }
 function adopt(record){
-  app.id=record?.id||null;app.rev=record?.rev||0;app.project=record?.project||fresh();app.undo=[];app.dirty=false;
-  $('save').textContent='Salva progetto';redraw();document.dispatchEvent(new Event('projectChanged'));
+  app.id=record?.id||null;app.rev=record?.rev||0;app.project=record?.project||fresh();app.undo=[];setDirty(false);redraw();document.dispatchEvent(new Event('projectChanged'));
 }
 let saving=null;
 async function save(){
@@ -99,7 +100,7 @@ async function save(){
   saving=(async()=>{
     const result=app.id?await api('/projects/'+app.id,'PUT',{rev:app.rev,project:snapshot}):await api('/projects','POST',snapshot);
     app.id=result.id;app.rev=result.rev;
-    if(JSON.stringify(snapshot)===JSON.stringify(app.project)){app.dirty=false;$('save').textContent='Salva progetto'}
+    if(JSON.stringify(snapshot)===JSON.stringify(app.project))setDirty(false);
     localStorage.setItem('photomind-project',app.id);await listProjects();msg('Progetto salvato sul P3.');
     return result;
   })();try{return await saving}finally{saving=null}

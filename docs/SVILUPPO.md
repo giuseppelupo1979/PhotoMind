@@ -4,7 +4,7 @@
 
 Dal repository completo eseguire `bash Mac-Standalone/build.sh`, poi `bash Mac-Standalone/package.sh`. Le istruzioni e i requisiti della macchina di build sono in [Mac-Standalone](../Mac-Standalone/README.md). I componenti binari di build hanno URL e SHA-256 fissati in `components.json`. La build incorpora `Artwork/PhotoMind.icns`. I modelli hanno un inventario separato e vengono scaricati soltanto nella destinazione scelta.
 
-Con l’ambiente di sviluppo pronto eseguire `.venv/bin/python -m pytest -q tests Mac-Standalone/tests/test_setup.py`. I test `check_bundle.py` e `run_window_check.py` accettano il percorso dell’app e il disco del catalogo Mondello. Il secondo richiede anche una cartella privata per le schermate e `--tier base` o `--tier plus`. Usare un profilo temporaneo di collaudo, lasciare libero il primo avvio personale e mantenere le immagini di test fuori dal repository pubblico.
+Con l’ambiente di sviluppo pronto eseguire `.venv/bin/python -m pytest -q tests Mac-Standalone/tests`. Stile e lint: `uvx ruff@0.17.6 check .` e `uvx ruff@0.17.6 format .`, configurati in `pyproject.toml`; ruff è uno strumento esterno e non entra in `requirements.lock`. I test `check_bundle.py` e `run_window_check.py` accettano il percorso dell’app e il disco del catalogo Mondello. Il secondo richiede anche una cartella privata per le schermate e `--tier base` o `--tier plus`. Usare un profilo temporaneo di collaudo, lasciare libero il primo avvio personale e mantenere le immagini di test fuori dal repository pubblico.
 
 ## Struttura versionabile
 
@@ -52,6 +52,8 @@ Il sistema operativo può richiedere permessi per accedere a Desktop/Documenti. 
 `tests/test_storage.py` verifica identità, disco interno rifiutato, assenza del volume senza creazione di directory, deviazioni tramite symlink, override delle cache e mancanza dei pesi.
 
 `tests/test_catalog.py` verifica persistenza, integrità degli originali sintetici, passaggio incrementale, rilevamento cambiamenti anche con mtime conservato, ordinamento matematico, esclusione della foto selezionata, file mancanti/corrotti, limiti, cambio modello ed EXIF.
+
+`tests/test_robustness.py` copre le correzioni della 0.4.1: immagini oltre il limite, HEIC, profili ICC, cartelle oltre il limite, foto spostate, pulizia, preparazione Studio, cache della matrice e della verifica UUID. `Mac-Standalone/tests/test_worker.py` avvia il motore Mac con una richiesta lenta e verifica che le richieste rapide rispondano prima.
 
 `tests/test_server.py` prova API, indicizzazione in background, ricerca, anteprime, errori, origine/host e token delle richieste. Questi test usano un encoder di colori sintetico; non dimostrano la qualità semantica di SigLIP.
 
@@ -109,7 +111,7 @@ Per un campione reale già indicizzato, con il servizio PhotoMind attivo, usare 
 Per ripetere il percorso d’interfaccia originale con il campione Mondello, avviare un servizio di prova da un secondo Terminale. Lo script usa dati editoriali separati in una directory univoca di `benchmarks/` sul P3 e disabilita l’indicizzazione via web. Conserva l’URL loopback che stampa. I progetti creati dal collaudo sono privati, insieme alle fotografie d’esempio.
 
 ```bash
-.venv/bin/python scripts/serve_studio_qa.py --port 8792
+.venv/bin/python scripts/serve_studio_qa.py --port 8792 --source "/percorso/campione Mondello"
 node scripts/check_studio_ui.cjs http://127.0.0.1:8792 docs/private/screenshots/studio
 ```
 
@@ -119,4 +121,6 @@ Dopo una modifica ai descrittori aggiornare la versione della relativa chiave in
 
 ## Ripetere il collaudo della ricerca unificata
 
-Eseguire `bash scripts/test.sh`. Per il percorso browser avviare `.venv/bin/python scripts/serve_studio_qa.py --port 8794` e, in un secondo terminale, `node scripts/check_gallery_search.cjs http://127.0.0.1:8794 /percorso/privato/collaudo`. Usare lo stesso modulo Playwright e Chrome del collaudo Studio, con `PLAYWRIGHT_MODULE` se necessario. Lo script richiede il catalogo Mondello e un servizio di prova. Registra conteggi, durate e schermate in una directory privata. Il database di collaudo resta separato da quello personale sul P3.
+Eseguire `bash scripts/test.sh`. Per il percorso browser avviare `.venv/bin/python scripts/serve_studio_qa.py --port 8794 --source "/percorso/campione Mondello"` e, in un secondo terminale, `node scripts/check_gallery_search.cjs http://127.0.0.1:8794 /percorso/privato/collaudo`. Usare lo stesso modulo Playwright e Chrome del collaudo Studio, con `PLAYWRIGHT_MODULE` se necessario. Lo script richiede il catalogo Mondello e un servizio di prova. Registra conteggi, durate e schermate in una directory privata. Il database di collaudo resta separato da quello personale sul P3.
+
+L’opzione `--source` limita la vista del servizio di prova alle foto indicizzate da quella cartella. Serve quando il catalogo personale contiene anche altre foto: le attese degli script (per esempio due risultati per «occhi») valgono per i 25 JPEG di Mondello.

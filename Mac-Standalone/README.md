@@ -29,6 +29,10 @@ Sul disco scelto trovi `PhotoMind/models`, `cache`, `tmp`, `data`, `studio` e `t
 
 Per cambiare disco conservando l’archivio, chiudi le due versioni di PhotoMind, copia la cartella dati **PhotoMind** sul nuovo disco, poi sceglila nelle Impostazioni AI. Scegliere una cartella vuota crea un nuovo archivio. I riferimenti agli originali conservano i loro percorsi. Conserva una copia delle foto e dei database prima di riorganizzare un archivio.
 
+## Lavorare mentre Qwen risponde
+
+Le domande a Qwen, la preparazione dei modelli e le ricerche lunghe girano in parallelo: miniature, galleria e Studio restano utilizzabili. Qwen risponde a una domanda per volta. Se il motore interno si chiude per un errore, la finestra lo dice e offre **Riavvia il motore**. Le modifiche allo Studio non salvate in quel momento vanno perse. Lo swipe indietro e il ricaricamento della pagina chiedono conferma se ci sono modifiche da salvare.
+
 ## Requisiti e collaudo
 
 La build è arm64 con destinazione minima macOS 14. Il collaudo reale è stato eseguito su macOS 27.2.1, Mac Studio M1 Max con 32 GiB. La firma locale ad hoc identifica questa build di sviluppo. Per distribuire al pubblico un installer riconosciuto da Gatekeeper occorre la fase Developer ID e notarizzazione. Il manuale fotografico completo è in [docs/MANUALE.md](../docs/MANUALE.md) e le misure sono in [docs/COLLAUDO.md](../docs/COLLAUDO.md).

@@ -21,6 +21,11 @@ Leggere prima `docs/HANDOFF_LLM.md`, `docs/COLLAUDO.md` e `docs/ARCHITETTURA.md`
 7. Ogni app distribuita deve avere l’icona dedicata realmente incorporata nel bundle. Ricostruirla con `scripts/build_macos_app.py`.
 8. Dati personali, schermate fotografiche, modelli e configurazione macchina non vanno aggiunti indiscriminatamente a Git. `docs/private/` è locale e intenzionalmente esclusa.
 
+## Eccezioni ed equilibri dichiarati
+
+- Il plug-in facoltativo `extras/PhotoMind.lrplugin` crea una raccolta nel catalogo Lightroom aperto, dopo una conferma esplicita della persona. È l’unica scrittura ammessa in un catalogo di terzi: non estenderla a metadati, sviluppo o file.
+- `Storage.guard()` ripete `diskutil` al massimo ogni `IDENTITY_TTL` secondi finché il dispositivo del mount non cambia. Non allungare il TTL e non togliere i controlli locali (mount, `st_dev`, disco interno, link simbolici, spazio) senza misure e senza aggiornare il collaudo.
+
 ## Metodo di lavoro
 
 Usare `.venv/bin/python`, Python 3.13 arm64, `requirements.lock`. Nessun aggiornamento opportunistico delle dipendenze. Avviare il servizio solo su loopback. Salvare i rapporti operativi sul P3. Prima di concludere, eseguire i test pertinenti e verificare l’interfaccia se è cambiata. Distinguere sempre test unitari, prove sul campione e valutazione soggettiva della pertinenza.
