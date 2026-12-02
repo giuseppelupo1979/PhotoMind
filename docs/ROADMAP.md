@@ -34,3 +34,5 @@ GitHub su richiesta dell’utente: decidere visibilità e licenza, pubblicare so
 Il futuro video YouTube parte da `YOUTUBE.md`; produrlo soltanto quando l’utente lo richiede e sulla versione allora collaudata.
 
 Le proposte emerse dopo la prova utente sono sviluppate in [Dove porterei PhotoMind](PROPOSTA-STUDIO.md). La priorità proposta è il tavolo di editing che conserva le decisioni e permette di confrontare due sequenze.
+
+Giuseppe ha approvato come direzione ricerca per dettaglio, tavolo di editing e riscoperta tra servizi. Nello stesso documento sono descritte cinque ulteriori funzioni in valutazione, ciascuna accompagnata da una prova su un caso reale. Per le nuove proposte il numero indica l’idea e non l’ordine di sviluppo.
