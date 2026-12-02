@@ -29,4 +29,3 @@ Fissate dipendenze transitive in `requirements.lock`. Creati setup, avvio, test,
 ### Stato residuo
 
 Qualità da valutare ulteriormente con l’utente su un insieme più ampio. Qwen3-VL non installato; Synology/Proxmox non modificati; nessun GitHub remoto o video creato. Limiti dettagliati in `docs/COLLAUDO.md`.
-

@@ -72,4 +72,3 @@ fi
 if [[ "$PHOTOMIND_TESTS" == 1 ]]; then .venv/bin/python -m pytest -q; fi
 if [[ "$PHOTOMIND_BUILD_APP" == 1 ]]; then .venv/bin/python scripts/build_macos_app.py; fi
 printf '%s\n' 'Installazione completata. Apri PhotoMind AI.app; il modello si scarica solo con --download-model o photomind download.'
-

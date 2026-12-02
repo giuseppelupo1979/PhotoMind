@@ -18,4 +18,3 @@ Leggere prima `docs/HANDOFF_LLM.md`, `docs/COLLAUDO.md` e `docs/ARCHITETTURA.md`
 Usare `.venv/bin/python`, Python 3.13 arm64, `requirements.lock`. Nessun aggiornamento opportunistico delle dipendenze. Avviare il servizio solo su loopback. Salvare i rapporti operativi sul P3. Prima di concludere, eseguire i test pertinenti e verificare l’interfaccia se è cambiata. Distinguere sempre test unitari, prove sul campione e valutazione soggettiva della pertinenza.
 
 Un’espulsione fisica del P3 durante scritture non fa parte dei test automatici: il disco contiene altri dati dell’utente. Simulare l’assenza o l’UUID errato senza smontare il volume.
-

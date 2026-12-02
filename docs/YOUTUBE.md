@@ -76,4 +76,3 @@ Parlato in camera, acquisizione schermo della versione definitiva, eventuali rip
 Non chiamare SigLIP 2 “un ChatGPT locale che descrive tutte le foto”: produce embedding e ricerca. Non dire che Qwen3-VL è già installato, che Proxmox/Synology sono integrati, che l’app riconosce persone o giudica il valore artistico. Non trasformare il coseno in percentuale di accuratezza. Non estrapolare tempi a 50.000 foto senza un nuovo benchmark.
 
 Il punto interessante del racconto è il percorso verificabile: requisito, scelte, prototipo, misure, limiti e prossima decisione. Conservare anche la distinzione tra programma funzionante e prodotto già validato su un archivio completo.
-

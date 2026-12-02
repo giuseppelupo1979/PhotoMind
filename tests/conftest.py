@@ -64,4 +64,3 @@ def images(tmp_path):
     for name,color in [("red.jpg",(255,0,0)),("green.jpg",(0,255,0)),("blue.jpg",(0,0,255))]:
         Image.new("RGB",(80,60),color).save(folder / name)
     return folder
-

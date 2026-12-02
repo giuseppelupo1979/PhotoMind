@@ -24,4 +24,3 @@ photomind = ["web/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-

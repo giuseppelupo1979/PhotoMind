@@ -83,4 +83,3 @@ Nessun test di archivio completo, NAS, multiutente, Proxmox, VLM, guasto fisico 
 ## Evidenze conservate
 
 `docs/private/reports/` conserva JSON e log pertinenti; `docs/private/screenshots/` conserva schermate e icona estratta dal bundle. La fonte principale operativa resta `PhotoMind/benchmarks/` e `PhotoMind/logs/` sul P3. I numeri di questo documento provengono dal primo rapporto, conservato senza sovrascriverlo con le ripetizioni.
-

@@ -11,4 +11,3 @@ Consultate il 2 dicembre 2026. Le misurazioni del progetto provengono dai test l
 - [Python per macOS](https://www.python.org/downloads/macos/): alternativa per installare Python 3.13 arm64.
 
 Il manifest SHA-256 dei file effettivamente scaricati è accanto al modello sul P3 (`photomind-manifest.json`). I pacchetti installati sono fissati in `requirements.lock`. Nessun contenuto fotografico dell’utente è stato caricato su queste fonti.
-

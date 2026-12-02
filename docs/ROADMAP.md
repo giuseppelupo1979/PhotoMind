@@ -32,4 +32,3 @@ Separare interfaccia/API e coda dei lavori dai worker AI del Mac. Valutare Postg
 GitHub su richiesta dell’utente: decidere visibilità e licenza, pubblicare sorgenti e manuali generali, installazione automatizzata; escludere modelli, dati fotografici e configurazioni personali. Firma/notarizzazione e app realmente autonoma sono un progetto distinto.
 
 Il futuro video YouTube parte da `YOUTUBE.md`; produrlo soltanto quando l’utente lo richiede e sulla versione allora collaudata.
-

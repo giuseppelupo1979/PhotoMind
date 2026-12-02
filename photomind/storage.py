@@ -147,4 +147,3 @@ def configure(volume, config_path=DEFAULT_CONFIG):
     storage = Storage(path)
     storage.activate()
     return storage
-

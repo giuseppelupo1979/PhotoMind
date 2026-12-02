@@ -27,4 +27,3 @@ def test_local_api_workflow_and_origin_protection(storage,images):
     assert client.get('/assets/config.local.json').status_code==404
     storage.available=False
     assert client.get('/api/status').status_code==503
-

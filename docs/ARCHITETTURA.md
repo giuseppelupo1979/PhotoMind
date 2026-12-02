@@ -83,4 +83,3 @@ La mutua esclusione delle operazioni AI è in-process. SQLite protegge le transa
 - **Nessuna percentuale di “correttezza”:** il coseno serve all’ordinamento, non alla certificazione semantica.
 - **Bundle launcher leggero:** avvio dal Finder con icona reale; Python e sorgenti restano separati e modificabili.
 - **Lock delle versioni:** stabilizza preprocessing e comportamento delle librerie.
-

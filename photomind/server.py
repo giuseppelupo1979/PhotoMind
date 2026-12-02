@@ -134,4 +134,3 @@ def create_app(storage, encoder_factory=None, shutdown_callback=None):
         return {"started": True}
 
     return app
-

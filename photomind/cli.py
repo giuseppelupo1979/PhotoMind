@@ -60,4 +60,3 @@ def main():
         print(json.dumps(report, indent=2, ensure_ascii=False))
     except (StorageError, ValueError, RuntimeError) as exc:
         parser.exit(1, f"PhotoMind: {exc}\n")
-

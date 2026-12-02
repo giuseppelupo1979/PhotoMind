@@ -62,4 +62,3 @@ def test_missing_weights_fail_without_download(storage):
         # Test fixture only needs safe path passthrough here.
         storage.safe=lambda p:p
         verify_model(storage)
-

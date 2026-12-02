@@ -50,4 +50,3 @@ I report originali vanno conservati: nuovi benchmark hanno nomi con timestamp. N
 ## Cosa non assumere
 
 Non assumere approvazione della qualità da parte dell’utente: è stato eseguito un collaudo tecnico e diagnostico. Non assumere che tutte le estensioni supportate siano state provate con file reali. Non assumere accesso al NAS o a Proxmox. Non assumere che il dossier video autorizzi a registrare, sintetizzare voce o pubblicare. Non assumere che il repository remoto esista.
-

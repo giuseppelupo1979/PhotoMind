@@ -89,4 +89,3 @@ Nessun workflow GitHub richiede accesso alle fotografie dell’utente. Una CI fu
 6. Aggiornare documentazione e risultati distinguendo misure nuove e storiche.
 7. Ricostruire il bundle se cambia il launcher o l’icona.
 8. Registrare un commit locale e una versione. Pubblicare solo quando richiesto.
-

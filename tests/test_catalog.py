@@ -64,4 +64,3 @@ def test_disconnection_stops_operations(storage,images):
     catalog=Catalog(storage);storage.available=False
     with pytest.raises(StorageError):catalog.gallery()
     with pytest.raises(StorageError):catalog.index(images,TestEncoder())
-

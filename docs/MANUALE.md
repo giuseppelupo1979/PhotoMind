@@ -125,4 +125,3 @@ bash scripts/test.sh
 ```
 
 Il parametro globale `--config /percorso/config.json` va prima del sottocomando. I comandi restituiscono JSON per essere utilizzati da altri strumenti; i dettagli per lo sviluppo sono in `SVILUPPO.md`.
-

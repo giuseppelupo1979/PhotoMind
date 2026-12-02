@@ -95,4 +95,3 @@ class Encoder:
                                 truncation=True, return_tensors="pt").to(self.device)
         with self.torch.inference_mode():
             return self._normalize(self.model.get_text_features(**inputs))[0]
-

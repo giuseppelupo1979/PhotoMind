@@ -190,4 +190,3 @@ class Catalog:
         if row is None:
             raise KeyError(ident)
         return self.search(np.frombuffer(row[0], dtype="<f4"), limit, exclude_id=ident)
-

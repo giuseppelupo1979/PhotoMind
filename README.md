@@ -43,4 +43,3 @@ La ricerca ordina le foto per similarità, anche quando il soggetto cercato non 
 Sorgenti e documentazione generale sono versionabili. `config.local.json`, `.venv`, l’app generata, `runtime/` e `docs/private/` restano nella cartella di lavoro ma sono esclusi da Git. In `docs/private/` si conservano rapporti con percorsi personali, schermate e dettagli della macchina. Modelli, database e anteprime stanno sul disco esterno e non entrano nel repository.
 
 Il repository Git è locale. Nessun repository GitHub viene creato o pubblicato in questa fase. La scelta della licenza del codice e del materiale da rendere pubblico sarà affrontata quando sarà richiesta la pubblicazione.
-
