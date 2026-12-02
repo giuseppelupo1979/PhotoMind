@@ -43,19 +43,29 @@ Riconosciuti: JPEG/JPG, PNG, TIFF, WebP, HEIC/HEIF. Le prove reali di questa rel
 
 Sono supportati anche DNG, NEF, ARW, CR2/3, RAF, ORF e RW2 decodificabili da LibRaw. Il test RAW ripetibile usa un DNG sintetico. Video e librerie Foto sono esclusi. Per Lightroom usare esportazioni JPEG del rendering desiderato. Il MVP non legge le regolazioni di sviluppo RAW e non applica una gestione colore ICC completa.
 
-## Cercare per descrizione
+## Cercare dalla galleria
 
-Scrivere una frase nel campo di ricerca e premere **Cerca** oppure Invio. Si può descrivere un oggetto, una scena o un rapporto spaziale: “una persona dietro una grata metallica”, “persone su una scala mobile”, “un musicista di strada con una chitarra”.
+Scrivi nel campo principale e premi **Invio**. Lascia **Cerca per → Scelta automatica**. Sopra i risultati leggi come la richiesta è stata interpretata. Se volevi un altro significato, scegli **Scena intera**, **Dettaglio** o **Colore**. Cambiare il selettore ripete la ricerca.
 
-Usare descrizioni abbastanza concrete. Una lunga storia, nomi privati di luoghi o persone, negazioni e richieste di giudizio artistico possono produrre risultati deboli. La query è limitata a 500 caratteri nell’interfaccia e a 64 token dal modello. SigLIP 2 è multilingue; la pertinenza va verificata sul proprio archivio.
+| Cosa scrivere | Cosa vedrai |
+| --- | --- |
+| `mare` o `una persona sulla spiaggia` | L’immagine intera viene confrontata con la descrizione. |
+| `occhi`, `mani di un pianista` o `dettaglio delle ruote` | L’app cerca anche nelle zone della foto. Premi **Ingrandisci il dettaglio** per controllare il ritaglio e **Guarda la foto intera** per ritrovarlo nel contesto. Se vince l’immagine intera, la scheda lo indica. |
+| `colori freddi` o `tonalità calde` | Le foto vengono ordinate in base alla superficie occupata dalle tinte della famiglia. Blu, azzurri e turchesi possono bastare anche singolarmente. Le superfici quasi grigie vengono escluse dalla misura. |
+| `arancio`, `blu e oro`, `colori del tramonto` | La ricerca misura le tinte o la palette richieste. Puoi usare la scheda Studio **Cerca per colore** per vedere la mappa dei pixel. |
+| `spiaggia dai toni freddi` | Vengono cercate spiagge con sufficiente superficie di colore freddo. La posizione tiene conto sia della scena sia della corrispondenza cromatica. |
 
-La modalità **Bilanciata**, attiva all’apertura, mostra fino a 24 fotografie sopra la soglia di pertinenza. **Stretta** trattiene soltanto le corrispondenze più forti. **Ampia** recupera anche candidati marginali. Cambiare modalità ripete la ricerca. Se nessuna foto passa il filtro puoi cambiare descrizione o selezionare Ampia. Il tempo mostrato include elaborazione della query e lettura/confronto dell’indice; alla prima ricerca include anche il caricamento del modello.
+**Bilanciata** mostra fino a 24 risultati. Per «colori freddi» e «colori caldi» richiede almeno il 30% della superficie compatibile. **Ampia** scende al 10% e **Stretta** sale al 50%. Per le altre tinte e palette i tre livelli Ampia, Bilanciata e Stretta richiedono rispettivamente 2%, 10% e 30%. Nello Studio puoi impostare direttamente la superficie.
 
-### Come leggere il punteggio
+Per scene e dettagli **Bilanciata** richiede una somiglianza minima di 0,075 e almeno tre quarti del miglior punteggio. Il valore esprime somiglianza. La percentuale sui risultati cromatici esprime invece area della foto. Una ricerca può dare zero risultati. Usa descrizioni concrete e controlla i ritagli quando il particolare è piccolo.
 
-Il numero sulla scheda è il coseno tra testo e immagine. Bilanciata richiede almeno 0,075 e almeno tre quarti del miglior punteggio della ricerca. Le soglie sono tarate sulle 25 foto del collaudo. Un soggetto piccolo può sfuggire al modello e una scena simile può passare il filtro anche quando manca il dettaglio richiesto.
+### Correggere una ricerca
 
-Da Terminale puoi scegliere il profilo aggiungendo `--relevance ampia`, `--relevance bilanciata` o `--relevance stretta` al comando `search`.
+Sotto la foto premi **È pertinente** per confermarla e ritrovarla in cima, oppure **Escludi** per toglierla da quella ricerca. Se manca uno scatto, apri **Le mie correzioni → Aggiungi una foto mancante**. Puoi scegliere dall’archivio anche quando i risultati sono zero. La foto scelta apparirà come **Confermata da te**.
+
+Apri **Le mie correzioni** e premi **Annulla** accanto alla scelta da rimuovere. Le scelte valgono al riavvio per le stesse parole e lo stesso tipo di ricerca, anche se cambi profilo di selezione. Maiuscole e spazi ripetuti sono equivalenti. Se reindicizzi un file il cui contenuto è cambiato, PhotoMind richiede un nuovo giudizio. Puoi sperimentare con «occhi» e «sguardo» come due ricerche distinte.
+
+Il comando da Terminale `search` continua a cercare per scena con SigLIP. La ricerca unificata e le correzioni si usano dalla galleria.
 
 ## Aprire una foto e trovare immagini simili
 

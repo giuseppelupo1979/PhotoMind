@@ -118,3 +118,21 @@ Nel browser Chrome sono stati percorsi gli otto strumenti con la galleria Mondel
 Sulla stessa fotografia, alla stessa dimensione della finestra di 2112 × 1080 pixel CSS, il confronto affiancato è passato da circa 241 × 160 a 1039 × 690 pixel effettivi di immagine. L’area di lavoro dello Studio passa da 1460 a 2112 pixel di larghezza. Sui lati rimane un piccolo bordo di 14 pixel. Le proporzioni dello scatto determinano l’area realmente occupata.
 
 Controllati Studio e Galleria a 320, 390, 640, 768, 1024, 1536 e 2112 pixel di larghezza. Nessuna delle otto schede ha richiesto scorrimento orizzontale. Provati anche ingrandimento della pagina al 200% tramite CSS, emulazione touch, albero di accessibilità della guida Parete e percorso da archivio vuoto all’apertura dell’indicizzazione. Superati i 21 test Python e il percorso browser di regressione. Queste prove tecniche non comprendono sessioni osservate con utenti o una certificazione di accessibilità.
+
+## Ricerca unificata 0.3 · Mondello
+
+Chrome ha eseguito le ricerche dalla galleria con il profilo Bilanciata su 25 JPEG, con cache regionali e cromatiche già preparate. Il servizio di prova ha usato il modello sul P3 e un database Studio separato. Le durate seguenti appartengono a una singola esecuzione e includono l’elaborazione lato servizio.
+
+| Ricerca | Foto mostrate | Tempo | Riscontro |
+| --- | ---: | ---: | --- |
+| colori freddi | 19 | 1,25 s | Il primo scatto ha il 76,1% della superficie nei toni freddi. Tutti i risultati raggiungono il 30%. |
+| colori caldi | 4 | 0,76 s | Prima la foto della bottega, con il 99,0% di superficie calda. |
+| spiaggia | 11 | 11,63 s | Prima ricerca semantica del processo, incluso il caricamento del modello. |
+| spiaggia dai toni freddi | 10 | 1,19 s | Il primo scatto ha il 73,0% di superficie fredda e supera la selezione semantica. |
+| occhi | 2 | 0,98 s | Il ritratto frontale e la foto al pianoforte. Nel primo si vedono entrambi gli occhi, nel secondo un occhio di profilo. Ritagli apribili in galleria. |
+
+Verificati da browser anche l’esclusione di un risultato, la persistenza alla ricarica, il recupero dal selettore fotografico, l’annullamento, il cambio di metodo, la superficie in Stretta e la mappa dello Studio alla stessa soglia. Controllato il layout a 390 px e l’assenza di errori JavaScript durante il percorso. La suite contiene 39 casi passati con dati di prova, compresi rifiuto di un giudizio obsoleto e invalidazione dopo la reindicizzazione di un file cambiato. Impronte SHA-256, dimensioni e date dei 25 originali corrispondono al manifest iniziale. I giudizi del collaudo non sono stati inseriti nel catalogo personale.
+
+Anche il percorso di regressione browser dei sette strumenti e della ricerca cromatica dello Studio è passato con salvataggio, riapertura, allegati e schermo stretto.
+
+Il campione contiene molte panoramiche della stessa spiaggia. Conteggi e percentuali di superficie non stimano l’accuratezza su un archivio diverso. Il giudizio del fotografo resta necessario per stabilire se «occhi» significa occhi visibili o sguardo protagonista.

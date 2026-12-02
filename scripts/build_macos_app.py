@@ -34,7 +34,7 @@ resources=APP / 'Contents' / 'Resources';resources.mkdir(parents=True,exist_ok=T
 macos=APP / 'Contents' / 'MacOS';macos.mkdir(parents=True,exist_ok=True)
 subprocess.run(['/usr/bin/iconutil','-c','icns',str(iconset),'-o',str(resources / 'PhotoMind.icns')],check=True)
 plist={'CFBundleName':'PhotoMind AI','CFBundleDisplayName':'PhotoMind AI','CFBundleIdentifier':'net.giuseppelupo.photomind.local',
-       'CFBundleVersion':'2','CFBundleShortVersionString':'0.2.0','CFBundlePackageType':'APPL',
+       'CFBundleVersion':'3','CFBundleShortVersionString':'0.3.0','CFBundlePackageType':'APPL',
        'CFBundleExecutable':'PhotoMind','CFBundleIconFile':'PhotoMind.icns','LSUIElement':True,
        'NSHighResolutionCapable':True,'LSMinimumSystemVersion':'14.0'}
 (APP / 'Contents' / 'Info.plist').write_bytes(plistlib.dumps(plist))

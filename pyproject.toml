@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "photomind-local"
-version = "0.2.0"
+version = "0.3.0"
 description = "Ricerca fotografica locale con SigLIP 2 e storage AI esterno obbligatorio"
 requires-python = ">=3.13,<3.14"
 dependencies = [

@@ -20,7 +20,7 @@ export function setupColor(c){
     let result;
     try{result=await api('/colors','POST',body)}catch(e){if(serial===id)$('color-meta').textContent='Ricerca interrotta.';throw e}
     if(id!==serial)return;
-    $('color-target').replaceChildren('Palette cercata',swatches(result.target,false));
+    $('color-target').replaceChildren(result.temperature?'Esempi dei toni cercati':'Palette cercata',swatches(result.target,false));
     $('color-meta').textContent=result.total?(result.total===1?'1 fotografia compatibile':result.total+' fotografie compatibili')+
       (result.total>50?' · mostro le prime 50':'')+' · almeno '+Math.round(body.minimum*100)+'% della superficie.':
       'Nessuna fotografia raggiunge la superficie e i colori richiesti.';

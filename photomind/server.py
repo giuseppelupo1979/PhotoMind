@@ -4,6 +4,8 @@ import time
 from pathlib import Path
 from urllib.parse import urlparse
 
+from . import __version__
+
 
 def create_app(storage, encoder_factory=None, shutdown_callback=None):
     storage.activate()
@@ -56,7 +58,7 @@ def create_app(storage, encoder_factory=None, shutdown_callback=None):
     @app.get("/api/status")
     def status():
         storage.guard()
-        return {"name": "PhotoMind AI", "version": "0.2.0", "count": len(catalog.gallery()),
+        return {"name": "PhotoMind AI", "version": __version__, "count": len(catalog.gallery()),
                 "storage": str(storage.root), "model_ready": (storage.model_dir / "photomind-manifest.json").is_file(),
                 "device": "Apple Silicon · MPS", "token": token, "job": state["job"],
                 "sample_source": storage.config.get("sample_source", ""), "sample_limit": 50}

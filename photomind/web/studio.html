@@ -12,7 +12,7 @@
   <a class="brand" href="/" aria-label="PhotoMind, galleria"><img src="/assets/icon.svg" width="30" height="30" alt="">PhotoMind</a>
   <h1>Studio fotografico</h1>
   <div class="project-controls"><label>Progetto <select id="projects"></select></label><button id="new">Nuovo</button><button id="save">Salva progetto</button></div>
-  <a href="/">Galleria</a><a href="/manuale-studio" target="_blank" rel="noopener">Manuale</a>
+  <a href="/">Cerca nell’archivio</a><a href="/manuale-studio" target="_blank" rel="noopener">Manuale</a>
 </header>
 <nav role="tablist" aria-label="Strumenti fotografici">
   <button data-tab="board">Componi una serie</button><button data-tab="details">Cerca un dettaglio</button>
@@ -66,7 +66,7 @@
     </ol><p>Per partire da uno scatto già scelto, apri il comando sotto i colori e traccia un rettangolo sulla foto A.</p></details>
   </div>
   <div class="actions"><label>Colore o combinazione <input id="color-query" maxlength="160" value="arancio" placeholder="Arancio, colori del tramonto, blu e oro…"></label><label>Campione a scelta <input type="color" id="color-picker" value="#eb842a"></label><button id="use-color">Usa il campione</button></div>
-  <div class="actions" id="color-presets"><button data-color="arancio">Arancio</button><button data-color="tramonto">Tramonto</button><button data-color="mare">Mare</button><button data-color="bosco">Bosco</button><button data-color="terra">Terra</button><button data-color="ora blu">Ora blu</button></div>
+  <div class="actions" id="color-presets"><button data-color="colori freddi">Colori freddi</button><button data-color="colori caldi">Colori caldi</button><button data-color="arancio">Arancio</button><button data-color="tramonto">Tramonto</button><button data-color="mare">Mare</button><button data-color="bosco">Bosco</button><button data-color="terra">Terra</button><button data-color="ora blu">Ora blu</button></div>
   <div class="actions"><label>Superficie minima nella foto <select id="color-min"><option value=".02">Accento · 2%</option><option value=".10" selected>Presenza · 10%</option><option value=".30">Dominante · 30%</option><option value=".50">Metà foto · 50%</option></select></label><label><input id="color-all" type="checkbox"> Richiedi tutti i colori</label><button id="color-go" class="primary">Cerca per colore</button></div>
   <details class="work-option" id="color-example"><summary>Parti dai colori di una fotografia</summary><div data-picker-slot></div><p>Trascina sulla foto A per isolare una zona, oppure usa l’immagine intera.</p><canvas id="cropColor"></canvas><div class="actions"><button id="color-crop-reset">Usa tutta la foto A</button><button id="color-crop-go">Cerca la palette di A</button></div></details>
   <p id="color-meta" role="status"></p><div id="color-target"></div><div class="cards" id="color-hits"></div>

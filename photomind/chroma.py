@@ -31,6 +31,62 @@ PRESETS={
     "terra":(["terracotta","sabbia","marrone"],[.35,.38,.27]),
     "ora blu":(["blu","azzurro","viola"],[.52,.25,.23])
 }
+# Temperature is an area measurement. Any qualifying hue can cover the whole photo.
+TEMPERATURE = {
+    "freddi": ["#285799", "#85bcea", "#41aba8"],
+    "caldi": ["#d32e34", "#ff8800", "#ffdc45"],
+}
+COLOUR_NOUNS = {"colori", "colore", "toni", "tono", "tonalita", "tinte", "tinta",
+                "palette", "dominante", "dominanti", "sfumature", "cromie"}
+CONNECTORS = {"del", "della", "di", "dell", "delle", "e", "in", "a", "con", "dal", "al",
+              "i", "le", "il", "la", "l", "un", "una", "dai", "dei"}
+TEMPERATURE_WORDS = {word: group for group, words in
+                     (("freddi", ("freddo", "fredda", "fredde", "freddi")),
+                      ("caldi", ("caldo", "calda", "calde", "caldi"))) for word in words}
+
+
+def words_of(text):
+    folded = unicodedata.normalize("NFKD", text.casefold())
+    folded = "".join(c for c in folded if not unicodedata.combining(c))
+    return re.findall(r"#[a-f0-9]{6}\b|[a-z0-9]+", folded)
+
+
+def temperature(words):
+    meaningful = [w for w in words if w not in COLOUR_NOUNS | CONNECTORS]
+    if len(meaningful) == 1:
+        return TEMPERATURE_WORDS.get(meaningful[0])
+
+
+def is_palette_query(words):
+    if temperature(words):
+        return True
+    content = [word for word in words if word not in COLOUR_NOUNS | CONNECTORS]
+    if not content:
+        return False
+    if content in (["bianco", "nero"], ["nero", "bianco"]):
+        return False
+    if " ".join(content) in PRESETS:
+        return bool(COLOUR_NOUNS.intersection(words))
+    return all(ALIASES.get(w, w) in FAMILIES or w.startswith("#") for w in content)
+
+
+def temperature_pixels(colors, group):
+    # OpenCV float HSV expresses hue in degrees and saturation/value between zero and one.
+    values = np.asarray(colors, np.float32).reshape(-1, 1, 3) / 255
+    hsv = cv2.cvtColor(values, cv2.COLOR_RGB2HSV).reshape(-1, 3)
+    hue, saturation, brightness = hsv.T
+    chromatic = (saturation >= .12) & (brightness * saturation >= .06)
+    hues = (hue >= 155) & (hue <= 275) if group == "freddi" else (hue >= 335) | (hue <= 65)
+    return chromatic & hues
+
+
+def target_swatches(target):
+    if isinstance(target, str):
+        colors = TEMPERATURE[target]
+        return [{"hex": color, "share": 1 / len(colors)} for color in colors]
+    return [{"hex": variants[0], "share": share} for variants, share in target]
+
+
 RADIUS=24.0
 
 def rgb(code):
@@ -96,8 +152,10 @@ def target_from_photo(im):
     return [([p['hex']],p['share']) for p in colors]
 
 def target_from_text(text):
-    text=unicodedata.normalize("NFKD",text.lower())
-    words=re.findall(r"#[a-f0-9]{6}\b|[a-z]+",text)
+    words = words_of(text)
+    group = temperature(words)
+    if group:
+        return group
     for name,(keys,shares) in PRESETS.items():
         if re.search(r"\b"+name+r"\b"," ".join(words)):return [(FAMILIES[k],s) for k,s in zip(keys,shares)]
     keys=[]
@@ -114,6 +172,12 @@ def nearest(values,target):
     return distances.argmin(axis=1),distances.min(axis=1)
 
 def measure(data,target,minimum,require_all=False):
+    if isinstance(target, str):
+        covered = temperature_pixels(data["rgb"], target)
+        coverage = float(data["weights"][covered].sum())
+        if not covered.any() or coverage + 1e-6 < minimum:
+            return None
+        return {"coverage": round(coverage, 4), "score": round(coverage, 5), "families": 1}
     weights=data['weights'];groups,distance=nearest(lab(data['rgb']),target)
     within=distance<=RADIUS
     if not within.any():return None
@@ -134,8 +198,11 @@ def mask(image,target):
     thumb=image.convert('RGB')
     thumb.thumbnail((560,560))
     pixels=np.array(thumb)
-    _,distance=nearest(lab(pixels.reshape(-1,3)),target)
-    keep=(distance<=RADIUS).reshape(pixels.shape[:2])
+    if isinstance(target, str):
+        keep = temperature_pixels(pixels, target).reshape(pixels.shape[:2])
+    else:
+        _,distance=nearest(lab(pixels.reshape(-1,3)),target)
+        keep=(distance<=RADIUS).reshape(pixels.shape[:2])
     gray=cv2.cvtColor(pixels,cv2.COLOR_RGB2GRAY)
     pixels[~keep]=(gray[~keep,None]*.26).astype(np.uint8)
     return Image.fromarray(pixels)

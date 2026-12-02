@@ -84,3 +84,7 @@ Per aprire il futuro video puoi mostrare un ritaglio della grata di Mondello, ch
 Una seconda scena può legare la ricerca al linguaggio del fotografo. Mostra una foto scelta per un tocco d’arancio, passa dalla soglia del 2% al 30% e attiva **Mostra dove**. Poi cerca **Tramonto** per mostrare come una palette possa collegare un interno e un esterno. Il campione ha prodotto tre, due e una foto alle soglie arancio del 2%, 10% e 30%.
 
 Per raccontare una scelta autentica conserva in un tuo progetto il confronto A/B, il ritaglio e la tua spiegazione. L’esportazione FCPXML lascia disponibili le immagini e la voce per il montaggio futuro. Gli audio del collaudo sono simulati. La parete usata nella prova browser era una dimostrazione di scala su uno sfondo campione. Una parete espositiva misurata e una prova di stampa fisica darebbero immagini documentarie da acquisire quando deciderai di produrre il video. Gli esiti ripetibili sono nel capitolo Studio del [collaudo](COLLAUDO.md).
+
+## Dimostrazione verificata per una futura ripresa della versione 0.3
+
+Partire dalla galleria vuota di filtri e scrivere **colori freddi**. Sul campione Mondello in Bilanciata compaiono 19 foto e il primo scatto ha il 76% della superficie nei toni richiesti. Passare a **occhi**, aprire i due ritagli e tornare alle foto intere. Per mostrare come si corregge una ricerca usare il servizio di prova e annullare la scelta alla fine. Le immagini con persone richiedono la selezione editoriale del proprietario prima di qualsiasi uso pubblico.

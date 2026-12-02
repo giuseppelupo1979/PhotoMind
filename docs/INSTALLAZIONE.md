@@ -150,3 +150,7 @@ Il setup 0.2 è stato eseguito in una cartella separata partendo senza ambiente 
 ## Aggiornamento dell’interfaccia Studio
 
 Questa revisione modifica gli strumenti nel browser. Su un’installazione Studio 0.2 con P3 già collegato, salva il progetto aperto e ricarica la pagina dopo l’aggiornamento dei sorgenti. I modelli e gli indici esistenti sono riutilizzati. Per verificare l’interfaccia apri Studio, scegli **Progetta la parete** e apri **Come si usa**. Sul telefono la stessa funzione è nel menu **Strumento**.
+
+## Aggiornamento alla ricerca unificata 0.3
+
+L’installazione da zero usa lo stesso `scripts/setup.sh` descritto sopra. Per aggiornare un’installazione funzionante mantieni configurazione, ambiente e P3, chiudi PhotoMind dal pulsante in Galleria, aggiorna i sorgenti, esegui `.venv/bin/python scripts/build_macos_app.py` e riapri l’app. Ricarica le schede del browser già aperte. Al primo avvio viene creata la tabella delle correzioni in `data/studio.sqlite3` sul disco configurato. La versione riusa pesi, catalogo, istogrammi e descrittori esistenti. Se mancano gli indici dei colori o dei dettagli li prepara alla prima ricerca. Per trasferire le correzioni conserva entrambi i database, a servizio chiuso.

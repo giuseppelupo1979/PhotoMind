@@ -5,6 +5,7 @@ import json
 import shutil
 import subprocess
 import threading
+import time
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
@@ -21,6 +22,7 @@ from . import chroma
 from . import studio_exports as exports
 from . import studio_vision as vision
 from .catalog import Relevance, TEXT_THRESHOLDS
+from .search_intent import SearchMode, interpret, query_key
 from .studio_state import AssetID, Fraction, PhotoID, Project, Record, Region, StudioDB
 
 
@@ -35,6 +37,14 @@ class Detail(Record):
     region: Region = Field(default_factory=Region)
     mode: Literal["semantic","geometry","light"]="semantic"
     relevance: Relevance = Relevance.balanced
+
+
+class SearchReview(Record):
+    query: str = Field(min_length=1, max_length=500)
+    mode: SearchMode = "auto"
+    photo: PhotoID
+    signature: str = Field(pattern=r"^[a-f0-9]{64}$")
+    decision: Literal["keep", "hide", "clear"]
 
 
 class ColourQuery(Record):
@@ -163,7 +173,11 @@ def routes(storage,catalog,encoder,operation):
 
     @router.post("/details")
     def details(body:Detail):
-        with exclusive(), db.read_cache() as cache:
+        with exclusive():
+            return detail_hits(body)[:16]
+
+    def detail_hits(body):
+        with db.read_cache() as cache:
             if body.photo:
                 row(body.photo)
                 im=preview(body.photo)
@@ -189,7 +203,7 @@ def routes(storage,catalog,encoder,operation):
                 floor,relative=TEXT_THRESHOLDS[body.relevance]
                 cutoff=max(floor,relative*found[0]["score"])
                 found=[x for x in found if x["score"]>=cutoff]
-            return found[:16]
+            return found
 
     def colour_preview(r):
         return chroma.colour_preview(Path(r["path"]),lambda:preview(r["id"]))
@@ -198,23 +212,98 @@ def routes(storage,catalog,encoder,operation):
         if body.photo is not None:
             im=colour_preview(row(body.photo))
             return chroma.target_from_photo(im.crop(body.region.pixels(im.size)))
-        try:return chroma.target_from_text(body.query)
-        except ValueError as exc:raise HTTPException(422,str(exc))
+        return text_palette(body.query)
+
+    def text_palette(query):
+        try:
+            return chroma.target_from_text(query)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    def colour_hits(target, minimum, require_all=False, omit=None, candidates=None, palettes=False):
+        hits = []
+        with db.read_cache() as cache:
+            for ident, r in rows().items():
+                if ident == omit or (candidates is not None and ident not in candidates):
+                    continue
+                data = vision.unpack(cache(r, "srgb-icc-hist16-v1", lambda: chroma.descriptor(colour_preview(r))))
+                match = chroma.measure(data, target, minimum, require_all)
+                if match is not None:
+                    hit = {**catalog.public(r), **match}
+                    if palettes:
+                        hit["palette"] = chroma.dominant(data)
+                    hits.append(hit)
+        return sorted(hits, key=lambda h: (-h["score"], h["id"]))
 
     @router.post("/colors")
     def colors(body:ColourQuery):
-        with exclusive(), db.read_cache() as cache:
-            target=colour_target(body)
-            hits=[]
-            for ident,r in rows().items():
-                if ident==body.photo:continue
-                data=vision.unpack(cache(r,"srgb-icc-hist16-v1",lambda:chroma.descriptor(colour_preview(r))))
-                match=chroma.measure(data,target,body.minimum,body.require_all)
-                if match is not None:
-                    hits.append({**catalog.public(r),**match,"palette":chroma.dominant(data)})
-            hits.sort(key=lambda h:(-h["score"],h["id"]))
-            return {"target":[{"hex":variants[0],"share":w} for variants,w in target],
-                    "results":hits[:50],"total":len(hits)}
+        with exclusive():
+            target = colour_target(body)
+            hits = colour_hits(target, body.minimum, body.require_all, body.photo, palettes=True)
+            return {"target": chroma.target_swatches(target), "temperature": isinstance(target, str),
+                    "results": hits[:50], "total": len(hits)}
+
+    @router.get("/search")
+    def gallery_search(q: str, mode: SearchMode = "auto", relevance: Relevance = Relevance.balanced,
+                       limit: int = 24):
+        if not q.strip() or len(q) > 500 or not 1 <= limit <= 100:
+            raise HTTPException(400, "Scrivi da 1 a 500 caratteri e scegli da 1 a 100 risultati.")
+        start = time.perf_counter()
+        intent = interpret(q, mode)
+        target = None
+        minimum = None
+        if intent.kind in {"color", "mixed"}:
+            target = text_palette(intent.palette or intent.text)
+            levels = (.10, .30, .50) if isinstance(target, str) else (.02, .10, .30)
+            minimum = dict(zip((Relevance.broad, Relevance.balanced, Relevance.strict), levels))[relevance]
+        with exclusive():
+            if intent.kind == "detail":
+                hits = detail_hits(Detail(query=intent.text, relevance=relevance))
+            elif intent.kind == "color":
+                hits = colour_hits(target, minimum)
+            else:
+                hits = catalog.search(encoder().text(intent.text), None, relevance=relevance)
+                if intent.kind == "mixed":
+                    candidates = {h["id"] for h in hits}
+                    colours = colour_hits(target, minimum, candidates=candidates)
+                    coverage = {h["id"]: h["coverage"] for h in colours}
+                    hits = [dict(h, coverage=coverage[h["id"]]) for h in hits if h["id"] in coverage]
+                    # Combine ranks only after both independent acceptance thresholds pass.
+                    scene_rank = {h["id"]: i for i, h in enumerate(hits)}
+                    color_rank = {h["id"]: i for i, h in enumerate(colours)}
+                    hits.sort(key=lambda h: scene_rank[h["id"]] + color_rank[h["id"]])
+
+            reviews = db.reviews(query_key(q), intent.kind)
+            decisions = []
+            if reviews:
+                photos = rows()
+                by_id = {hit["id"]: hit for hit in hits}
+                keep, reviewed_ids = [], set()
+                for review in reviews:
+                    photo = photos.get(review["photo"])
+                    if not photo or photo["sha256"] != review["signature"]:
+                        continue
+                    ident = photo["id"]
+                    reviewed_ids.add(ident)
+                    decisions.append({**catalog.public(photo), "decision": review["decision"]})
+                    if review["decision"] == "keep":
+                        keep.append({**by_id.get(ident, catalog.public(photo)), "confirmed": True})
+                hits = keep + [hit for hit in hits if hit["id"] not in reviewed_ids]
+            return {"results": hits[:limit], "total": len(hits), "reviews": decisions, "kind": intent.kind,
+                    "minimum": minimum,
+                    "seconds": time.perf_counter() - start}
+
+    @router.post("/search/review")
+    def review_search(body: SearchReview):
+        if not body.query.strip():
+            raise HTTPException(422, "Scrivi prima una ricerca.")
+        with exclusive():
+            photo = row(body.photo)
+            if photo["sha256"] != body.signature:
+                raise HTTPException(409, "La foto è cambiata. Ripeti la ricerca.")
+            db.review(query_key(body.query), interpret(body.query, body.mode).kind, body.photo,
+                      body.signature, body.decision)
+        return {"saved": True}
 
     @router.post("/colors/{ident}/map")
     def color_map(ident:PhotoID,body:ColourQuery):

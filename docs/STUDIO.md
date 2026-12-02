@@ -114,3 +114,7 @@ Dalla Galleria premi **Cerca per colore**, oppure apri **Studio fotografico → 
 - I campioni sotto ogni scheda rappresentano i colori prevalenti dell’intera foto con una stima della loro superficie. **Mostra dove** mantiene visibili i pixel simili alla palette e scurisce gli altri. **Confronta in B** e **Aggiungi alla serie** permettono di utilizzare subito la proposta.
 
 PhotoMind confronta i colori in CIELAB su un’anteprima locale. La copertura è una stima della superficie, indipendente dal significato della scena. Le immagini senza profilo incorporato vengono interpretate come sRGB. I RAW vengono valutati sul rendering locale di LibRaw. Per accostare colori di un tuo sviluppo specifico, usa i JPEG esportati con il loro profilo.
+
+## Ricerca dalla galleria
+
+Dal comando **Cerca nell’archivio** puoi passare a una sola casella che interpreta scene, dettagli e colori. Nel pannello **Cerca per colore** dello Studio, **Colori freddi** e **Colori caldi** misurano la porzione di immagine nei toni della famiglia. Basta anche una singola tinta. Seleziona **Dominante · 30%** per ottenere lo stesso limite della galleria in Bilanciata. Premi **Mostra dove** per vedere quali zone contribuiscono alla misura.

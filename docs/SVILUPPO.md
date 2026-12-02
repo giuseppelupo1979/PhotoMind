@@ -110,3 +110,7 @@ node scripts/check_studio_ui.cjs http://127.0.0.1:8792 docs/private/screenshots/
 Lo script browser richiede Chrome, Node.js e Playwright. Puoi indicare il percorso di un’installazione locale di Playwright con `PLAYWRIGHT_MODULE`. Il percorso automatizzato presuppone gli ID 17 e 18 del catalogo Mondello e i risultati documentati per «occhi». Su un archivio diverso adattare i riferimenti e le attese. Durante il test il microfono è simulato. Terminare il servizio di prova con Ctrl-C.
 
 Dopo una modifica ai descrittori aggiornare la versione della relativa chiave in `studio_api.py`. I percorsi di API e interfaccia partono da `/api/studio/` e `/studio`. Il manuale è raggiungibile anche da `/manuale-studio`. Il pulsante della Galleria trasferisce una query già scritta alla modalità cromatica.
+
+## Ripetere il collaudo della ricerca unificata
+
+Eseguire `bash scripts/test.sh`. Per il percorso browser avviare `.venv/bin/python scripts/serve_studio_qa.py --port 8794` e, in un secondo terminale, `node scripts/check_gallery_search.cjs http://127.0.0.1:8794 /percorso/privato/collaudo`. Usare lo stesso modulo Playwright e Chrome del collaudo Studio, con `PLAYWRIGHT_MODULE` se necessario. Lo script richiede il catalogo Mondello e un servizio di prova. Registra conteggi, durate e schermate in una directory privata. Il database di collaudo resta separato da quello personale sul P3.

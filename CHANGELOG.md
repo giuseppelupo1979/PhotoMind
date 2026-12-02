@@ -1,5 +1,9 @@
 # Registro di sviluppo
 
+## 0.3.0 · Ricerca unificata · 2 dicembre 2026
+
+Una sola casella per scene, dettagli con ritaglio, colori e scene con una palette esplicita. Aggiunte le famiglie calde e fredde, la selezione manuale del metodo e le correzioni personali reversibili sul P3. Le panoramiche in galleria possono occupare due colonne più ampie. Nessuna nuova dipendenza.
+
 ## Aggiornamento dell’interfaccia Studio 0.2 · 2 dicembre 2026
 
 Rinominati gli otto strumenti per azione e inserite guide operative contestuali. Studio e Galleria usano la larghezza della finestra. I riferimenti A/B e i risultati aprono anteprime grandi. La scelta per immagine, i ritagli a percentuali, i comandi da tastiera e la navigazione compatta facilitano il lavoro senza trascinamento e su telefono. Il confronto del luogo e la parete includono viste di ispezione a tutta finestra.

@@ -42,3 +42,27 @@ body:has(dialog[open]) { overflow: hidden; }
 @media(pointer:coarse) {
   button, .catalog-links a, select { min-height: 44px; }
 }
+
+#corrections { margin: 10px 0; color: var(--text); }
+#corrections summary { cursor: pointer; width: fit-content; padding: 8px 0; }
+#corrections p { color: var(--muted); max-width: 70ch; }
+#review-list { padding-inline-start: 1.4em; }
+#review-list li { margin-block: 4px; overflow-wrap: anywhere; }
+#corrections button, .review-actions button, .crop-preview, #toggle-crop, #missing-photos button {
+  background: var(--panel); color: var(--text); border: 1px solid #53676a; border-radius: 6px; padding: 6px 10px;
+}
+#review-list button { margin: 2px 4px; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.crop-preview { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; cursor: zoom-in; }
+.crop-preview canvas { height: 66px; width: auto; max-width: 45%; object-fit: contain; background: #101515; }
+#missing-dialog { width: min(840px, 96vw); max-height: 90svh; overflow-y: auto; }
+#missing-photos { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(150px,100%),1fr)); gap: 8px; }
+#missing-photos button { display: grid; gap: 4px; overflow-wrap: anywhere; }
+#missing-photos img { width: 100%; height: 105px; object-fit: contain; }
+#photo-dialog .photo-info { flex-wrap: wrap; }
+@media (max-width: 700px) { .photo-info p { margin: 0; } }
+
+@media (min-width: 721px) {
+  .gallery.panoramas { grid-template-columns: repeat(auto-fit,minmax(min(100%,max(470px,43%)),1fr)); align-items: start; }
+  .panoramas .card-image img { height: auto; max-height: 65svh; }
+}

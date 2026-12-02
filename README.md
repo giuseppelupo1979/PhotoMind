@@ -1,6 +1,6 @@
 # PhotoMind AI
 
-Un archivio fotografico interrogabile in linguaggio naturale, interamente sul Mac. Studio 0.2.0, collaudato il **2 dicembre 2026** su Mac Studio M1 Max con 32 GB di memoria.
+Un archivio fotografico interrogabile in linguaggio naturale, interamente sul Mac. Studio 0.3.0, collaudato il **2 dicembre 2026** su Mac Studio M1 Max con 32 GB di memoria.
 
 **Regola fondamentale: tutti i pesi e le cache AI gestiti da PhotoMind risiedono sul disco esterno configurato. Se il disco manca, l’app si ferma. Gli originali fotografici vengono soltanto letti.**
 
@@ -35,7 +35,7 @@ bash scripts/start.sh
 
 ## Galleria e Studio
 
-Studio offre ricerca per dettaglio e colore, versioni A/B, riscoperte, identificazione di originali, confronto di luoghi, pareti in scala e diario delle scelte. Dalla galleria aprire **Studio fotografico** o **Cerca per colore**.
+Studio offre ricerca per dettaglio e colore, versioni A/B, riscoperte, identificazione di originali, confronto di luoghi, pareti in scala e diario delle scelte. La casella principale riconosce scene, dettagli e palette. Prova **colori freddi**, **occhi** e **spiaggia dai toni freddi**. Le correzioni personali sono annullabili e conservate sul P3.
 
 Ricerca testuale in italiano, fotografie simili, galleria e anteprime, indicizzazione incrementale, SQLite persistente, verifiche SHA-256 degli originali, metriche locali, interfaccia italiana e avvio dal Finder. SigLIP 2 Base FixRes 224 gira su GPU Apple MPS. Qwen3-VL non è installato.
 

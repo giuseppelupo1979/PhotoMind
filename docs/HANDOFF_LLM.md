@@ -1,6 +1,10 @@
 # Passaggio di consegne per il prossimo LLM
 
-**Versione:** PhotoMind Studio 0.2.0, 2 dicembre 2026. **Ambito:** MVP locale su Mac, non piattaforma distribuita. Leggere `AGENTS.md` prima di intervenire.
+**Versione:** PhotoMind Studio 0.3.0, 2 dicembre 2026. **Ambito:** MVP locale su Mac, non piattaforma distribuita. Leggere `AGENTS.md` prima di intervenire.
+
+## Punto di ripresa della ricerca 0.3
+
+La galleria interroga `GET /api/studio/search`. Un solo SigLIP, l’indice regionale e il motore cromatico servono soggetti, dettagli, colori e richieste miste. Vedere il manuale e l’ultima sezione del collaudo. Le correzioni esplicite restano sul P3. Per la prossima valutazione chiedere al fotografo quali immagini si aspetta per ciascuna frase prima di cambiare soglie. Confrontare risultati pertinenti mostrati, intrusi e pertinenti persi su foto separate da quelle usate per tarare le regole. L’installer desktop multipiattaforma e il VLM restano fasi distinte.
 
 ## Punto di ripresa dello Studio
 

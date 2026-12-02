@@ -89,6 +89,9 @@ class StudioDB:
         with self.open() as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, rev INTEGER, modified TEXT, payload TEXT);
+                CREATE TABLE IF NOT EXISTS search_reviews(
+                    query TEXT, kind TEXT, photo INTEGER, signature TEXT, decision TEXT NOT NULL,
+                    PRIMARY KEY(query,kind,photo,signature));
                 CREATE TABLE IF NOT EXISTS cache(photo INTEGER, kind TEXT, signature TEXT, data BLOB,
                     PRIMARY KEY(photo,kind));
             """)
@@ -103,6 +106,20 @@ class StudioDB:
                 yield db
         finally:
             db.close()
+
+    def reviews(self, query, kind):
+        with self.open() as db:
+            return db.execute(
+                "SELECT photo, signature, decision FROM search_reviews WHERE query=? AND kind=? ORDER BY photo",
+                (query, kind)).fetchall()
+
+    def review(self, query, kind, photo, signature, decision):
+        key = (query, kind, photo, signature)
+        with self.open() as db:
+            if decision == "clear":
+                db.execute("DELETE FROM search_reviews WHERE query=? AND kind=? AND photo=? AND signature=?", key)
+            else:
+                db.execute("INSERT OR REPLACE INTO search_reviews VALUES(?,?,?,?,?)", (*key, decision))
 
     def projects(self):
         with self.open() as db:
