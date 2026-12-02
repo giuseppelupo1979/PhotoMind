@@ -64,3 +64,19 @@ def test_disconnection_stops_operations(storage,images):
     catalog=Catalog(storage);storage.available=False
     with pytest.raises(StorageError):catalog.gallery()
     with pytest.raises(StorageError):catalog.index(images,TestEncoder())
+
+
+def test_text_cutoff_can_return_some_or_no_images(storage, images):
+    from photomind.catalog import Relevance
+    catalog = Catalog(storage)
+    catalog.index(images, TestEncoder())
+    with catalog.connect() as db:
+        # Preset unit vectors so each cosine against the first axis is known.
+        for name, score in [('red.jpg', 0.1664), ('green.jpg', 0.15845), ('blue.jpg', 0.11362)]:
+            vector = np.array([score, np.sqrt(1 - score**2), 0], dtype='<f4')
+            db.execute("UPDATE photos SET embedding=? WHERE path=?", (vector.tobytes(), str(images / name)))
+    query = np.array([1., 0., 0.], dtype='float32')
+    assert [r['name'] for r in catalog.search(query)] == ['red.jpg', 'green.jpg']
+    assert len(catalog.search(query, relevance=Relevance.broad)) == 3
+    assert catalog.search(np.array([0., 0., 1.], dtype='float32')) == []
+    assert len(catalog.similar(catalog.search(query)[0]['id'])) == 2

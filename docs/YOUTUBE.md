@@ -48,7 +48,7 @@ La durata e il ritmo sono ipotesi da adattare al parlato. Non è stato generato 
 4. Cercare “una persona dietro una grata metallica”: mostrare i due scatti iniziali della sequenza.
 5. Aprire il primo, premere **Trova fotografie simili** e mostrare lo scatto vicino come primo risultato.
 6. Reindicizzare la cartella e mostrare “0 nuove, 25 già presenti”. Non presentare questo passaggio veloce come prima indicizzazione.
-7. Cercare un soggetto assente e spiegare che il sistema restituisce comunque un ranking, senza sapere automaticamente che “non c’è”.
+7. Confrontare “occhi” e “un orso polare nella neve” in modalità Bilanciata. Sul campione del 2 dicembre la prima query isola il ritratto, la seconda restituisce zero foto. Spiegare che anche un risultato sopra soglia può essere un falso positivo.
 8. Mostrare il rapporto di integrità e chiudere il servizio con **Chiudi PhotoMind**.
 
 Queste query sono un percorso dimostrativo noto. Per una prova convincente aggiungere al momento della registrazione query nuove scelte da Giuseppe e mantenere anche gli eventuali risultati imperfetti.

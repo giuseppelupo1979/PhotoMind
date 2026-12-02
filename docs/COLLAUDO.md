@@ -83,3 +83,9 @@ Nessun test di archivio completo, NAS, multiutente, Proxmox, VLM, guasto fisico 
 ## Evidenze conservate
 
 `docs/private/reports/` conserva JSON e log pertinenti; `docs/private/screenshots/` conserva schermate e icona estratta dal bundle. La fonte principale operativa resta `PhotoMind/benchmarks/` e `PhotoMind/logs/` sul P3. I numeri di questo documento provengono dal primo rapporto, conservato senza sovrascriverlo con le ripetizioni.
+
+## Verifica successiva alla consegna del MVP · filtro di pertinenza
+
+Sul medesimo indice di 25 JPEG, la query “occhi” mostrava 24 risultati nell’interfaccia originale. Dopo la correzione, Bilanciata restituisce soltanto il ritratto (0,08683). Il candidato successivo aveva coseno 0,06012. Ampia restituisce quattro foto e Stretta una. “Una persona dietro una grata metallica” restituisce i due scatti della sequenza, “spiaggia” undici, “un orso polare nella neve” zero. “Una bicicletta” mantiene un candidato a 0,08814 che richiede verifica visiva. Il filtro riduce la coda e può perdere corrispondenze deboli.
+
+Verificati galleria da 25 immagini, ricerca per somiglianza tra le due foto della grata, cambio profilo e messaggio specifico per zero corrispondenze. I punteggi per file sono registrati in `docs/private/reports/soglia-mondello.json`. La suite aggiornata comprende 12 test.

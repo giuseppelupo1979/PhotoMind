@@ -45,13 +45,13 @@ Scrivere una frase nel campo di ricerca e premere **Cerca** oppure Invio. Si pu�
 
 Usare descrizioni abbastanza concrete. Una lunga storia, nomi privati di luoghi o persone, negazioni e richieste di giudizio artistico possono produrre risultati deboli. La query è limitata a 500 caratteri nell’interfaccia e a 64 token dal modello. SigLIP 2 è multilingue; la pertinenza va verificata sul proprio archivio.
 
-Vengono mostrati fino a 24 risultati, ordinati per similarità. Il tempo mostrato include elaborazione della query e lettura/confronto dell’indice; alla prima ricerca include anche il caricamento del modello.
+La modalità **Bilanciata**, attiva all’apertura, mostra fino a 24 fotografie sopra la soglia di pertinenza. **Stretta** trattiene soltanto le corrispondenze più forti. **Ampia** recupera anche candidati marginali. Cambiare modalità ripete la ricerca. Se nessuna foto passa il filtro puoi cambiare descrizione o selezionare Ampia. Il tempo mostrato include elaborazione della query e lettura/confronto dell’indice; alla prima ricerca include anche il caricamento del modello.
 
 ### Come leggere il punteggio
 
-“Similarità 0.166” è un valore di coseno tra vettori normalizzati. **Non significa 16,6% di probabilità o di correttezza.** I punteggi non sono confrontabili come giudizi assoluti tra query diverse. Non c’è una soglia di presenza/assenza del soggetto: anche “una bicicletta” in una cartella senza biciclette restituisce le immagini relativamente più vicine.
+Il numero sulla scheda è il coseno tra testo e immagine. Bilanciata richiede almeno 0,075 e almeno tre quarti del miglior punteggio della ricerca. Le soglie sono tarate sulle 25 foto del collaudo. Un soggetto piccolo può sfuggire al modello e una scena simile può passare il filtro anche quando manca il dettaglio richiesto.
 
-La versione attuale ordina; non certifica che un oggetto esista. Questo limite è deliberatamente indicato nell’interfaccia.
+Da Terminale puoi scegliere il profilo aggiungendo `--relevance ampia`, `--relevance bilanciata` o `--relevance stretta` al comando `search`.
 
 ## Aprire una foto e trovare immagini simili
 

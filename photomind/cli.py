@@ -4,6 +4,7 @@ import platform
 import time
 from pathlib import Path
 from .storage import Storage, StorageError, DEFAULT_CONFIG, configure
+from .catalog import Relevance
 
 
 def main():
@@ -16,6 +17,7 @@ def main():
     subs.add_parser("verify-model")
     index = subs.add_parser("index"); index.add_argument("folder"); index.add_argument("--limit", type=int, default=50)
     search = subs.add_parser("search"); search.add_argument("query"); search.add_argument("--limit", type=int, default=12)
+    search.add_argument("--relevance", choices=[mode.value for mode in Relevance], default=Relevance.balanced.value)
     serve = subs.add_parser("serve"); serve.add_argument("--port", type=int); serve.add_argument("--open-browser", action="store_true")
     args = parser.parse_args()
     try:
@@ -45,7 +47,8 @@ def main():
                 s.config_path.write_text(json.dumps(s.config, indent=2) + "\n")
             else:
                 tick = time.perf_counter()
-                report = {"results": cat.search(enc.text(args.query), args.limit), "seconds": time.perf_counter()-tick}
+                report = {"results": cat.search(enc.text(args.query), args.limit, relevance=Relevance(args.relevance)),
+                          "seconds": time.perf_counter()-tick}
         elif args.command == "serve":
             import uvicorn
             from .server import create_app

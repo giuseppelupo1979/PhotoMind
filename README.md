@@ -36,7 +36,7 @@ bash scripts/start.sh
 
 Ricerca testuale in italiano, fotografie simili, galleria e anteprime, indicizzazione incrementale, SQLite persistente, verifiche SHA-256 degli originali, metriche locali, interfaccia italiana e avvio dal Finder. SigLIP 2 Base FixRes 224 gira su GPU Apple MPS. Qwen3-VL non è installato.
 
-La ricerca ordina le foto per similarità, anche quando il soggetto cercato non esiste nel campione. Il punteggio non è una probabilità. Il limite iniziale è 50 foto per operazione, regolabile fino a 200: questa versione serve a validare il metodo prima di estendere l’archivio.
+La ricerca testuale mostra soltanto le foto che raggiungono la soglia del profilo scelto (Bilanciata, Stretta o Ampia). Può restituire zero risultati. Il punteggio non è una probabilità. Il limite iniziale è 50 foto per operazione, regolabile fino a 200: questa versione serve a validare il metodo prima di estendere l’archivio.
 
 ## File locali e pubblicazione futura
 

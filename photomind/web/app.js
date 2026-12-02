@@ -9,7 +9,8 @@ async function api(url, options={}){
 function showIndex(){ $('index-dialog').showModal(); }
 function detail(photo){$('detail-image').src=photo.thumbnail;$('detail-image').alt=photo.name;$('detail-name').textContent=photo.name;$('detail-path').textContent=photo.path;$('detail-similar').onclick=()=>{$('photo-dialog').close();similar(photo);};$('photo-dialog').showModal();}
 function render(photos, title, meta, filtered=false){
-  $('results-title').textContent=title;$('results-meta').textContent=meta;$('reset').hidden=!filtered;$('gallery').replaceChildren();$('empty').hidden=photos.length>0;
+  $('results-title').textContent=title;$('results-meta').textContent=meta;$('reset').hidden=!filtered;$('gallery').replaceChildren();$('empty').hidden=filtered||photos.length>0;
+  $('no-matches').hidden=true;
   for(const photo of photos){
     const card=document.createElement('article');card.className='card';
     const imageButton=document.createElement('button');imageButton.className='card-image';imageButton.setAttribute('aria-label',`Apri ${photo.name}`);imageButton.onclick=()=>detail(photo);
@@ -24,9 +25,26 @@ function render(photos, title, meta, filtered=false){
 }
 async function gallery(){try{const d=await api('/api/photos');render(d.results,'Il tuo archivio',`${d.results.length} fotografie · ordinate per indicizzazione`);$('nav-count').textContent=d.results.length;}catch(e){notice(e.message,true);}}
 async function search(query){
- if(busy||!query.trim())return;busy=true;$('search-button').disabled=true;notice('Sto cercando nel tuo archivio. Il primo avvio carica il modello dal P3…');
- try{const d=await api('/api/search?q='+encodeURIComponent(query));render(d.results,`“${query}”`,`${d.results.length} risultati · ${d.seconds.toFixed(2)} s · ordinati per similarità`,true);notice('');}
- catch(e){notice(e.message,true);}finally{busy=false;$('search-button').disabled=false;}
+ if(busy||!query.trim())return;
+ busy=true;
+ $('search-button').disabled=true;
+ $('relevance').disabled=true;
+ const mode=$('relevance').value;
+ notice('Ricerca in corso…');
+ try {
+   const params=new URLSearchParams({q:query, relevance:mode});
+   const d=await api('/api/search?'+params);
+   const count=d.results.length;
+   render(d.results,`“${query}”`,`${count} ${count===1?'risultato':'risultati'} · ricerca ${mode} · ${d.seconds.toFixed(2)} s`,true);
+   if(count===0){
+     $('no-matches').textContent=mode==='ampia'
+       ? 'Nessuna foto supera la soglia. Prova a descrivere il soggetto con altre parole.'
+       : 'Nessuna foto supera la soglia. Prova la ricerca ampia o cambia la descrizione.';
+     $('no-matches').hidden=false;
+   }
+   notice('');
+ } catch(e){notice(e.message,true);}
+ finally{busy=false;$('search-button').disabled=false;$('relevance').disabled=false;}
 }
 async function similar(photo){try{const d=await api('/api/similar/'+photo.id);render(d.results,'Connessioni visive',`Fotografie simili a ${photo.name}`,true);notice('');window.scrollTo({top:0,behavior:'smooth'});}catch(e){notice(e.message,true);}}
 async function refresh(){
@@ -37,6 +55,7 @@ async function refresh(){
  }catch(e){$('connection').textContent='● Collegamento da verificare';notice(e.message,true);}
 }
 $('search-form').onsubmit=e=>{e.preventDefault();search($('query').value);};
+$('relevance').onchange=()=>search($('query').value);
 document.querySelectorAll('[data-query]').forEach(b=>b.onclick=()=>{$('query').value=b.dataset.query;search(b.dataset.query);});
 $('all').onclick=$('reset').onclick=()=>{$('query').value='';notice('');gallery();};
 $('open-index').onclick=$('empty-index').onclick=showIndex;

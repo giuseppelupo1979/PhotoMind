@@ -50,3 +50,7 @@ I report originali vanno conservati: nuovi benchmark hanno nomi con timestamp. N
 ## Cosa non assumere
 
 Non assumere approvazione della qualità da parte dell’utente: è stato eseguito un collaudo tecnico e diagnostico. Non assumere che tutte le estensioni supportate siano state provate con file reali. Non assumere accesso al NAS o a Proxmox. Non assumere che il dossier video autorizzi a registrare, sintetizzare voce o pubblicare. Non assumere che il repository remoto esista.
+
+## Aggiornamento del 2 dicembre dopo la prova utente
+
+La ricerca testo ha tre profili di pertinenza e può dare zero risultati. Per riprodurre la correzione usare “occhi” sul campione Mondello e verificare sia Bilanciata sia Ampia. Vedere la sezione finale di COLLAUDO.md per il limite sui falsi positivi e PROPOSTA-STUDIO.md per le evoluzioni proposte.

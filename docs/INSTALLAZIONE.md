@@ -134,3 +134,7 @@ Per disinstallare, fermare PhotoMind, archiviare sorgenti/configurazione/indice 
 ## 10. Cosa è stato davvero provato
 
 Lo script è stato eseguito in una copia pulita, ricreando `.venv` e installando tutte le dipendenze da `requirements.lock`. Verifica dipendenze, controllo MPS e suite test sono passati. Il download iniziale e la verifica integrale dei pesi sono stati eseguiti separatamente sul P3. Non è stato reinstallato da zero l’intero sistema macOS o Homebrew del Mac dell’utente.
+
+## Aggiornare un’installazione già indicizzata al filtro di pertinenza
+
+Chiudere il servizio con **Chiudi PhotoMind**, aggiornare i sorgenti e riaprire l’app dal Finder. Il filtro lavora sugli embedding già presenti. Ricaricare le schede del browser rimaste aperte per visualizzare il selettore.

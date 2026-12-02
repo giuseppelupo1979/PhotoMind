@@ -21,6 +21,9 @@ def test_local_api_workflow_and_origin_protection(storage,images):
     assert job['state']=='complete'
     rows=client.get('/api/search?q=red').json()['results']
     assert rows[0]['name']=='red.jpg'
+    assert len(rows)==1
+    assert client.get('/api/search?q=red&relevance=stretta').status_code==200
+    assert client.get('/api/search?q=red&relevance=invalid').status_code==422
     assert client.get(rows[0]['thumbnail']).status_code==200
     assert client.get('/api/thumbnail/999').status_code==404
     assert client.get('/api/search?q=').status_code==400

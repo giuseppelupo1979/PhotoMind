@@ -83,3 +83,7 @@ La mutua esclusione delle operazioni AI è in-process. SQLite protegge le transa
 - **Nessuna percentuale di “correttezza”:** il coseno serve all’ordinamento, non alla certificazione semantica.
 - **Bundle launcher leggero:** avvio dal Finder con icona reale; Python e sorgenti restano separati e modificabili.
 - **Lock delle versioni:** stabilizza preprocessing e comportamento delle librerie.
+
+## Filtro della ricerca testuale
+
+Il profilo `relevance` è condiviso da interfaccia, API e CLI. Dopo aver escluso gli originali irreperibili e calcolato i coseni, il catalogo conserva i punteggi grezzi maggiori o uguali a `max(minimo, frazione × miglior coseno)` e applica il limite di risultati. Le coppie minimo/frazione sono 0,055/0,60 per Ampia, 0,075/0,75 per Bilanciata e 0,085/0,90 per Stretta. Sono valori empirici specifici del checkpoint attuale. La ricerca foto-foto usa una distribuzione diversa e mantiene il ranking visivo precedente.

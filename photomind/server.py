@@ -11,7 +11,7 @@ def create_app(storage, encoder_factory=None, shutdown_callback=None):
     from fastapi.responses import FileResponse, JSONResponse
     from pydantic import BaseModel, Field
     from starlette.middleware.trustedhost import TrustedHostMiddleware
-    from .catalog import Catalog
+    from .catalog import Catalog, Relevance
     from .engine import Encoder
     from .storage import StorageError
     app = FastAPI(title="PhotoMind AI", docs_url=None, redoc_url=None, openapi_url=None)
@@ -73,14 +73,14 @@ def create_app(storage, encoder_factory=None, shutdown_callback=None):
             raise HTTPException(404, "Anteprima non disponibile.")
 
     @app.get("/api/search")
-    def search(q: str, limit: int = 24):
+    def search(q: str, limit: int = 24, relevance: Relevance = Relevance.balanced):
         if not q.strip() or len(q) > 500 or not 1 <= limit <= 100:
             raise HTTPException(400, "Inserisci una descrizione tra 1 e 500 caratteri.")
         if not operation.acquire(blocking=False):
             raise HTTPException(409, "Indicizzazione in corso. Attendi il completamento.")
         try:
             tick = time.perf_counter()
-            results = catalog.search(encoder().text(q), limit)
+            results = catalog.search(encoder().text(q), limit, relevance=relevance)
             return {"results": results, "seconds": time.perf_counter() - tick, "query": q}
         finally:
             operation.release()

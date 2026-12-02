@@ -29,3 +29,7 @@ Fissate dipendenze transitive in `requirements.lock`. Creati setup, avvio, test,
 ### Stato residuo
 
 Qualità da valutare ulteriormente con l’utente su un insieme più ampio. Qwen3-VL non installato; Synology/Proxmox non modificati; nessun GitHub remoto o video creato. Limiti dettagliati in `docs/COLLAUDO.md`.
+
+## 2 dicembre 2026 · aggiornamento ricerca
+
+Introdotti i profili Bilanciata, Stretta e Ampia nella ricerca testuale. Il catalogo applica una soglia assoluta e relativa, anche sulla CLI. La pagina distingue la ricerca senza corrispondenze dall’archivio vuoto. Collaudo sulle 25 immagini del campione con “occhi”, soggetti assenti e scene multiple.

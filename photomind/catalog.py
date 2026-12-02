@@ -8,6 +8,22 @@ import time
 from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
+from enum import Enum
+
+
+class Relevance(str, Enum):
+    broad = "ampia"
+    balanced = "bilanciata"
+    strict = "stretta"
+
+
+# Calibrated for text-to-image with the fixed SigLIP 2 checkpoint.
+# Each pair is (absolute cosine floor, minimum fraction of this query's best score).
+TEXT_THRESHOLDS = {
+    Relevance.broad: (0.055, 0.60),
+    Relevance.balanced: (0.075, 0.75),
+    Relevance.strict: (0.085, 0.90),
+}
 
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp", ".heic", ".heif"}
 
@@ -171,7 +187,10 @@ class Catalog:
         target.write_text(json.dumps(metrics, indent=2, ensure_ascii=False))
         return metrics
 
-    def search(self, vector, limit=24, exclude_id=None):
+    def search(self, vector, limit=24, *, relevance=Relevance.balanced):
+        return self._rank(vector, limit, threshold=TEXT_THRESHOLDS[relevance])
+
+    def _rank(self, vector, limit, *, threshold=None, exclude_id=None):
         import numpy as np
         rows = [r for r in self.rows() if r["id"] != exclude_id and Path(r["path"]).is_file()]
         if not rows:
@@ -180,8 +199,12 @@ class Catalog:
         if matrix.shape[1] != len(vector):
             raise RuntimeError("Dimensione dell'indice incompatibile con il modello.")
         scores = matrix @ vector
-        order = np.argsort(-scores, kind="stable")[:limit]
-        return [self.public(rows[i], scores[i]) for i in order]
+        order = np.argsort(-scores, kind="stable")
+        if threshold is not None:
+            floor, fraction_of_best = threshold
+            cutoff = max(floor, fraction_of_best * float(scores[order[0]]))
+            order = order[scores[order] >= cutoff]
+        return [self.public(rows[i], scores[i]) for i in order[:limit]]
 
     def similar(self, ident, limit=24):
         import numpy as np
@@ -189,4 +212,4 @@ class Catalog:
             row = db.execute("SELECT embedding FROM photos WHERE id=?", (ident,)).fetchone()
         if row is None:
             raise KeyError(ident)
-        return self.search(np.frombuffer(row[0], dtype="<f4"), limit, exclude_id=ident)
+        return self._rank(np.frombuffer(row[0], dtype="<f4"), limit, exclude_id=ident)
