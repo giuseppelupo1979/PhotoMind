@@ -1,5 +1,21 @@
 # Dossier per il futuro video YouTube
 
+## Riprese della versione Mac 0.4
+
+**Domanda di apertura** · Posso ritrovare una fotografia descrivendo un dettaglio e controllare il risultato sul mio Mac? La demo usa un catalogo di 25 JPEG. «Mondello» è il nome della cartella di prova, che contiene sia paesaggi sia ritratti. Pronunciare il nome dello scatto quando si passa a Qwen.
+
+| Posizione nel video | Ripresa | Cosa far vedere |
+|---|---|---|
+| Apertura | Finder → PhotoMind Studio.app | Si apre una finestra Mac autonoma. Tenere visibili soltanto app e cartelle destinate alla ripresa. |
+| Primo avvio | Usa un profilo dimostrativo separato | Scegli il disco, poi Base o Plus. Mostra la stima di download prima della conferma. Sul P3 con i modelli già presenti si vedrà la verifica. |
+| Ricerca | Dalla stessa casella scrivi «colori freddi», poi «occhi» | Sul campione in Bilanciata compaiono 19 foto cromatiche e due risultati regionali. Apri il ritaglio e poi la foto intera. |
+| Plus | Apri una fotografia adatta alla pubblicazione | Scrivi una domanda verificabile sull’immagine e confronta la risposta con il dettaglio mostrato. Il tempo di attesa fa parte della dimostrazione. |
+| Chiusura | Impostazioni AI e posizione del catalogo | Mostra che puoi tornare a Base e riaprire un archivio già presente. Ricorda che i risultati dipendono dalle foto e dalle parole usate. |
+
+**Materiali per il montaggio futuro.** Nella cartella privata del progetto ci sono le catture dei collaudi e le misure. Sono riferimenti tecnici personali. Per il video scegliere esplicitamente le foto da mostrare e riprendere nuovamente le schermate che espongono nomi di file o percorsi personali. Conservare il girato e la voce per la fase di produzione richiesta dall’autore.
+
+I capitoli seguenti raccontano anche l’evoluzione dalle versioni web precedenti.
+
 **Preparato dopo il collaudo del MVP 0.1, il 2 dicembre 2026. Non è stato prodotto, registrato o pubblicato alcun video.** Questo dossier serve a riprendere la produzione quando Giuseppe lo chiederà.
 
 ## Idea centrale
@@ -36,7 +52,7 @@ Fonte dei numeri: `COLLAUDO.md` e JSON originali in `private/reports/`. Se la ve
 | 5:00–7:30 | Demo completa | Galleria, query, anteprima, simili, nuova indicizzazione su campione predisposto |
 | 7:30–9:00 | Tempi, memoria e originali | Grafici derivati dai rapporti reali, spiegazione delle unità |
 | 9:00–10:30 | Cosa succede quando manca un requisito | Errore simulato di configurazione/disco, senza espellere P3 durante scritture |
-| 10:30–12:00 | Limiti e prossime fasi | Soggetto assente, panoramiche, qualità; Qwen, Synology e Proxmox come progetti futuri |
+| 10:30–12:00 | Limiti e prossime fasi | Soggetto assente, panoramiche, qualità; Plus nella versione desktop, Synology e Proxmox come sviluppi futuri |
 
 La durata e il ritmo sono ipotesi da adattare al parlato. Non è stato generato un copione definitivo o un montaggio.
 
@@ -73,7 +89,7 @@ Parlato in camera, acquisizione schermo della versione definitiva, eventuali rip
 
 ## Cautele narrative
 
-Non chiamare SigLIP 2 “un ChatGPT locale che descrive tutte le foto”: produce embedding e ricerca. Non dire che Qwen3-VL è già installato, che Proxmox/Synology sono integrati, che l’app riconosce persone o giudica il valore artistico. Non trasformare il coseno in percentuale di accuratezza. Non estrapolare tempi a 50.000 foto senza un nuovo benchmark.
+Non chiamare SigLIP 2 “un ChatGPT locale che descrive tutte le foto”: produce embedding e ricerca. Nella versione desktop 0.4 Qwen è disponibile in Plus. Proxmox e Synology restano evoluzioni future. Non trasformare il coseno in percentuale di accuratezza. Non estrapolare tempi a 50.000 foto senza un nuovo benchmark.
 
 Il punto interessante del racconto è il percorso verificabile: requisito, scelte, prototipo, misure, limiti e prossima decisione. Conservare anche la distinzione tra programma funzionante e prodotto già validato su un archivio completo.
 
@@ -88,3 +104,7 @@ Per raccontare una scelta autentica conserva in un tuo progetto il confronto A/B
 ## Dimostrazione verificata per una futura ripresa della versione 0.3
 
 Partire dalla galleria vuota di filtri e scrivere **colori freddi**. Sul campione Mondello in Bilanciata compaiono 19 foto e il primo scatto ha il 76% della superficie nei toni richiesti. Passare a **occhi**, aprire i due ritagli e tornare alle foto intere. Per mostrare come si corregge una ricerca usare il servizio di prova e annullare la scelta alla fine. Le immagini con persone richiedono la selezione editoriale del proprietario prima di qualsiasi uso pubblico.
+
+### Esempio verificabile per spiegare un limite di Plus
+
+Il test sul ritratto frontale `_DSF8429-Modifica.jpg` ha ottenuto una risposta corretta sui due occhi visibili. Nella veduta marina `_R005416.JPG`, Qwen ha riconosciuto che non si distingue alcun occhio. Al pianoforte, in `_DSC6977-Modifica.jpg`, ha risposto «Due occhi» anche se nell’ingrandimento un solo occhio è chiaramente distinguibile. Per una dimostrazione onesta si possono confrontare risposta e dettaglio, scegliendo fotografie autorizzate per il canale. Riportare la domanda e la risposta della registrazione effettiva.

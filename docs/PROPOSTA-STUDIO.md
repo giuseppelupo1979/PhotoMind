@@ -1,5 +1,7 @@
 # Dove porterei PhotoMind
 
+Questa proposta ricostruisce le scelte iniziali. Gli strumenti effettivamente presenti nella finestra Mac sono descritti nel [manuale Studio](STUDIO.md). La [guida desktop](../Mac-Standalone/README.md) distingue ciò che offre Base dalle domande visive aggiunte con Plus.
+
 Userei PhotoMind per un lavoro che oggi richiede una seconda persona davanti ai provini. Parti da un’intenzione, recuperi fotografie che avevi dimenticato, confronti le varianti e torni in Lightroom con una selezione motivata. Il punto d’ingresso sarebbe un progetto che ricorda le tue decisioni.
 
 Lightroom Classic già raggruppa scatti simili e assiste nella selezione tecnica. Excire offre già ricerca testuale, ricerca per esempio e analisi locale in Lightroom Classic. Il campo in cui investirei è la relazione tra le immagini di *un tuo lavoro*. [Adobe, Assisted Culling](https://helpx.adobe.com/uk/lightroom-classic/desktop/organize-photos-in-lightroom-classic/assisted-culling.html) · [Excire Search](https://excire.com/en/facts/excire-search-2026/)

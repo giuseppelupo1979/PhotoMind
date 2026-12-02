@@ -1,5 +1,7 @@
 # PhotoMind per il canale di Giuseppe Lupo
 
+Per la prossima registrazione partire dal percorso verificato di [PhotoMind Studio 0.4](YOUTUBE.md). Una dimostrazione ripetibile passa dalla scelta Base/Plus alla ricerca di un dettaglio e a una domanda su una singola immagine. Le idee editoriali elencate in questo documento rimangono proposte.
+
 Quattro funzioni proposte per il lavoro quotidiano sul canale. Il prototipo fotografico attuale cerca immagini e applica una soglia di pertinenza. Le funzioni seguenti richiedono sviluppo. L’integrazione userebbe le cartelle degli episodi che Giuseppe sceglie, i tempi del parlato e il progetto Final Cut già previsti dal suo flusso. Il materiale approvato per il canale sarebbe contrassegnato esplicitamente, con esclusioni conservate anche per gli episodi successivi.
 
 ## 1. Leggere il copione con gli occhi di chi deve girare

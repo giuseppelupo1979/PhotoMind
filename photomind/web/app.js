@@ -22,6 +22,8 @@ function detail(photo, cropImage) {
   const image = $('detail-image'), toggle = $('toggle-crop');
   image.src = cropImage || photo.thumbnail;
   image.alt = cropImage ? 'Zona proposta di ' + photo.name : photo.name;
+  $('photo-dialog').dataset.photo = photo.id;
+  $('photo-dialog').dataset.query = currentSearch?.query || '';
   $('detail-name').textContent = photo.name;
   $('detail-path').textContent = photo.path;
   toggle.hidden = !cropImage;

@@ -1,6 +1,10 @@
 # Passaggio di consegne per il prossimo LLM
 
-**Versione:** PhotoMind Studio 0.3.0, 2 dicembre 2026. **Ambito:** MVP locale su Mac, non piattaforma distribuita. Leggere `AGENTS.md` prima di intervenire.
+## Stato corrente · app Mac 0.4
+
+Partire da [Mac-Standalone/README.md](../Mac-Standalone/README.md). La versione desktop è autonoma e le scelte del primo avvio sono esplicite. Sul Mac personale tutti i pesi e le cache sono sul P3. La preparazione Plus approvata dall’utente ha installato sul P3 il checkpoint Q4_K_M e il proiettore Q8_0. Le prove hanno usato preferenze separate. L’eseguibile Mac apre il wizard per il proprietario. La configurazione della versione web resta indipendente. Prima di una distribuzione pubblica restano firma Developer ID, notarizzazione e collaudo su altri Mac. I capitoli riferiti a 0.1–0.3 ricostruiscono lo stato di quelle versioni.
+
+**Versione web di riferimento:** PhotoMind Studio 0.3.0, 2 dicembre 2026. **Ambito:** MVP locale su Mac, non piattaforma distribuita. Leggere `AGENTS.md` prima di intervenire.
 
 ## Punto di ripresa della ricerca 0.3
 
@@ -29,7 +33,7 @@ Giuseppe vuole cercare nel proprio archivio fotografico in linguaggio naturale, 
 - 25 JPEG scelti dall’utente indicizzati. Galleria persistente, ricerca italiana, simili, apertura anteprime, avanzamento e chiusura del servizio.
 - App locale con icona `.icns` realmente incorporata. Porta **8787**: la 8765 era già usata da un’altra app e non è stata liberata forzatamente.
 - Suite sintetica/API passata; benchmark reale, verifica offline applicativa, verifica SHA-256 e installazione in copia pulita eseguiti. Vedere `COLLAUDO.md`, senza trasformare queste prove in una certificazione di ogni scenario.
-- Qwen3-VL non scaricato. Synology e Proxmox non modificati. Nessun sito, GitHub remoto o video creato.
+- Nel collaudo storico 0.3 Qwen3-VL non era ancora scaricato. Synology e Proxmox non modificati. Nessun sito, GitHub remoto o video creato.
 
 ## Prima azione consigliata
 

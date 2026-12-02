@@ -1,5 +1,9 @@
 # Registro di sviluppo
 
+## 0.4.0 Mac · 2 dicembre 2026
+
+AppKit e WebKit locali, motore incluso nel bundle, wizard con scelta esplicita di cartella ed edizione, ripresa dei download, verifica SHA-256, ricollegamento tramite UUID e DMG. Base riusa SigLIP, catalogo e Studio. Plus aggiunge l’analisi visiva locale della foto aperta con Qwen3-VL 8B. La versione web resta alla 0.3.
+
 ## 0.3.0 · Ricerca unificata · 2 dicembre 2026
 
 Una sola casella per scene, dettagli con ritaglio, colori e scene con una palette esplicita. Aggiunte le famiglie calde e fredde, la selezione manuale del metodo e le correzioni personali reversibili sul P3. Le panoramiche in galleria possono occupare due colonne più ampie. Nessuna nuova dipendenza.

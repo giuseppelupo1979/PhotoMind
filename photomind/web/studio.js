@@ -19,7 +19,7 @@ async function request(path,method='GET',body=null,format='json'){
   return format==='blob'?r.blob():r.json();
 }
 function api(path,method,body,format){return request('/api/studio'+path,method,body,format)}
-function download(data,name){const url=URL.createObjectURL(data);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),20000)}
+function download(data,name){if(window.photoDesktop)return window.photoDesktop.save(data,name).catch(e=>msg(String(e),true));const url=URL.createObjectURL(data);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),20000)}
 async function loadImg(src){const im=new Image();im.src=src;await im.decode();return im}
 const chosen=slot=>Number($('pick'+slot).value);
 function picture(ident){const p=app.photos.get(ident);if(!p)throw Error('Scegli una fotografia disponibile nella galleria.');return p}

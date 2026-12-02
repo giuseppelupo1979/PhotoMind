@@ -1,5 +1,12 @@
 # Fonti tecniche e riproducibilità
 
+## Componenti del bundle Mac
+
+- [SigLIP 2 Base di Google](https://huggingface.co/google/siglip2-base-patch16-224). Revisione e impronte attese sono in `Mac-Standalone/Engine/siglip.json`.
+- [Qwen3-VL 8B GGUF ufficiale, revisione fissata](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF/tree/f982a07559d4a2f6c8744d840bf6fccab30eea96). Modello Q4_K_M e proiettore Q8_0, pesi con licenza Apache 2.0.
+- [llama.cpp b8500](https://github.com/ggml-org/llama.cpp/releases/tag/b8500), [CPython rilocabile 20261201](https://github.com/astral-sh/python-build-standalone/releases/tag/20261201) e [imageio-ffmpeg 0.8.2](https://pypi.org/project/imageio-ffmpeg/0.8.2/). Digest dei componenti in `Mac-Standalone/components.json`. Il binario FFmpeg arm64 incluso dichiara `--enable-gpl` nella propria configurazione.
+- [WKURLSchemeHandler di Apple](https://developer.apple.com/documentation/webkit/wkurlschemehandler) per le risorse locali dell’interfaccia.
+
 Consultate il 2 dicembre 2026. Le misurazioni del progetto provengono dai test locali, non da queste pagine.
 
 - [Model card ufficiale SigLIP 2 Base](https://huggingface.co/google/siglip2-base-patch16-224): uso per retrieval immagine/testo e licenza Apache 2.0 del modello.

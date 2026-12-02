@@ -1,5 +1,11 @@
 # Sviluppo e manutenzione
 
+## Build e verifica della versione Mac 0.4
+
+Dal repository completo eseguire `bash Mac-Standalone/build.sh`, poi `bash Mac-Standalone/package.sh`. Le istruzioni e i requisiti della macchina di build sono in [Mac-Standalone](../Mac-Standalone/README.md). I componenti binari di build hanno URL e SHA-256 fissati in `components.json`. La build incorpora `Artwork/PhotoMind.icns`. I modelli hanno un inventario separato e vengono scaricati soltanto nella destinazione scelta.
+
+Con l’ambiente di sviluppo pronto eseguire `.venv/bin/python -m pytest -q tests Mac-Standalone/tests/test_setup.py`. I test `check_bundle.py` e `run_window_check.py` accettano il percorso dell’app e il disco del catalogo Mondello. Il secondo richiede anche una cartella privata per le schermate e `--tier base` o `--tier plus`. Usare un profilo temporaneo di collaudo, lasciare libero il primo avvio personale e mantenere le immagini di test fuori dal repository pubblico.
+
 ## Struttura versionabile
 
 ```text

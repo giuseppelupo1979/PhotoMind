@@ -136,3 +136,23 @@ Verificati da browser anche l’esclusione di un risultato, la persistenza alla 
 Anche il percorso di regressione browser dei sette strumenti e della ricerca cromatica dello Studio è passato con salvataggio, riapertura, allegati e schermo stretto.
 
 Il campione contiene molte panoramiche della stessa spiaggia. Conteggi e percentuali di superficie non stimano l’accuratezza su un archivio diverso. Il giudizio del fotografo resta necessario per stabilire se «occhi» significa occhi visibili o sguardo protagonista.
+
+## 0.4.0 · App Mac autonoma e primo avvio
+
+**Ambiente.** Mac Studio M1 Max con 32 GiB e macOS 27.2.1. Il sistema ha identificato il P3 come volume APFS esterno scrivibile e il disco interno come volume dati APFS. È stata provata la selezione di una cartella interna fino all’anteprima del piano. I download e l’inferenza reale sono stati effettuati solo sul P3.
+
+**Inizializzazione.** Il profilo di prova nuovo apre la schermata senza edizione o cartella preselezionata e con il pulsante di preparazione disabilitato. La prova ha selezionato il disco del catalogo, poi Base e, separatamente, Plus. Sono stati riusati i pesi di SigLIP già presenti. L’acquisizione reale di Qwen sul P3 ha scaricato 5.027.784.800 byte di modello e 752.289.728 byte di proiettore visivo. Entrambi hanno superato la verifica SHA-256. Chiudendo e riaprendo il motore con il profilo temporaneo si ritrova l’edizione Plus. Le preferenze personali sono riservate alla scelta del proprietario.
+
+**Eseguibile e installer.** Il bundle arm64 porta il proprio interprete. L’audit ha ispezionato 193 binari Mach-O e non ha rilevato dipendenze assolute da Homebrew o dalla cartella di build, collegamenti esterni o pesi GGUF/safetensors incorporati. La firma ad hoc ha superato la verifica approfondita. Il DMG ha superato la verifica del checksum, il montaggio in sola lettura e la verifica della firma dell’app montata. Il motore avviato direttamente dall’immagine ha riconosciuto il primo avvio con profilo vuoto. La distribuzione pubblica notarizzata e la prova su un secondo Mac rimangono da eseguire.
+
+**Finestra e catalogo.** Percorso AppKit/WebKit con profili separati per Base e Plus, caricamento delle 25 miniature, ricerca «occhi», apertura foto, recupero della risposta Plus nella finestra e ricerca cromatica nello Studio. Il test esegue le stesse classi native del bundle e simula la selezione della destinazione senza interagire con le preferenze personali. Il pannello microfono con input fisico e tutte le singole esportazioni non sono stati ripercorsi nella versione desktop. Le prove precedenti dello Studio rimangono documentate sopra. Le suite Python totalizzano 42 casi superati, compresi rifiuto di un volume assente e gestione di download incompleti con dati sintetici.
+
+### Verifica visiva delle risposte di Qwen
+
+| File nella cartella di prova | Cosa si vede nella foto | Risposta effettiva nella prova | Secondi |
+|---|---|---|---:|
+| `_DSF8429-Modifica.jpg` | Ritratto frontale, entrambi gli occhi distinguibili | «Due occhi della persona ritratta sono visibili.» | 8,95 |
+| `_DSC6977-Modifica.jpg` | Pianoforte, volto di profilo. Un solo occhio è chiaramente distinguibile anche ingrandendo l’originale. | «Due occhi.» La risposta sovrastima il dettaglio visibile. | 9,13 |
+| `_R005416.JPG` | Veduta sul mare di Mondello, nessun occhio distinguibile | «No, non si vedono gli occhi di una persona.» | 6,25 |
+
+Nel medesimo passaggio il motore integrato ha restituito 19 foto per «colori freddi» in 0,88 s e due per «occhi» in 6,46 s. Tempi singoli su questo Mac. Il reperimento delle due foto e la conta richiesta al VLM sono prove diverse. Il nome della cartella non descrive ogni suo scatto. I rapporti con i nomi delle foto e le schermate dell’app sono conservati in `docs/private/`.

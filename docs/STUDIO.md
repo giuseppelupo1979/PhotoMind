@@ -1,5 +1,7 @@
 # PhotoMind Studio · manuale del fotografo
 
+Nell’app desktop 0.4 **Apri Studio fotografico** usa la finestra locale del Mac. **Cerca nell’archivio** riporta alla galleria. Per salvare un’esportazione scegli il nome e la destinazione nel pannello macOS. Le note vocali richiedono l’autorizzazione al microfono. In Plus le domande a Qwen sono nella foto aperta dalla galleria.
+
 Apri **PhotoMind AI.app** nella cartella del progetto, poi **Apri Studio fotografico**. Con il servizio attivo puoi anche aprire `http://127.0.0.1:8787/studio`. Il P3 contiene l’indice e i progetti. Per aggiungere foto usa **Galleria → Indicizza una cartella**. Al primo avvio su un altro Mac segui [Installazione da zero](INSTALLAZIONE.md).
 
 ## Quale strumento aprire

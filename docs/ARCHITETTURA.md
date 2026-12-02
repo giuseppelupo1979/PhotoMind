@@ -1,5 +1,11 @@
 # Architettura e decisioni — MVP 0.1
 
+## Edizione Mac autonoma 0.4
+
+Il bundle contiene un eseguibile Swift/AppKit, una WKWebView di sistema, un interprete CPython 3.13 arm64 rilocabile, i pacchetti bloccati, FFmpeg e il client multimodale llama.cpp. AppKit gestisce inizializzazione, dischi, file, microfono e finestre. Lo schema privato `photomind://app` serve solo risorse del bundle e anteprime autorizzate. Le azioni della pagina attraversano un canale WebKit limitato al documento principale e pipe private. Il worker invoca le rotte ASGI in memoria con `httpx.ASGITransport`. Non avvia uvicorn o un listener TCP. Qwen è un processo locale a vita breve. Alla chiusura dell’app termina il gruppo del worker.
+
+`Mac-Standalone/Engine/native_store.py` verifica il volume tramite UUID, punto di mount e filesystem. I percorsi interni sul volume Data di APFS e i dischi esterni seguono controlli distinti. La configurazione è scritta atomicamente dopo la preparazione. Le sorgenti dello Studio e la logica di ricerca sono condivise con la versione web descritta nei capitoli storici successivi.
+
 ## Flusso
 
 ```text

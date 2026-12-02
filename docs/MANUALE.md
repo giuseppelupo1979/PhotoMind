@@ -1,4 +1,4 @@
-# Manuale d’uso — PhotoMind AI 0.2
+# Manuale d’uso di PhotoMind Studio
 
 La galleria offre **Apri Studio fotografico** e **Cerca per colore**. Il [manuale dello Studio](STUDIO.md) spiega strumenti, comandi, formati di esportazione e salvataggio dei progetti.
 
@@ -8,9 +8,13 @@ La Galleria usa tutta la larghezza della finestra. Apri uno scatto e premi Esc p
 
 PhotoMind cerca fotografie in base al contenuto visivo e al significato di una descrizione. Non richiede tag precedenti. Il modello SigLIP 2 produce una rappresentazione numerica delle immagini e del testo; l’app confronta queste rappresentazioni.
 
-La versione attuale offre ricerca testuale, foto simili, galleria e indicizzazione persistente. Non genera descrizioni, non conversa sulle foto, non identifica persone e non modifica il catalogo Lightroom. Qwen3-VL è una fase futura.
+La versione Base offre ricerca testuale, foto simili, galleria e indicizzazione persistente. In Plus puoi aprire una foto, espandere **Chiedi a Qwen sulla foto**, scrivere una domanda e premere **Analizza sul Mac**. Qwen esamina l’anteprima di quello scatto. La descrizione resta nella finestra. Per verificare un risultato controlla il ritaglio o la foto intera insieme alla risposta.
 
-## Avvio quotidiano
+## Avvio quotidiano nell’app Mac
+
+Apri **PhotoMind Studio.app**. Quando richiesto, scegli sia la destinazione sia l’edizione e premi **Prepara l’app**. Per l’archivio Mondello scegli il P3. Agli avvii successivi ritrovi la configurazione dal menu **PhotoMind Studio → Impostazioni AI…**. I manuali sono disponibili nel menu **Aiuto**. Per indicizzare usa il selettore del Finder. Per terminare premi **⌘Q**. [Guida al primo avvio](../Mac-Standalone/README.md)
+
+## Avvio del launcher web 0.3
 
 1. Collegare il P3 e attendere che compaia nel Finder.
 2. Nella cartella di progetto aprire **PhotoMind AI.app**.

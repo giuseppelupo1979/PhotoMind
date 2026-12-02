@@ -1,5 +1,11 @@
 # Installazione da zero
 
+## Installare PhotoMind Studio 0.4 dal Finder
+
+Apri il DMG in `Mac-Standalone`, copia **PhotoMind Studio.app** e avviala. Scegli una cartella su disco interno o esterno, seleziona Base oppure Plus e conferma. La [guida al primo avvio](../Mac-Standalone/README.md) descrive spazio, passaggi, cambio disco, aggiornamento e recupero dei download. L’utente finale non deve installare Python, Homebrew o un servizio web. Per il catalogo Mondello seleziona la cartella **PhotoMind** sul P3.
+
+Le sezioni Terminale che seguono documentano la precedente installazione web per sviluppo. Entrambe le versioni possono leggere lo stesso archivio. Per indicizzare e modificare progetti usa un’app alla volta.
+
 ## 1. Requisiti
 
 - Mac Apple Silicon con esecuzione nativa arm64. Il MVP richiede MPS; non cambia automaticamente su CPU.

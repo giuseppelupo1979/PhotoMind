@@ -17,11 +17,9 @@ Sono operative le funzioni 1–4 e 6–8 e le affinità cromatiche. Sono documen
 - Introdurre paginazione, ripresa controllata, cancellazione dal solo indice, gestione rinomine/mancanti, hash prima della decodifica e lock tra processi.
 - Provare RAW reali delle fotocamere di Giuseppe in aggiunta al DNG sintetico; test HEIC/TIFF reali e gestione colore.
 
-## 0.3 — VLM opzionale
+## Mac 0.4 · consegnata
 
-Qwen3-VL 8B quantizzato è un candidato, non una scelta già installata. Verificare al momento runtime Apple Silicon, revisione, licenza e quantizzazione. Valutare MLX/llama.cpp/Ollama in base alle misure reali; evitare molte installazioni concorrenti.
-
-Analisi iniziale soltanto su foto selezionate: descrizione, tag e domande fotografiche. Salvare output insieme a prompt e versione, consentire correzioni umane. Non sovrascrivere l’embedding SigLIP. Criteri di passaggio: qualità utile, latenza sostenibile, memoria compatibile con il lavoro sul Mac e tutti i pesi/cache sul P3.
+Base e Plus sono disponibili nell’app autonoma. È stato collaudato Qwen3-VL 8B Q4_K_M con proiettore visivo Q8_0 su Apple Silicon. Restano da misurare qualità e memoria su raccolte diverse, tempi su altri Mac e utilità di una verifica automatica su più candidati. Oggi Qwen risponde a richiesta sulla singola foto aperta.
 
 ## Synology — fase storage
 
@@ -33,7 +31,7 @@ Separare interfaccia/API e coda dei lavori dai worker AI del Mac. Valutare Postg
 
 ## Distribuzione e racconto
 
-GitHub su richiesta dell’utente: decidere visibilità e licenza, pubblicare sorgenti e manuali generali, installazione automatizzata; escludere modelli, dati fotografici e configurazioni personali. Firma/notarizzazione e app realmente autonoma sono un progetto distinto.
+GitHub su richiesta dell’utente: decidere visibilità e licenza, pubblicare sorgenti e manuali generali, installazione automatizzata; escludere modelli, dati fotografici e configurazioni personali. Per la distribuzione pubblica del bundle autonomo restano la firma Developer ID e la notarizzazione.
 
 Il futuro video YouTube parte da `YOUTUBE.md`; produrlo soltanto quando l’utente lo richiede e sulla versione allora collaudata.
 

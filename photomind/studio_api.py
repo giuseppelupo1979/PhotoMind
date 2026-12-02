@@ -3,6 +3,7 @@ import csv
 import io
 import json
 import shutil
+import os
 import subprocess
 import threading
 import time
@@ -389,7 +390,7 @@ def routes(storage,catalog,encoder,operation):
             im.thumbnail((1800,1800))
             storage.path("studio/media/"+ident+".jpg").write_bytes(vision.jpeg(im))
         else:
-            ff=shutil.which("ffmpeg",path="/opt/homebrew/bin:/usr/local/bin:/usr/bin")
+            ff=os.environ.get("PHOTOMIND_FFMPEG") or shutil.which("ffmpeg",path="/opt/homebrew/bin:/usr/local/bin:/usr/bin")
             if not ff:raise HTTPException(422,"Installa FFmpeg per le note vocali.")
             target=storage.path("studio/media/"+ident+".wav")
             proc=subprocess.run([ff,"-v","error","-protocol_whitelist","pipe","-i","pipe:0","-vn","-t","120",

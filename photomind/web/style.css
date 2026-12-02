@@ -66,3 +66,9 @@ body:has(dialog[open]) { overflow: hidden; }
   .gallery.panoramas { grid-template-columns: repeat(auto-fit,minmax(min(100%,max(470px,43%)),1fr)); align-items: start; }
   .panoramas .card-image img { height: auto; max-height: 65svh; }
 }
+#photo-dialog:has(>details)[open] { grid-template-rows: auto minmax(0,1fr) auto auto; }
+#photo-dialog > details { padding: 6px 12px; background: var(--panel); max-height: 36vh; overflow-y: auto; }
+#photo-dialog > details summary { cursor: pointer; color: var(--green); }
+#photo-dialog > details form { display:flex; flex-wrap:wrap; gap:8px; align-items:end; }
+#photo-dialog > details label { flex:1; min-width:200px; margin:4px 0; }
+#photo-dialog > details p { color:var(--text); white-space:pre-wrap; }

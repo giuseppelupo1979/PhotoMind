@@ -102,6 +102,15 @@ export function setupBoard(c){
   $('voice-file').onchange=async()=>{try{const file=$('voice-file').files[0];if(file){upload=uploadVoice(file,session);await upload}}catch(e){msg(e.message,true)}finally{upload=null}};
   on('record',async()=>{
     if(recorder?.state==='recording')return;
+    if(window.photoDesktop){
+      const serial=session;
+      await window.photoDesktop.record();
+      recorder={state:'recording',stop(){this.state='inactive';clearTimeout(timer);$('end-record').disabled=true;
+        upload=window.photoDesktop.endRecord().then(blob=>serial===session?uploadVoice(blob,serial):null)
+          .catch(e=>msg(String(e),true)).finally(()=>{upload=null});}};
+      timer=setTimeout(()=>{if(recorder?.state==='recording')recorder.stop()},119000);
+      $('end-record').disabled=false;msg('Registrazione in corso, fino a due minuti.');return;
+    }
     if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Microfono non disponibile. Puoi allegare una nota audio.');
     const serial=session;
     stream=await navigator.mediaDevices.getUserMedia({audio:true});
