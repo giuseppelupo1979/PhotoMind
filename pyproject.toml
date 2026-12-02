@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "photomind-local"
+version = "0.1.0"
+description = "Ricerca fotografica locale con SigLIP 2 e storage AI esterno obbligatorio"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+  "torch==2.10.0", "transformers==4.57.6", "numpy==2.4.2",
+  "Pillow==13.0.0", "pillow-heif==1.9.0", "fastapi==0.165.0",
+  "uvicorn==0.55.0", "psutil==7.2.2", "sentencepiece==0.2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "httpx==0.29.0"]
+
+[project.scripts]
+photomind = "photomind.cli:main"
+
+[tool.setuptools.package-data]
+photomind = ["web/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

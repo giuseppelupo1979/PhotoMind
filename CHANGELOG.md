@@ -1,0 +1,32 @@
+# Registro di sviluppo
+
+## 0.1.0 — 2026-12-02
+
+### Obiettivo e vincoli recepiti
+
+Ripreso il progetto PhotoMind dalla conversazione iniziale. Scelto un MVP locale di ricerca SigLIP 2; VLM, NAS e Proxmox rinviati. Richiesti esplicitamente P3 per tutti i pesi/cache AI, originali intatti, cartella dentro `codice`, documentazione completa, installazione da zero automatizzata e materiale per un futuro video. Nessuna pubblicazione remota in questa fase.
+
+### Verifiche iniziali
+
+Rilevati mount reale `P3 Plus 4TB`, volume esterno APFS e spazio disponibile. Identificati M1 Max/32 GiB/macOS arm64. Il Python predefinito era 3.15; scelto Python 3.13 in ambiente isolato. MPS verificato prima dell’inferenza.
+
+### Implementazione
+
+Creati controllo UUID e guardie storage, gestione cache prima degli import, download esplicito a revisione fissata, caricamento offline safetensors, encoder immagine/testo, indice SQLite, lettura in sola lettura con hash, anteprime, incremento e report. Aggiunti CLI, servizio loopback, protezione Host/Origin/token e interfaccia italiana con galleria, testo, simili, anteprima e indicizzazione in background.
+
+Creati launcher Finder e icona originale multi-risoluzione realmente incorporata nel bundle. Aggiunto arresto del servizio dalla pagina. La porta inizialmente considerata 8765 era occupata da un’altra app; selezionata 8787 senza intervenire sul processo esistente.
+
+### Collaudo e correzioni
+
+Installato SigLIP solo sul P3. Indicizzati tutti i 25 JPEG autorizzati; originali identici per hash/dimensione/data. Misurati 29,07 s per la prima indicizzazione, 0,366 s di ricerca mediana e circa 1,97 GiB di picco RSS. Verificati incremento, qualità diagnostica, offline applicativo, interfaccia e avvio del bundle.
+
+Rafforzati: chiusura esplicita connessioni SQLite, rifiuto symlink anche nei metadati del downloader, manifest completo del modello, preprocessing PIL esplicito, persistenza della cartella scelta dall’interfaccia e protezione degli endpoint mutanti.
+
+### Riproducibilità e documentazione
+
+Fissate dipendenze transitive in `requirements.lock`. Creati setup, avvio, test, build icona/bundle, benchmark campione e verifica offline. Eseguita un’installazione in copia pulita. Preparati manuale, installazione, architettura, sviluppo, collaudo, roadmap, handoff per altri LLM e dossier YouTube dopo il collaudo. Conservate evidenze private fuori dal futuro contenuto GitHub.
+
+### Stato residuo
+
+Qualità da valutare ulteriormente con l’utente su un insieme più ampio. Qwen3-VL non installato; Synology/Proxmox non modificati; nessun GitHub remoto o video creato. Limiti dettagliati in `docs/COLLAUDO.md`.
+

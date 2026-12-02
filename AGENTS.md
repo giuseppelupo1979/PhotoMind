@@ -1,0 +1,21 @@
+# PhotoMind AI — istruzioni per chi prosegue
+
+Leggere prima `docs/HANDOFF_LLM.md`, `docs/COLLAUDO.md` e `docs/ARCHITETTURA.md`.
+
+## Vincoli dell’utente
+
+1. Tutti i pesi e le cache dei modelli AI devono restare sul disco esterno P3 verificato tramite UUID. Mai usare il disco interno come ripiego, neppure per risolvere un errore temporaneo.
+2. Eseguire `Storage.activate()` prima di importare librerie AI. Non usare `from_pretrained(repo_id)` durante inferenza: solo directory locale, `local_files_only=True`, `trust_remote_code=False`, safetensors.
+3. Non modificare foto, metadati, cataloghi Lightroom o librerie Foto. Selezionare un campione indicato dall’utente prima di analizzare archivi nuovi.
+4. Repository e documentazione devono rimanere completi nella cartella di lavoro. Aggiornare manuale, installazione, registro, collaudo e handoff insieme alle modifiche.
+5. SigLIP 2 prima; Qwen3-VL 8B quantizzato solo in una fase successiva alla validazione. Non scaricare il VLM come parte automatica di setup.
+6. Non creare/pubblicare repository GitHub, siti o video finché l’utente non lo richiede. Il dossier YouTube è preparazione per una richiesta futura.
+7. Ogni app distribuita deve avere l’icona dedicata realmente incorporata nel bundle. Ricostruirla con `scripts/build_macos_app.py`.
+8. Dati personali, schermate fotografiche, modelli e configurazione macchina non vanno aggiunti indiscriminatamente a Git. `docs/private/` è locale e intenzionalmente esclusa.
+
+## Metodo di lavoro
+
+Usare `.venv/bin/python`, Python 3.13 arm64, `requirements.lock`. Nessun aggiornamento opportunistico delle dipendenze. Avviare il servizio solo su loopback. Salvare i rapporti operativi sul P3. Prima di concludere, eseguire i test pertinenti e verificare l’interfaccia se è cambiata. Distinguere sempre test unitari, prove sul campione e valutazione soggettiva della pertinenza.
+
+Un’espulsione fisica del P3 durante scritture non fa parte dei test automatici: il disco contiene altri dati dell’utente. Simulare l’assenza o l’UUID errato senza smontare il volume.
+

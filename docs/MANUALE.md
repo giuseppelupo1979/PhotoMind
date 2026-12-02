@@ -1,0 +1,128 @@
+# Manuale d’uso — PhotoMind AI 0.1
+
+## Che cosa fa
+
+PhotoMind cerca fotografie in base al contenuto visivo e al significato di una descrizione. Non richiede tag precedenti. Il modello SigLIP 2 produce una rappresentazione numerica delle immagini e del testo; l’app confronta queste rappresentazioni.
+
+La versione attuale offre ricerca testuale, foto simili, galleria e indicizzazione persistente. Non genera descrizioni, non conversa sulle foto, non identifica persone e non modifica il catalogo Lightroom. Qwen3-VL è una fase futura.
+
+## Avvio quotidiano
+
+1. Collegare il P3 e attendere che compaia nel Finder.
+2. Nella cartella di progetto aprire **PhotoMind AI.app**.
+3. Si apre il browser su `http://127.0.0.1:8787`, salvo modifica della porta.
+4. Attendere la galleria. Il modello viene caricato alla prima ricerca o indicizzazione: la prima operazione può essere più lenta.
+
+Se PhotoMind è già in esecuzione, l’app riapre la stessa interfaccia. Non occorre lanciare un secondo servizio. L’avvio non è automatico al login del Mac.
+
+La dicitura **Solo sul tuo Mac** indica un servizio locale. Non prova da sola che la GPU abbia già caricato il modello: `doctor` verifica MPS e il primo utilizzo carica il modello.
+
+## Il campione iniziale
+
+Il primo collaudo ha usato i 25 JPEG della cartella scelta dall’utente, senza modificare gli originali. I dettagli personali e i rapporti sono in `docs/private/`. La galleria e l’indice sopravvivono alla chiusura dell’app; non serve reindicizzare a ogni riavvio.
+
+## Aggiungere una cartella
+
+Nella barra laterale premere **Indicizza una cartella**. Incollare il percorso completo, per esempio `/Users/nome/Pictures/Campione`. Le virgolette esterne incollate dal Terminale vengono rimosse dall’interfaccia.
+
+Scegliere il numero massimo: 50 è il valore iniziale, il massimo del MVP è 200 per operazione. Si attraversano anche le sottocartelle, in ordine deterministico. Le cartelle nascoste, i link simbolici e i contenuti delle librerie Foto non vengono attraversati. Se il campione supera il limite, vengono elaborate le prime immagini individuate, non una selezione casuale.
+
+Premere **Avvia indicizzazione**. Il messaggio mostra avanzamento, file corrente, immagini nuove e già presenti. Durante l’indicizzazione la ricerca testuale attende che l’operazione termini. La galleria già indicizzata resta consultabile.
+
+Un’operazione aggiunge o aggiorna le foto nell’indice esistente; non sostituisce la galleria. Un’altra cartella può essere aggiunta in seguito. Il limite è per operazione, non un tetto globale del database; l’interfaccia del MVP non ha ancora paginazione e non è stata collaudata su archivi grandi.
+
+Se alcuni file sono corrotti o non leggibili, il rapporto elenca gli errori e conserva quelli elaborati correttamente. Se il disco esterno scompare o il modello non è disponibile, l’operazione si interrompe invece di cambiare percorso.
+
+### Formati
+
+Riconosciuti: JPEG/JPG, PNG, TIFF, WebP, HEIC/HEIF. Le prove reali di questa release riguardano JPEG; le altre estensioni hanno supporto nel decoder ma non un campione reale certificato in questo collaudo. Sono presenti test sintetici sull’orientamento EXIF.
+
+RAW, video e librerie `.photoslibrary` non sono supportati. Per Lightroom usare esportazioni JPEG del rendering desiderato. Il MVP non legge le regolazioni di sviluppo RAW e non applica una gestione colore ICC completa.
+
+## Cercare per descrizione
+
+Scrivere una frase nel campo di ricerca e premere **Cerca** oppure Invio. Si può descrivere un oggetto, una scena o un rapporto spaziale: “una persona dietro una grata metallica”, “persone su una scala mobile”, “un musicista di strada con una chitarra”.
+
+Usare descrizioni abbastanza concrete. Una lunga storia, nomi privati di luoghi o persone, negazioni e richieste di giudizio artistico possono produrre risultati deboli. La query è limitata a 500 caratteri nell’interfaccia e a 64 token dal modello. SigLIP 2 è multilingue; la pertinenza va verificata sul proprio archivio.
+
+Vengono mostrati fino a 24 risultati, ordinati per similarità. Il tempo mostrato include elaborazione della query e lettura/confronto dell’indice; alla prima ricerca include anche il caricamento del modello.
+
+### Come leggere il punteggio
+
+“Similarità 0.166” è un valore di coseno tra vettori normalizzati. **Non significa 16,6% di probabilità o di correttezza.** I punteggi non sono confrontabili come giudizi assoluti tra query diverse. Non c’è una soglia di presenza/assenza del soggetto: anche “una bicicletta” in una cartella senza biciclette restituisce le immagini relativamente più vicine.
+
+La versione attuale ordina; non certifica che un oggetto esista. Questo limite è deliberatamente indicato nell’interfaccia.
+
+## Aprire una foto e trovare immagini simili
+
+Cliccare sull’immagine per aprire un’anteprima grande. Vengono mostrati nome e percorso dell’originale. L’anteprima è una copia JPEG, con lato massimo di 1400 pixel; non è il file originale alla risoluzione piena.
+
+Premere **Trova fotografie simili** nell’anteprima oppure **Trova simili** sulla scheda. L’app usa il vettore della foto selezionata e restituisce le altre immagini più vicine, escludendo la stessa foto. Questo confronto non richiede una nuova lettura del modello. Premere **Mostra tutte** o **Tutte le fotografie** per tornare alla galleria.
+
+La similarità visiva non è un rilevatore esatto di duplicati. Foto di una stessa sequenza possono apparire vicine anche con soggetti e composizioni diversi.
+
+## Riavvio e modifiche ai file
+
+Reindicizzando la stessa cartella, PhotoMind legge e calcola nuovamente l’impronta SHA-256 per accorgersi anche di cambiamenti con dimensione o data conservate. Se il contenuto è identico e l’anteprima esiste, non ricalcola l’embedding. In questa versione anche le immagini invariate vengono decodificate: un passaggio ripetuto ha quindi un costo residuo.
+
+Le foto spostate o eliminate non vengono cancellate automaticamente dal database, ma i percorsi non più presenti sono esclusi dalla galleria e dai risultati. Reindicizzare il nuovo percorso aggiunge una nuova voce. La gestione di rinomine, spostamenti e pulizia è prevista per una fase successiva.
+
+Se un file viene modificato dopo l’indicizzazione, la ricerca continua a usare l’ultima versione indicizzata fino al nuovo passaggio.
+
+## Chiusura
+
+Premere **Chiudi PhotoMind**, in fondo alla pagina. La richiesta è rifiutata se un’operazione AI è in corso: attendere che finisca. Il servizio si arresta e la memoria del modello viene liberata. Si può poi chiudere la scheda del browser.
+
+Chiudere soltanto la scheda **non** ferma il servizio. Per un avvio da Terminale con `photomind serve`, è possibile usare Ctrl+C nello stesso Terminale. Non scollegare P3 mentre sono in corso indicizzazione o download.
+
+## Dove sono i dati
+
+Nel progetto: sorgenti, `.venv`, configurazione e manuali. Sul volume esterno verificato:
+
+| Cartella | Contenuto |
+| --- | --- |
+| `PhotoMind/models/` | Revisione fissata di SigLIP 2 e manifest SHA-256 |
+| `PhotoMind/cache/` | Cache librerie AI e pacchetti di installazione |
+| `PhotoMind/tmp/` | File temporanei delle operazioni applicative |
+| `PhotoMind/data/catalog.sqlite3` | Percorsi, impronte, dimensioni ed embedding |
+| `PhotoMind/thumbnails/` | Anteprime JPEG, senza scrivere negli originali |
+| `PhotoMind/benchmarks/` | Tempi, memoria, errori e prove di integrità |
+| `PhotoMind/logs/` | Registri di installazione, download e servizio |
+
+I dati fotografici non vengono caricati su servizi online. Il download iniziale riceve file da Hugging Face; l’installazione delle librerie usa PyPI. L’app normale usa soltanto risorse locali, senza font o script remoti.
+
+## Backup
+
+Fermare prima il servizio. Conservare una copia della cartella progetto (almeno sorgenti, manuali e configurazione) e di `PhotoMind/data/`, `PhotoMind/thumbnails/` e `PhotoMind/benchmarks/` sul P3. I modelli possono essere conservati o riscaricati nella stessa revisione; le cache non sono indispensabili. Un backup del progetto non è un backup degli originali: questi restano dove li ha messi l’utente.
+
+Non copiare un database mentre viene scritto. Per un futuro backup live usare l’API di backup SQLite, ancora non implementata nel prodotto.
+
+## Problemi comuni
+
+| Sintomo | Cosa fare |
+| --- | --- |
+| P3 non disponibile | Ricollegarlo; verificare che sia montato. Non creare a mano una cartella interna con lo stesso nome. |
+| UUID diverso | È un altro disco: seguire una migrazione esplicita, senza disattivare il controllo. |
+| Modello non installato/incompleto | Con P3 montato eseguire `photomind download`, poi `verify-model`. |
+| MPS non disponibile | Verificare Python arm64, versione macOS e `photomind doctor`; non usare Rosetta. |
+| Pagina non raggiungibile | Aprire l’app oppure controllare `logs/server.log` sul P3. |
+| Porta già occupata | Modificare `port` in `config.local.json` con app ferma; non terminare processi di altre app. |
+| Nessuna immagine supportata | Verificare percorso, formati ed esportazioni JPEG; evitare librerie Foto e RAW. |
+| Ricerca poco pertinente | Usare descrizioni concrete; confrontare i primi risultati; verificare che il soggetto sia presente. |
+| File aggiornato ma risultato vecchio | Reindicizzare la cartella. |
+| Spazio insufficiente | Liberare spazio sul P3 con una propria operazione separata; l’app non cancella file né usa l’interno. |
+| Foto non leggibili per permessi macOS | Consentire l’accesso alla cartella richiesta nelle impostazioni di privacy, se macOS lo domanda. |
+
+## Comandi di riferimento
+
+```bash
+.venv/bin/python -m photomind doctor
+.venv/bin/python -m photomind verify-model
+.venv/bin/python -m photomind index "/percorso/foto" --limit 50
+.venv/bin/python -m photomind search "una descrizione" --limit 12
+.venv/bin/python -m photomind serve --open-browser
+bash scripts/test.sh
+```
+
+Il parametro globale `--config /percorso/config.json` va prima del sottocomando. I comandi restituiscono JSON per essere utilizzati da altri strumenti; i dettagli per lo sviluppo sono in `SVILUPPO.md`.
+

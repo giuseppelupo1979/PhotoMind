@@ -1,0 +1,53 @@
+# Passaggio di consegne per il prossimo LLM
+
+**Versione:** PhotoMind AI 0.1.0, 2 dicembre 2026. **Ambito:** MVP locale su Mac, non piattaforma distribuita. Leggere `AGENTS.md` prima di intervenire.
+
+## Intento dell’utente
+
+Giuseppe vuole cercare nel proprio archivio fotografico in linguaggio naturale, mantenendo elaborazione e dati locali. Tutti i pesi e le cache AI devono stare sul P3. La cartella di lavoro deve contenere sorgenti, manuale completo, istruzioni da zero e tutto il necessario perché un altro LLM prosegua. In futuro desidera un video YouTube completo; ora è stato preparato soltanto un dossier. GitHub verrà creato su richiesta successiva.
+
+## Stato da cui ripartire
+
+- Repository locale nella cartella `PhotoMind` dentro `codice` sul Desktop. Non assumere che il percorso del Desktop esista su un altro Mac.
+- Configurazione personale in `config.local.json`, esclusa da Git. Il P3 è stato trovato realmente come `/Volumes/P3 Plus 4TB`, APFS esterno, circa 953 GB liberi al controllo iniziale. UUID e snapshot macchina sono nei file locali, non da ricreare a memoria.
+- Mac Studio M1 Max, 32 GiB; macOS 27.2.1; Python 3.13.18 arm64; PyTorch 2.10.0 con MPS disponibile.
+- SigLIP 2 Base FixRes 224 installato sul P3, revisione fissata. Cache, temporanei applicativi, indice e miniature sul P3.
+- 25 JPEG scelti dall’utente indicizzati. Galleria persistente, ricerca italiana, simili, apertura anteprime, avanzamento e chiusura del servizio.
+- App locale con icona `.icns` realmente incorporata. Porta **8787**: la 8765 era già usata da un’altra app e non è stata liberata forzatamente.
+- Suite sintetica/API passata; benchmark reale, verifica offline applicativa, verifica SHA-256 e installazione in copia pulita eseguiti. Vedere `COLLAUDO.md`, senza trasformare queste prove in una certificazione di ogni scenario.
+- Qwen3-VL non scaricato. Synology e Proxmox non modificati. Nessun sito, GitHub remoto o video creato.
+
+## Prima azione consigliata
+
+Leggere `git status`, `README.md`, `docs/COLLAUDO.md`, `docs/ROADMAP.md` e i rapporti in `docs/private/`. Eseguire `.venv/bin/python -m photomind doctor`. Se l’ambiente manca, usare `scripts/setup.sh` con il volume reale. Non importare Transformers prima di `Storage.activate()`.
+
+Avviare l’app già installata e verificare una query conosciuta. Se il servizio è già presente, non lanciare un secondo worker. Se P3 manca, richiederne il collegamento e continuare soltanto le modifiche che non richiedono dati/modelli.
+
+## Invarianti da mantenere
+
+1. UUID verificato prima di creare cache o caricare modelli; symlink nelle directory gestite rifiutati.
+2. Nessun modello sul disco interno o download automatico durante la ricerca.
+3. Originali aperti in sola lettura. Non scrivere EXIF/XMP né toccare cataloghi Lightroom.
+4. Vettori compatibili con `model_key`; cambio modello/preprocessing richiede migrazione.
+5. Ranking coseno: nessuna percentuale di “accuratezza” inventata.
+6. API solo loopback. Non estendere a `0.0.0.0` senza progettare autenticazione e autorizzazioni.
+7. Conservare file personali fuori da Git. La cartella di lavoro è più completa del contenuto da pubblicare.
+
+## Limiti e prossimi passi concreti
+
+Priorità: validazione con l’utente di query e risultati, set più vario, gestione di file spostati/eliminati, paginazione e raccolta di giudizi di pertinenza. Il campione ha molte panoramiche simili: non estrapolare velocità o accuratezza a 50.000 foto.
+
+Poi ottimizzare hashing/decodifica delle immagini invariate e ridurre overhead dei controlli senza indebolire l’identità del volume. Introdurre un lock tra processi prima di orchestrare più worker: la mutua esclusione attuale è nel servizio, non tra tutti i comandi CLI.
+
+Per il VLM: effettuare una fase distinta, selezionare una variante Qwen3-VL 8B quantizzata con licenza/revisione/runtime verificati in quel momento, tutta sul P3; misurare memoria e latenza. Non dare per installati Ollama o MLX dal fatto che ne siano predisposte le variabili cache.
+
+## Dove sono le evidenze
+
+`docs/private/reports/`: rapporti reali, informazioni locali e prove di installazione/offline. `docs/private/screenshots/`: interfaccia desktop, ricerca e layout stretto. Sul P3: `PhotoMind/benchmarks/` e `PhotoMind/logs/`, inclusi manifest degli originali prima/dopo.
+
+I report originali vanno conservati: nuovi benchmark hanno nomi con timestamp. Non sovrascrivere una misura a freddo con un passaggio incrementale attribuendogli la stessa etichetta.
+
+## Cosa non assumere
+
+Non assumere approvazione della qualità da parte dell’utente: è stato eseguito un collaudo tecnico e diagnostico. Non assumere che tutte le estensioni supportate siano state provate con file reali. Non assumere accesso al NAS o a Proxmox. Non assumere che il dossier video autorizzi a registrare, sintetizzare voce o pubblicare. Non assumere che il repository remoto esista.
+

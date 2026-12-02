@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+config.local.json
+config.local.json.tmp
+runtime/
+dist/
+.DS_Store
+docs/private/
+PhotoMind AI.app/
+output/
+.playwright-cli/
+
