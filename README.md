@@ -2,6 +2,27 @@
 
 L’app corrente è **PhotoMind Studio 0.4.0 per Mac Apple Silicon**. Scarica il DMG dalla release oppure costruisci **Mac-Standalone/PhotoMind Studio.app** con gli script inclusi. Al primo avvio scegli disco e motori. **Base** offre ricerca fotografica con SigLIP 2. **Plus** aggiunge domande sull’immagine aperta con Qwen3-VL 8B quantizzato. [Guida desktop e installazione da zero](Mac-Standalone/README.md)
 
+## Schermate
+
+Ricerca «colori freddi» su un catalogo dimostrativo di fotografie stock, ordinate per superficie cromatica e selezione Bilanciata.
+
+![Ricerca cromatica di PhotoMind con fotografie stock di paesaggi costieri](docs/screenshots/ricerca-colori.png)
+
+Studio fotografico con confronto tra due scatti e composizione della serie.
+
+![Studio di PhotoMind con due fotografie affiancate](docs/screenshots/studio-confronto.png)
+
+<details>
+<summary>Interfaccia web su schermo stretto</summary>
+
+La galleria adatta i controlli e le fotografie alla larghezza disponibile.
+
+<img src="docs/screenshots/ricerca-mobile.png" alt="Ricerca cromatica nella vista mobile della versione web" width="390">
+
+</details>
+
+Le catture mostrano la versione web locale con un catalogo dimostrativo di sole fotografie stock. L’app Mac riutilizza la stessa galleria e gli strumenti dello Studio. Fotografie di Koushalya Karthikeyan, scaricate gratuitamente da Pexels. [Crediti e licenza delle immagini](docs/screenshots/CREDITI.md)
+
 ## Scarica e avvia
 
 [Scarica PhotoMind Studio 0.4.0 per Mac Apple Silicon](https://github.com/giuseppelupo1979/PhotoMind/releases/tag/v0.4.0-macos)
