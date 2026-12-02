@@ -31,7 +31,7 @@ Separare interfaccia/API e coda dei lavori dai worker AI del Mac. Valutare Postg
 
 ## Distribuzione e racconto
 
-GitHub su richiesta dell’utente: decidere visibilità e licenza, pubblicare sorgenti e manuali generali, installazione automatizzata; escludere modelli, dati fotografici e configurazioni personali. Per la distribuzione pubblica del bundle autonomo restano la firma Developer ID e la notarizzazione.
+GitHub su richiesta dell’utente: visibilità pubblica e licenza MIT decise, pubblicare sorgenti e manuali generali, installazione automatizzata; escludere modelli, dati fotografici e configurazioni personali. Per la distribuzione pubblica del bundle autonomo restano la firma Developer ID e la notarizzazione.
 
 Il futuro video YouTube parte da `YOUTUBE.md`; produrlo soltanto quando l’utente lo richiede e sulla versione allora collaudata.
 
@@ -41,4 +41,4 @@ Per il flusso di produzione di Giuseppe sono proposte quattro [funzioni per il c
 
 ## 0.4.1 — revisione del codice
 
-Fatte: guardie dello storage veloci, indicizzazione oltre il limite, rinomine e spostamenti, pulizia dell’archivio, gestione ICC, motore Mac concorrente, test e lint. Restano: DMG 0.4.1 firmato e notarizzato, licenza del codice, prova su archivi da migliaia di foto con paginazione della galleria.
+Fatte: guardie dello storage veloci, indicizzazione oltre il limite, rinomine e spostamenti, pulizia dell’archivio, gestione ICC, motore Mac concorrente, test e lint. Restano: DMG firmato e notarizzato, prova su archivi da migliaia di foto con paginazione della galleria.

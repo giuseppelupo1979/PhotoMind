@@ -112,6 +112,7 @@ def build(args):
         )
         shutil.copytree(REPO / "photomind/web", r / "web")
         shutil.copy2(REPO / "docs/STUDIO.md", r / "web/STUDIO.md")
+        shutil.copy2(REPO / "LICENSE", r / "LICENSE-PhotoMind.txt")
         guide = r / "Guide"
         guide.mkdir()
         shutil.copy2(HERE / "README.md", guide / "DESKTOP.md")

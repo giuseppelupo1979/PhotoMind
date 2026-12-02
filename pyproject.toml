@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "photomind-local"
 version = "0.4.1"
 description = "Ricerca fotografica locale con SigLIP 2 e storage AI esterno obbligatorio"
+license = {text = "MIT"}
 requires-python = ">=3.13,<3.14"
 dependencies = [
   "opencv-python-headless==4.13.0.92", "rawpy==0.28.0",

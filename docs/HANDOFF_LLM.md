@@ -2,7 +2,7 @@
 
 ## Stato corrente · revisione 0.4.1
 
-Il 2 dicembre 2026 Claude Opus 5.5 ha rivisto tutto il codice e applicato le correzioni elencate nel registro 0.4.1: guardie dello storage con verifica UUID in cache per 3 s, lettura immagini centralizzata in `photomind/imaging.py` con conversione sRGB, indicizzazione oltre il limite, ricollegamento delle foto spostate, pulizia dell’archivio, preparazione delle cache Studio, motore Mac concorrente e riavviabile, conferma per swipe e ricaricamento nello Studio. Le misure sono nell’ultima sezione del collaudo. Il DMG 0.4.1 è pubblicato nella release v0.4.1-macos. Da fare: provare a mano nell’app swipe con modifiche non salvate e riavvio del motore dopo un’interruzione, scegliere una licenza per il codice, valutare un FFmpeg in licenza LGPL o la conversione audio con AVFoundation.
+Il 2 dicembre 2026 Claude Opus 5.5 ha rivisto tutto il codice e applicato le correzioni elencate nel registro 0.4.1: guardie dello storage con verifica UUID in cache per 3 s, lettura immagini centralizzata in `photomind/imaging.py` con conversione sRGB, indicizzazione oltre il limite, ricollegamento delle foto spostate, pulizia dell’archivio, preparazione delle cache Studio, motore Mac concorrente e riavviabile, conferma per swipe e ricaricamento nello Studio. Le misure sono nell’ultima sezione del collaudo. Il DMG 0.4.1 è pubblicato nella release v0.4.1-macos. Da fare: provare a mano nell’app swipe con modifiche non salvate e riavvio del motore dopo un’interruzione,  valutare un FFmpeg in licenza LGPL o la conversione audio con AVFoundation.
 
 ## Stato corrente · app Mac 0.4
 

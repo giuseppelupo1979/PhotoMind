@@ -1,5 +1,9 @@
 # Registro di sviluppo
 
+## Licenza MIT · 2 dicembre 2026
+
+Giuseppe ha scelto la licenza MIT per il codice di PhotoMind. Aggiunti `LICENSE` in radice, il campo `license` in `pyproject.toml` e la sezione Licenza del README. Da questa build il file viene copiato anche nel bundle (`Resources/LICENSE-PhotoMind.txt`).
+
 ## 0.4.1 · Revisione del codice · 2 dicembre 2026
 
 Revisione completa del codice eseguita con Claude Opus 5.5 su richiesta di Giuseppe, che ha chiesto di applicare tutte le correzioni proposte.
